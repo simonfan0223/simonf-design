@@ -116,10 +116,15 @@ sup a{color:inherit;text-decoration:none}
 .leg{display:grid;grid-template-columns:auto auto;justify-content:center;gap:8px 40px;margin:32px 0 28px;font-size:14px;line-height:20px;text-align:left}
 .leg span{display:flex;align-items:center;gap:10px}
 .leg i{width:26px;border-top:2px solid}
+.im{position:relative}.mk{display:none}
+.keys{display:none}
+@media(max-width:700px){.mk{display:flex;position:absolute;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font:400 13px/1 var(--sans);font-style:normal;transform:translate(-50%,-50%)}.im .mk{left:calc(100% - 11px)}
+.calls{counter-reset:c}.calls b::before{counter-increment:c;content:counter(c);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font-size:13px;margin-right:10px;vertical-align:-5px}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:28px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px;text-align:left}.keys li{display:flex;gap:10px;align-items:flex-start}.keys li i{flex:none;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font:400 13px/1 var(--sans);font-style:normal}.keys .x{grid-column:1/-1;padding-left:32px;color:var(--mute)}}
 @media(max-width:620px){.fig{grid-template-columns:1fr;margin:0}.calls{display:grid;gap:24px;margin-top:32px}.calls div{position:static;transform:none}}
 </style>
 <section class="stc" id="structure" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
-<figure class="fig rv"><img src="img/section.jpg" width="1410" height="2376" alt="Cutaway of Rêverie showing sound paths from the tweeter, reflector and woofer" loading="lazy">
+<figure class="fig rv"><div class="im"><img src="img/section.jpg" width="1410" height="2376" alt="Cutaway of Rêverie showing sound paths from the tweeter, reflector and woofer" loading="lazy"><i class="mk" style="top:31.57%">1</i><i class="mk" style="top:55.68%">2</i><i class="mk" style="top:80.05%">3</i></div>
 <div class="calls">
 <div style="top:31.57%"><b>Tractrix Reflection Surface</b><p>A tractrix-curved surface spreads treble across the room.</p></div>
 <div style="top:55.68%"><b>Rear Wave Dissipation Tube</b><p>A narrow chamber behind the tweeter absorbs rear-wave reflections.</p></div>
@@ -149,15 +154,12 @@ sup a{color:inherit;text-decoration:none}
 </div></section>
 
 <style>
-.cl{max-width:1200px;margin:clamp(100px,11vw,160px) auto 0;display:flex;flex-direction:column;gap:clamp(64px,9vw,130px)}
-.cl figure{margin:0}
-.cl .w{width:75%}.cl .w.r{margin-left:25%}
-.cl .t{width:41.667%}.cl .t.r{margin-left:58.333%}
-.cl .pair{display:flex;justify-content:space-between;align-items:flex-start}
+.cl{position:relative;max-width:1200px;margin:clamp(100px,11vw,160px) auto 0;aspect-ratio:1/1.77}
+.cl figure{position:absolute;margin:0}
 .pk{display:flex;justify-content:center;align-items:center;gap:48px;margin:clamp(100px,11vw,160px) auto 0}
 .pk .lab{margin-bottom:10px}
 .pk img{width:min(360px,48vw)}
-@media(max-width:760px){.cl{gap:28px}.cl .w{width:100%}.cl .w.r{margin-left:0}.cl .t{width:78%}.cl .t.r{margin-left:22%}.cl .pair{flex-direction:column;gap:28px}.cl .pair .t:last-child{margin-left:22%}.pk{flex-direction:column;align-items:flex-start;gap:24px}.pk img{width:78%}}
+@media(max-width:760px){.cl{aspect-ratio:auto;display:flex;flex-direction:column;gap:28px}.cl figure{position:static;width:100%!important}.cl figure.t{width:78%!important}.cl figure.r{margin-left:22%}.pk{flex-direction:column;align-items:center;text-align:center;gap:24px}.pk img{width:72%}}
 </style>
 <section class="sp" id="space"><div class="wrap">
 <div class="duo flip">
@@ -165,10 +167,11 @@ sup a{color:inherit;text-decoration:none}
 <div class="tx rv"><span class="lab">Living Within Space</span><p>Observed through interior environments.<br><span style="color:var(--soft)">Photographed at Design Within Reach and Arhaus, Pasadena, CA.</span></p></div>
 </div>
 <div class="cl">
-<figure class="w rv"><img src="img/space-marble.jpg" width="1600" height="1067" alt="Rêverie on a marble table near a sofa" loading="lazy"></figure>
-<figure class="t r rv"><img src="img/space-sofa.jpg" width="1600" height="2400" alt="Rêverie on a coffee table in a living room" loading="lazy"></figure>
-<figure class="w r rv"><img src="img/space-bedroom.jpg" width="1600" height="1067" alt="Rêverie beside a bed" loading="lazy"></figure>
-<div class="pair"><figure class="t rv"><img src="img/space-bed.jpg" width="1600" height="2400" alt="Rêverie on a bedside table" loading="lazy"></figure><figure class="t rv"><img src="img/scene-mirror.jpg" width="1400" height="2100" alt="Rêverie in a bedroom beside a round mirror" loading="lazy"></figure></div>
+<figure class="w rv" style="left:0;top:0;width:57%"><img src="img/space-marble.jpg" width="1600" height="1067" alt="Rêverie on a marble table near a sofa" loading="lazy"></figure>
+<figure class="t r rv" style="left:62%;top:12.43%;width:38%"><img src="img/space-sofa.jpg" width="1600" height="2400" alt="Rêverie on a coffee table in a living room" loading="lazy"></figure>
+<figure class="w rv" style="left:0;top:31.64%;width:57%"><img src="img/space-bedroom.jpg" width="1600" height="1067" alt="Rêverie beside a bed" loading="lazy"></figure>
+<figure class="t r rv" style="left:62%;top:48.59%;width:38%"><img src="img/space-bed.jpg" width="1600" height="2400" alt="Rêverie on a bedside table" loading="lazy"></figure>
+<figure class="t rv" style="left:19%;top:67.8%;width:38%"><img src="img/scene-mirror.jpg" width="1400" height="2100" alt="Rêverie in a bedroom beside a round mirror" loading="lazy"></figure>
 </div>
 <div class="pk rv"><div><span class="lab">Package Design</span><p>13″ × 13″ × 21″</p></div><img src="img/package.jpg" width="1024" height="1024" alt="Rêverie packaging box" loading="lazy"></div>
 </div>
@@ -182,7 +185,7 @@ sup a{color:inherit;text-decoration:none}
 .dg .c{transform:translateX(-50%);text-align:center}.dg .e{transform:translateX(-100%)}
 #dr{width:min(1000px,100%,calc((100svh - 40px) / 1.3562));margin:0 auto}@media(min-width:901px){#dr{transform:translateX(-24px)}}#dr span:not(.c){margin-left:34px}#dl{width:min(1100px,100%,calc((100svh - 150px) / .6943))}
 .ag .sc{margin-top:clamp(80px,9vw,120px)}
-@media(max-width:700px){.sc{overflow-x:auto;scrollbar-width:thin}#dl{width:640px}#dr{width:720px;margin:0;transform:none}}
+@media(max-width:700px){#dl,#dr{width:100%;margin:0;transform:none}.dg span{display:none}}
 </style>
 <section class="ag"><div class="wrap">
 <div class="rv"><h2 class="st">Nothing inside ages out</h2>
@@ -281,10 +284,14 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth'})}}));
 const L=[["Tractrix reflector",243.5,374,69,"l"],["Acoustic foam",336,374,62,"l"],["Chamber cover",428.5,374,67,"l"],["Rear-wave tube",54,469,68,"e"],["1″ tweeter",171.5,513,45,"c"],["4″ woofer",511.5,581,42,"l"],["Terminal cup",205,708,55,"l"],["Cherrywood\nWoofer Chamber",286,708,74,"c"],["Passive crossover",402.5,708,78,"l"]];
-const R=[["1″ tweeter",900,170,45,"c"],["Electroplated aluminum alloy",1078.2,307.1],["4″ woofer\nAcoustic Absorption Foam",1077.2,436.7],["Cherrywood Woofer\nChamber Cover (Laser Cut)",1079,483.8],["PCB",1079.2,562.2],["Cherrywood\nWoofer Chamber (3-axis CNC)",1079.1,580.3],["Acoustic Absorption Foam",957.6,681.6],["Terminal Cup",957.7,702.9],["W × L × H\n12″ × 11″ × 20″",1079.1,726]];
-const put=(id,list,ox,oy,w,h)=>{const f=document.getElementById(id);for(const[t,x,y,bw,m]of list){const s=document.createElement('span');s.textContent=t;let px=x;if(m==='c'){px=x+bw/2;s.className='c'}else if(m==='e'){px=x+bw;s.className='e'}s.style.left=((px-ox)/w*100)+'%';s.style.top=((y-oy)/h*100)+'%';f.appendChild(s)}};
+const R=[["1″ tweeter",900,170,45,"c"],["Electroplated aluminum alloy",1078.2,307.1],["4″ woofer\nAcoustic Absorption Foam",1077.2,436.7],["Cherrywood Woofer\nChamber Cover (Laser Cut)",1079,483.8],["PCB",1079.2,562.2],["Cherrywood\nWoofer Chamber (3-axis CNC)",1079.1,580.3,0,"l",0,45],["Acoustic Absorption Foam",957.6,681.6],["Terminal Cup",957.7,702.9,0,"l",0,45],["W × L × H\n12″ × 11″ × 20″",1079.1,726,0,"l",1]];
+const put=(id,list,ox,oy,w,h)=>{const f=document.getElementById(id);const ol=document.createElement('ol');ol.className='keys';let n=0;for(const[t,x,y,bw,m,nomk,dx]of list){const s=document.createElement('span');s.textContent=t;let px=x;if(m==='c'){px=x+bw/2;s.className='c'}else if(m==='e'){px=x+bw;s.className='e'}s.style.left=((px-ox)/w*100)+'%';s.style.top=((y-oy)/h*100)+'%';f.appendChild(s);
+ const li=document.createElement('li');if(nomk){li.className='x';li.textContent=t.replace('\n',' ');ol.appendChild(li);continue}
+ n++;const k=document.createElement('i');k.className='mk';k.textContent=n;const mx=(m==='c'?px:(m==='e'?px+4:x-4))+(dx||0);k.style.left=((mx-ox)/w*100)+'%';k.style.top=((y+6-oy)/h*100)+'%';if(m==='c')k.style.top=((y+16-oy)/h*100)+'%';f.appendChild(k);
+ const b=document.createElement('i');b.textContent=n;li.appendChild(b);li.appendChild(document.createTextNode(t.replace('\n',' ')));ol.appendChild(li)}
+ (f.closest('.sc')||f).after(ol)};
 put('dl',L,20,355,555,385);put('dr',R,640,0,584,792);
-const ex=document.querySelector('.ex.sc');if(ex)ex.scrollLeft=ex.scrollWidth;
+
 
 const svg=document.getElementById('ch'),chart=document.getElementById('chart');
 const S=[{c:'#7a231c',d:'',p:[[0,0],[90,-2]]},{c:'#7a231c',d:'4 4',p:[[0,0],[30,-1],[60,-1]]},{c:'#8a8a8a',d:'',p:[[0,0],[90,-11]]},{c:'#8a8a8a',d:'4 4',p:[[0,0],[30,-5],[60,-8]]}];
