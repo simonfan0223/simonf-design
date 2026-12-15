@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the Lighthouse — Simon F. Design</title>
+<meta name="description" content="The Lighthouse — a bedside lamp with twelve panels, one for each month of the year. Personal project by Yiding (Simon) Fan.">
+<style>
+:root{color-scheme:dark;--bg:#080505;--ink:#f4f4f4;--mute:#9a9a9a;--soft:#7a7a7a;--rule:#5c5c5c;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--serif:Optima,"Optima nova",Candara,"Segoe UI",sans-serif;--w:1200px;--sec:clamp(56px,5.6vw,80px);--blk:clamp(56px,6vw,96px);--g:clamp(20px,5vw,120px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/24px var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}figure{margin:0}p{margin:0}
+a{color:inherit}
+.wrap{max-width:calc(var(--w) + 2*var(--g));margin:0 auto;padding:0 var(--g)}
+.lab{display:block;font:500 14px/18px var(--sans);color:var(--mute);margin:0 0 28px}
+.st{margin:0;font:300 clamp(30px,3.4vw,44px)/1.18 var(--sans)}
+.b{max-width:620px}.b p+p{margin-top:24px}
+section{padding:var(--sec) 0;position:relative}
+.ctr{text-align:center}.ctr .b{margin:28px auto 0}
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:9;background:rgba(8,5,5,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.nav .home{font:400 22px/1 var(--serif);text-decoration:none}
+.nav div{display:flex;gap:32px;overflow-x:auto;scrollbar-width:none}
+.nav div a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:12px 0;transition:color .3s}
+.nav div a:hover,.nav div a:focus-visible{color:var(--ink)}
+@media(max-width:760px){.nav .wrap{min-height:56px}.nav div{display:none}}
+
+/* hero: whole render, never cropped, title on its dark left side */
+.hero{padding:0}
+.hero .fr{position:relative;width:min(100%,calc((100svh - 72px) * 1.5444));margin:0 auto}
+.hero .t{position:absolute;z-index:2;left:6.2%;top:9%;color:#f4f4f4;padding-left:14px;border-left:1px solid rgba(244,244,244,.6)}
+.hero h1{margin:0;font:400 clamp(30px,3.2vw,46px)/1.05 var(--serif)}
+.hero p{font-size:15px;line-height:21px;margin-top:16px;color:rgba(244,244,244,.82)}
+@media(max-width:620px){.hero .t{position:static;color:var(--ink);border-color:var(--rule);margin:40px var(--g) 28px}.hero p{color:var(--mute)}}
+
+/* intro */
+.intro .st{font-size:clamp(28px,2.6vw,36px);line-height:1.22}
+.meta{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 32px;margin:48px auto 0;padding-top:18px;border-top:1px solid var(--rule);max-width:620px;font-size:14px;line-height:24px;color:var(--mute)}
+.wide{width:min(1200px,100%,calc((100svh - 80px) * 1.4144));margin:0 auto}
+
+/* personal calendar */
+.cal .g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(200px,.9fr);gap:clamp(32px,4.5vw,72px);align-items:end;max-width:1200px;margin:var(--blk) auto 0}.cal .items{align-self:center}
+.split{position:relative;width:fit-content;margin:0 auto}
+.split .off{width:auto;max-width:100%;max-height:calc(100svh - 120px)}
+.split .on{position:absolute;inset:0;width:100%;height:100%}
+.split .on{clip-path:polygon(100% 18%,100% 100%,0 100%,0 82%)}
+.cal .ph{width:min(100%,calc((100svh - 120px) * .737));margin:0 auto}
+.items p{font-size:16px;line-height:22px;color:var(--mute)}.items p+p{margin-top:28px}
+.items b{display:block;font-weight:300;color:var(--ink);margin-bottom:4px}
+@media(max-width:900px){.cal .g3{grid-template-columns:1fr 1fr}.cal .items{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.items p+p{margin-top:0}}
+@media(max-width:620px){.cal .g3{grid-template-columns:1fr}.split{width:52%}.split .off{width:100%;max-height:none}.cal .ph{width:78%}.cal .items{grid-template-columns:1fr}}
+
+/* year in light */
+.yr .st{max-width:760px}
+.seq{display:grid;grid-template-columns:minmax(0,234fr) 64px minmax(0,227fr) 64px minmax(0,130fr);gap:0 clamp(16px,2.4vw,40px);align-items:center;max-width:1100px;margin:var(--blk) auto 0}
+.seq .ar{border-top:1px solid var(--rule);position:relative}
+.seq .ar::after{content:"";position:absolute;right:0;top:-4px;width:7px;height:7px;border-top:1px solid var(--rule);border-right:1px solid var(--rule);transform:rotate(45deg);transform-origin:center}
+.seq .v3{width:min(100%,140px)}
+.seq .cap{grid-row:2;margin-top:40px;font-size:16px;line-height:22px;color:var(--mute)}
+.seq .cap b{display:block;font-weight:300;color:var(--ink);margin-bottom:4px}
+.seq .c1{grid-column:1}.seq .c2{grid-column:3}.seq .c3{grid-column:5;width:250px}
+@media(max-width:760px){.seq{grid-template-columns:1fr;gap:0;max-width:420px}.seq .ar{display:none}.seq .cap{grid-row:auto;grid-column:1;margin:24px 0 56px}.seq .v3{width:132px;margin:0}.seq>:nth-child(1){order:1}.seq .c1{order:2}.seq>:nth-child(3){order:3}.seq .c2{order:4}.seq>:nth-child(5){order:5}.seq .c3{order:6;width:auto}}
+
+/* giving time a form */
+.form .board{display:grid;grid-template-columns:minmax(0,150fr) minmax(0,500fr);gap:clamp(40px,6vw,96px);align-items:center;width:min(1100px,100%,calc((100svh - 60px) * 1.03));margin:var(--blk) auto 0}
+.form h3{margin:0 0 12px;font:500 14px/18px var(--sans);color:var(--mute)}
+.form .hr{border-top:1px solid var(--rule);margin:28px 0}
+.pin{position:relative}
+.pin span{position:absolute;font-size:14px;line-height:17px;white-space:pre}
+.keys{display:none}
+@media(max-width:700px){.form .board{grid-template-columns:1fr;gap:48px}.form .init{width:46%;margin:0 auto}
+ .pin{counter-reset:k}.pin span{counter-increment:k;font-size:0;width:22px;height:22px;transform:translate(-4px,-4px)}
+ .pin span::before{content:counter(k);display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#f4f4f4;color:#080505;font:400 13px/1 var(--sans)}
+ .keys{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:20px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px;counter-reset:k}
+ .keys li{display:flex;gap:10px;align-items:center;counter-increment:k}
+ .keys li::before{content:counter(k);flex:none;width:22px;height:22px;border-radius:50%;background:#f4f4f4;color:#080505;display:flex;align-items:center;justify-content:center;font:400 13px/1 var(--sans)}}
+
+/* living with light */
+.live .grid{display:grid;grid-template-columns:minmax(0,1099fr) minmax(0,1000fr);gap:clamp(20px,2.6vw,40px);max-width:1200px;margin:var(--blk) auto 0;align-items:start}
+.live .rc{display:grid;gap:clamp(20px,2.6vw,40px);padding-top:18%}
+.live .rc .s{width:72%;margin-left:auto}
+@media(max-width:620px){.live .grid{grid-template-columns:1fr}.live .rc{padding-top:0}.live .rc .s{width:78%}}
+
+/* model making */
+.mm .pr{position:relative;max-width:900px;margin:var(--blk) auto 0;container-type:inline-size}
+.mm .pr span{position:absolute;color:#f4f4f4;font-size:clamp(11px,1.6cqi,15px);line-height:1.35;white-space:pre}
+.specs{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 40px;margin-top:24px;font-size:14px;line-height:24px;color:var(--mute)}
+.specs b{font-weight:300;color:var(--ink);margin-left:12px}
+.row{display:flex;gap:40px;max-width:1200px;margin:var(--blk) auto 0;align-items:flex-start}
+.row figure{flex:var(--r) 1 0}
+@media(max-width:620px){.row{flex-direction:column;gap:20px}.row figure{flex:none;width:100%}.row .p{width:78%;margin:0 auto}}
+
+footer .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:64px;padding-bottom:64px;color:var(--mute);font-size:15px}
+footer a{font:400 22px/1 var(--serif);color:var(--ink);text-decoration:none}
+footer .nx{font:300 15px/1 var(--sans);color:var(--mute)}footer .nx:hover{color:var(--ink)}
+</style>
+<style>
+/* unified type scale: 52 name / 40 statement / 28 section / 17 body+items / 14 notes */
+.lab{display:block;font:300 28px/34px var(--sans);color:var(--ink);margin:0 0 40px}
+.lab::after{content:"";display:block;width:60px;border-top:1px solid var(--rule);margin:16px auto 0}
+.lab.l::after{margin-left:0}
+.st,.intro .st{font:300 clamp(28px,2.8vw,40px)/1.2 var(--sans)}
+.hero h1{font-size:clamp(38px,3.6vw,52px)}
+.it{display:block;font:500 17px/24px var(--sans);color:var(--ink);margin-bottom:4px}
+@media(max-width:760px){.lab{font-size:22px;line-height:28px;margin-bottom:32px}}
+.items p,.seq .cap{font-size:17px;line-height:24px}.items b,.seq .cap b{font-weight:500}
+.form h3{font:500 17px/24px var(--sans);color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="home" href="../">Simon F. Design</a><div><a href="#calendar">A Personal Calendar</a><a href="#year">A Year in Light</a><a href="#form">Giving Time a Form</a><a href="#living">Living with Light</a><a href="#making">Model Making</a></div></div></nav>
+
+<section class="hero"><div class="fr">
+ <div class="t"><h1>the<br>Lighthouse</h1><p>A year of memories, captured in color.</p></div>
+ <img src="img/hero.jpg" width="2400" height="1554" alt="The Lighthouse lamp on a bedside table at night, its base glowing">
+</div></section>
+
+<section class="intro ctr"><div class="wrap">
+ <p class="st rv">A year of memories, captured in color.</p>
+ <div class="b rv">
+  <p>The Lighthouse is a bedside lamp with twelve panels, one for each month of the year. The panels rise in steps around a central axis.</p>
+  <p>Each month, you choose a color in the app to capture a memory or a feeling. One panel lights up in that color alongside the colors of past months.</p>
+ </div>
+ <div class="meta rv"><span>02</span><span>Software: Rhino, KeyShot</span><span>Personal Project</span><span>5 months</span></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><figure class="wide rv"><img src="img/blue.jpg" width="2400" height="1697" alt="The Lighthouse standing beside a mirror, panels lit" loading="lazy"></figure></div></section>
+
+<section class="cal" id="calendar"><div class="wrap">
+ <div class="ctr"><span class="lab rv">A Personal Calendar</span></div>
+ <div class="g3">
+  <figure class="split rv"><img class="off" src="img/panels-off.jpg" width="846" height="1810" alt="" loading="lazy"><img class="on" src="img/panels-on.jpg" width="846" height="1810" alt="Close-up of the panels, unlit above and lit in colors below" loading="lazy"></figure>
+  <figure class="ph rv"><img src="img/phone.jpg" width="1200" height="1628" alt="The Lighthouse app: choose this month's color, brightness, 7 of 12 months recorded" loading="lazy"></figure>
+  <div class="items rv">
+   <p><b>Twelve panels</b>One for each month of the year.</p>
+   <p><b>One color a month</b>Set in the app to capture how the month felt.</p>
+   <p><b>A year you can see</b>Panel by panel, the lamp builds a record over time.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="yr" id="year"><div class="wrap">
+ <div class="ctr"><span class="lab rv">A Year in Light</span><p class="st rv" style="margin:0 auto;max-width:760px">We measure time in numbers,<br>but remember it through experiences.</p></div>
+ <div class="seq rv">
+  <figure><img src="img/v1.jpg" width="468" height="164" alt="Twelve equal boxes" loading="lazy"></figure>
+  <i class="ar"></i>
+  <figure><img src="img/v2.jpg" width="454" height="164" alt="Twelve squares of uneven size and tone" loading="lazy"></figure>
+  <i class="ar"></i>
+  <figure class="v3"><img src="img/v3.jpg" width="260" height="260" alt="Twelve colored panels in a ring" loading="lazy"></figure>
+  <p class="cap c1"><b>01&nbsp;&nbsp;Calendar time</b>A calendar counts every month the same: twelve equal boxes, every year.</p>
+  <p class="cap c2"><b>02&nbsp;&nbsp;Memory</b>Memory does not. Some months stay with us for years, while others fade within weeks.</p>
+  <p class="cap c3"><b>03&nbsp;&nbsp;Color</b>So the lamp gives each month a color, kept on one of its twelve panels. Over a year, the panels become a record of how it felt.</p>
+ </div>
+</div></section>
+
+<section class="form ctr" id="form"><div class="wrap">
+ <span class="lab rv">Giving Time a Form</span>
+ <div class="b rv"><p>Twelve panels are set 30° apart around one axis, one for each month. A spiral stem rises from the base, which doubles as the brightness control ring.</p></div>
+ <div class="board" style="text-align:left">
+  <figure class="init rv"><h3>Initial Idea</h3><img src="img/initial.jpg" width="450" height="900" alt="Initial idea render" loading="lazy"></figure>
+  <div class="rv">
+   <h3>Upper Part Development</h3>
+   <div class="pin"><img src="img/upper.jpg" width="1500" height="900" alt="Upper part development: 30° panel layout, LED light bar, panel studies" loading="lazy">
+    <span style="left:58%;top:84%">LED light bar</span><span style="left:56%;top:90.7%">Aluminum alloy</span><span style="left:82.8%;top:47.7%">1 2
+3 4</span></div>
+   <ul class="keys"><li>LED light bar</li><li>Aluminum alloy</li><li>1 2 / 3 4</li></ul>
+   <div class="hr"></div>
+   <h3>Base Development</h3>
+   <div class="pin"><img src="img/base.jpg" width="1500" height="1065" alt="Base development: spiral stem, brightness control ring, weighted base section" loading="lazy">
+    <span style="left:61%;top:42.3%;transform:translateX(-100%)">Brightness control ring</span><span style="left:5.8%;top:84.2%">Sense of gravity</span></div>
+   <ul class="keys"><li>Brightness control ring</li><li>Sense of gravity</li></ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="live" id="living"><div class="wrap">
+ <div class="ctr"><span class="lab rv">Living with Light</span><div class="b rv" style="margin:0 auto"><p>Month by month, the lamp turns from a light into a record of the year, kept beside the bed.</p></div></div>
+ <div class="grid">
+  <figure class="rv"><img src="img/living-bed.jpg" width="1099" height="1431" alt="The lamp glowing on a nightstand beside the bed" loading="lazy"></figure>
+  <div class="rc">
+   <figure class="s rv"><img src="img/living-side.jpg" width="1122" height="1402" alt="The lamp on a stone side table" loading="lazy"></figure>
+   <figure class="rv"><img src="img/living-room.jpg" width="1536" height="1024" alt="The lamp on a low cabinet in a dim room" loading="lazy"></figure>
+  </div>
+ </div>
+</div></section>
+
+<section class="mm" id="making"><div class="wrap">
+ <div class="ctr"><span class="lab rv">Model Making</span></div>
+ <figure class="pr rv"><img src="img/model-parts.jpg" width="2000" height="1333" alt="Prototype parts laid out on wood: panels, spiral stem, base rings" loading="lazy">
+  <span style="left:2.4%;top:38%">3D-printed,
+polished
+stainless steel</span><span style="left:82%;top:29%">Prototype
+3D-printed
+
+Production
+Aluminum</span></figure>
+ <p class="specs rv"><span>Height × length × width<b>40 × 12 × 12 cm</b></span><span>CNC-machined white birch</span></p>
+ <div class="row">
+  <figure class="p rv" style="--r:.6667"><img src="img/model-detail.jpg" width="1400" height="2100" alt="Prototype panels lit from the side" loading="lazy"></figure>
+  <figure class="rv" style="--r:1.4999"><img src="img/model-table.jpg" width="2400" height="1600" alt="The finished prototype on a wooden table" loading="lazy"></figure>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><a href="../">Simon F. Design</a><a class="nx" href="../reverie/index.html">Rêverie →</a><span>Yiding (Simon) Fan</span></div></footer>
+
+<script>
+{
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ addEventListener('load',()=>scrollTo(0,0));
+ document.querySelectorAll('.nav div a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
