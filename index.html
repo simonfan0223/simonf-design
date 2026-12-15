@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rêverie</title>
+<meta name="claude:search" content="A project page for Rêverie, a Hi-Fi speaker by an industrial design student, whose curved tractrix reflector spreads treble across a room. One long scroll moves through the problem, design goals, an acoustic cutaway with an off-axis test chart, inspirations, the speaker in interiors, an exploded view, sketches, prototypes, CMF and model making. Quiet light-grey editorial layout with large photographs, centered statements and gentle scroll-in motion, like a design studio case study.">
+<style>
+:root{color-scheme:light;--bg:#f4f4f4;--ink:#111;--mute:#6e6e6e;--soft:#8a8a8a;--rule:#9a9a9a;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--serif:Optima,"Optima nova",Candara,"Segoe UI",sans-serif;--w:1200px;--g:clamp(20px,5vw,120px)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/24px var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}figure{margin:0}p{margin:0}
+.wrap{max-width:calc(var(--w) + 2*var(--g));margin:0 auto;padding:0 var(--g)}
+.c{text-align:center;margin-inline:auto}
+.lab{display:block;font:500 14px/18px var(--sans);color:var(--mute);margin:0 0 28px}
+.st{margin:0;font:300 clamp(30px,3.4vw,44px)/1.18 var(--sans)}
+.b{max-width:620px}.b p+p{margin-top:24px}
+.note{font-size:13px;line-height:18px;color:var(--soft)}
+section{padding:clamp(88px,11vw,160px) 0;position:relative}
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:9;background:rgba(244,244,244,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.nav b{font:400 22px/1 var(--serif)}
+.nav div{display:flex;gap:32px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:12px 0;transition:color .3s}
+.nav a:hover,.nav a:focus-visible{color:var(--ink)}
+@media(max-width:760px){.nav .wrap{min-height:56px}.nav div{display:none}}
+</style>
+<nav class="nav"><div class="wrap"><b>Rêverie</b><div><a href="#context">Context</a><a href="#goals">Design Goals</a><a href="#space">Living Within Space</a><a href="#process">Design Process</a><a href="#making">Model Making</a></div></div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;height:max(520px,calc(100svh - 72px))}
+.hero img{width:100%;height:100%;object-fit:contain;object-position:100% 50%}
+.hero .t{position:absolute;z-index:2;left:0;width:calc(100% - .5357 * min(100%, max(520px,calc(100svh - 72px)) * 1.5464));top:50%;transform:translateY(-50%);display:flex;justify-content:center}
+.hero h1{margin:0;font:400 clamp(38px,3.6vw,52px)/1.05 var(--serif)}
+.hero .r{width:93px;border-top:1px solid var(--rule);margin:16px 0 14px}
+.hero p{font-size:15px;line-height:21px}
+@media(max-width:760px){.hero{height:auto}.hero .t{position:static;transform:none;width:auto;display:block;padding:48px var(--g) 8px}.hero img{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:64% 50%}}
+</style>
+<header class="hero">
+<div class="t"><div><h1>Rêverie</h1><div class="r"></div><p>Hi-Fi speaker, as a presence in space.</p></div></div>
+<img src="img/hero-render-full.jpg" width="2400" height="1552" alt="Rendering of Rêverie, a sculptural speaker with a cherrywood base">
+</header>
+
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,460fr) minmax(0,600fr);gap:clamp(40px,10vw,140px);align-items:center;max-width:1200px;margin:0 auto}
+.duo.flip{grid-template-columns:minmax(0,600fr) minmax(0,460fr)}
+.duo .tx{max-width:460px}
+.intro .st{font-size:clamp(28px,2.6vw,36px);line-height:1.22;margin-bottom:36px}
+.intro .tx .b p+p{margin-top:24px}
+.meta{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-size:14px;line-height:24px;color:var(--mute)}
+@media(max-width:760px){.duo,.duo.flip{grid-template-columns:1fr}.duo.flip>figure{order:-1}}
+</style>
+<section class="intro"><div class="wrap duo">
+<div class="tx rv"><h2 class="st">For music that plays while life goes on.</h2>
+<div class="b"><p>Most Hi-Fi speakers are tuned for one listener sitting in front, in a single “sweet spot.” But at home, music plays in the background while people move around the room.</p><p>Rêverie’s tweeter fires into a curved tractrix reflector that spreads treble side to side and up and down, so people in different spots can all enjoy the music. Whether you sit, stand, or walk past, the sound stays consistent.</p></div>
+<div class="meta">Software: Rhino, SOLIDWORKS, KeyShot<br>Personal Project<br>14 weeks</div></div>
+<figure class="rv"><img src="img/turntable.jpg" width="1280" height="1920" alt="Rêverie speaker beside a turntable" loading="lazy"></figure>
+</div></section>
+
+<style>
+.ctx .bg{position:absolute;left:50%;top:0;width:min(1100px,140vw);height:1300px;transform:translateX(-50%);background:url(img/context-bg.jpg) center/cover;mix-blend-mode:multiply;opacity:.3;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent);mask-image:radial-gradient(closest-side,#000 40%,transparent)}
+.ctx{overflow-x:clip}
+.ctx .wrap{position:relative;text-align:center}
+.big{display:block;font:300 clamp(120px,15vw,200px)/1 var(--sans);margin:24px 0 12px}
+.ctx .b{max-width:520px;margin:0 auto}
+.ctx .two{margin-top:clamp(80px,9vw,120px)}
+.ctx .two .st{margin-bottom:28px}
+.refs{margin-top:72px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px}
+sup a{color:inherit;text-decoration:none}
+</style>
+<section class="ctx" id="context"><div class="bg"></div><div class="wrap">
+<div class="rv"><span class="lab">Context</span><h2 class="st">When music leaves the center</h2>
+<b class="big"><span id="n44">44</span>%</b>
+<div class="b"><p>of everyday moments had music playing, but it was rarely the main activity.<sup><a href="#refs">¹</a></sup> Most of the time, music plays alongside something else.</p></div></div>
+<div class="two rv"><h2 class="st">But Hi-Fi still has one seat</h2>
+<div class="b"><p>Stereo only sounds right from one small spot.<sup><a href="#refs">²</a></sup> Step to the side and the treble fades first,<sup><a href="#refs">³</a></sup> so the music turns dull for everyone else in the room.</p></div></div>
+<p class="refs note rv" id="refs"><span>¹ Sloboda, O’Neill &amp; Ivaldi, Musicae Scientiae, 2001</span><span>² Merchel &amp; Groth, JAES, 2010</span><span>³ Jones, Sound &amp; Video Contractor, 2002</span></p>
+</div></section>
+
+<style>
+.goals .list p{margin:0}.goals .list p+p{margin-top:32px}.goals b{display:block;font-weight:500}
+</style>
+<section class="goals" id="goals" style="padding-top:clamp(40px,6vw,120px)"><div class="wrap">
+<div class="duo flip">
+<figure class="rv"><img src="img/scene-olive.jpg" width="1400" height="2100" alt="Rêverie on a windowsill with an olive branch" loading="lazy"></figure>
+<div class="tx rv"><span class="lab">Design Goals</span><div class="list"><p><b>Sound Diffusion for Home</b>Evenly distributes sound to reduce directional focus and blend into indoor space.</p><p><b>High-Fidelity Audio</b>Delivers clear, balanced sound with preserved detail and depth.</p><p><b>Visual Integration in Cozy Space</b>Forms a subtle presence that integrates naturally into the environment.</p></div></div>
+</div>
+</div></section>
+
+<style>
+.fig{position:relative;display:grid;grid-template-columns:minmax(0,655fr) minmax(0,276fr);width:min(931px,100%,calc((100svh - 150px) / 1.1856));margin:0 auto}
+.calls{position:relative}
+.calls div{position:absolute;left:14px;right:0;transform:translateY(-16px)}
+.calls b{display:block;font-weight:500;margin-bottom:8px}
+.calls p{font-size:16px;line-height:22px}
+.test{text-align:center;margin-top:clamp(100px,11vw,160px)}
+.test .b{margin:28px auto 0}
+.chart{width:min(600px,100%);margin:72px auto 0}
+.chart .cap{font-size:14px;color:var(--mute);margin-bottom:28px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible;font:300 14px var(--sans)}
+.chart .ln{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
+.chart.in .ln{stroke-dashoffset:0}
+.chart .dt{opacity:0;transition:opacity .5s 1.2s}.chart.in .dt{opacity:1}
+.leg{display:grid;grid-template-columns:auto auto;justify-content:center;gap:8px 40px;margin:32px 0 28px;font-size:15px;text-align:left}
+.leg span{display:flex;align-items:center;gap:10px}
+.leg i{width:26px;border-top:2px solid}
+@media(max-width:620px){.fig{grid-template-columns:1fr}.calls{display:grid;gap:24px;margin-top:32px}.calls div{position:static;transform:none}}
+</style>
+<section class="stc" id="structure" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
+<figure class="fig rv"><img src="img/section.jpg" width="1410" height="2376" alt="Cutaway of Rêverie showing sound paths from the tweeter, reflector and woofer" loading="lazy">
+<div class="calls">
+<div style="top:31.57%"><b>Tractrix Reflection Surface</b><p>A tractrix-curved surface spreads treble across the room.</p></div>
+<div style="top:55.68%"><b>Rear Wave Dissipation Tube</b><p>A narrow chamber behind the tweeter absorbs rear-wave reflections.</p></div>
+<div style="top:80.05%"><b>Spatial Bass Diffusion</b><p>Fires bass upward for less directional sound.</p></div>
+</div></figure>
+<div class="test rv"><h2 class="st">Off to the side, still clear</h2>
+<div class="b"><p>Treble drops ~2 dB to the side (90°) and ~1 dB from 30° down to 60° up, vs. ~11 dB and 5–8 dB for a typical monitor (Genelec 8010).</p></div></div>
+<div class="chart" id="chart"><p class="cap c">Treble level off-axis (10–18 kHz)</p><svg id="ch" role="img" aria-label="Treble level off-axis: Rêverie drops about 2 dB at 90 degrees horizontally and about 1 dB vertically; Genelec 8010 drops about 11 dB horizontally and 5 to 8 dB vertically."></svg>
+<div class="leg"><span><i style="border-color:#7a231c"></i>Rêverie</span><span><i style="border-color:#8a8a8a"></i>Genelec 8010</span><span><i style="border-color:#555"></i>Horizontal (side)</span><span><i style="border-color:#555;border-top-style:dashed"></i>Vertical (up)</span></div>
+<p class="note c">In-room, 0.7 m, pink noise, smartphone, 10–18 kHz; ±2 dB.</p></div>
+</div></section>
+
+<style>
+.insp{text-align:center}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;max-width:1160px;margin:56px auto 0;text-align:center}
+.tri img{aspect-ratio:3/4;object-fit:cover;margin-bottom:28px}
+.tri p{font-size:16px;line-height:22px;max-width:320px;margin:0 auto}.tri b{display:block;font-weight:500}
+@media(max-width:760px){.tri{grid-template-columns:1fr;gap:64px}.tri figure{width:min(420px,86%);margin:0 auto}}
+</style>
+<section class="insp"><div class="wrap">
+<span class="lab rv">Inspirations</span>
+<div class="tri">
+<div class="rv"><figure><img src="img/insp-buddha.jpg" width="673" height="1200" alt="Buddha statue in mist" loading="lazy"></figure><p><b>Serenity of Buddha statues</b>A subtle forward tilt creates a gentle downward gaze, bringing the form closer to people and space.</p></div>
+<div class="rv"><figure><img src="img/insp-violin.jpg" width="736" height="1110" alt="Violin strings and body" loading="lazy"></figure><p><b>Tension in violin strings</b>Strings are anchored at both ends and lifted at center, forming a visible tension and controlled curvature.</p></div>
+<div class="rv"><figure><img src="img/insp-architecture.jpg" width="600" height="400" alt="Cable-stayed architectural structure" loading="lazy"></figure><p><b>Spatial order of architecture</b>Forces, vision, and movement are guided through lines, extending into space as a balanced system.</p></div>
+</div>
+</div></section>
+
+<style>
+.cl{position:relative;max-width:1200px;margin:clamp(100px,11vw,160px) auto 0;aspect-ratio:1200/1760}
+.cl>*{position:absolute}
+.cl img{height:100%;object-fit:cover}
+.cl .pk img{height:auto;aspect-ratio:1}
+.cl .pk .lab{margin-bottom:12px}
+@media(max-width:760px){.cl{aspect-ratio:auto;display:flex;flex-direction:column;gap:20px}.cl>*{position:static;width:auto!important;height:auto!important}.cl img{height:auto;aspect-ratio:auto}.cl .a{width:100%!important}.cl .s{width:72%!important}.cl .s.r{align-self:flex-end}.cl .pk{margin-top:44px}.cl .pk img{width:72%}}
+</style>
+<section class="sp" id="space"><div class="wrap">
+<div class="duo flip">
+<figure class="rv"><img src="img/space-shelf.jpg" width="1600" height="2400" alt="Rêverie in front of a wooden shelf of ceramics" loading="lazy"></figure>
+<div class="tx rv"><span class="lab">Living Within Space</span><p>Observed through interior environments.<br><span style="color:var(--soft)">Photographed at Design Within Reach and Arhaus, Pasadena, CA.</span></p></div>
+</div>
+<div class="cl">
+<figure class="a rv" style="left:0;top:0;width:65%;height:29.55%"><img src="img/space-marble.jpg" width="1600" height="1067" alt="Rêverie on a marble table near a sofa" loading="lazy"></figure>
+<figure class="s r rv" style="left:70%;top:7.95%;width:30%;height:30.68%"><img src="img/space-sofa.jpg" width="1600" height="2400" alt="Rêverie on a coffee table in a living room" loading="lazy"></figure>
+<figure class="s rv" style="left:10%;top:35.23%;width:30%;height:30.68%"><img src="img/space-bed.jpg" width="1600" height="2400" alt="Rêverie on a bedside table" loading="lazy"></figure>
+<figure class="a rv" style="left:45%;top:43.18%;width:55%;height:25%"><img src="img/space-bedroom.jpg" width="1600" height="1067" alt="Rêverie beside a bed" loading="lazy"></figure>
+<figure class="s rv" style="left:18.33%;top:71.02%;width:28.33%;height:28.98%"><img src="img/scene-mirror.jpg" width="1400" height="2100" alt="Rêverie in a bedroom beside a round mirror" loading="lazy"></figure>
+<div class="pk rv" style="left:65%;top:73.3%;width:35%"><span class="lab">Package Design</span><p>13″ × 13″ × 21″</p><img src="img/package.jpg" width="1024" height="1024" alt="Rêverie packaging box" loading="lazy" style="margin-top:32px"></div>
+</div>
+</div></section>
+
+<style>
+.ag{text-align:center}
+.ag .b{margin:28px auto 0}
+.dg{position:relative;container-type:inline-size;margin:0 auto;text-align:left}
+.dg span{position:absolute;white-space:pre;line-height:1.2;font-size:clamp(13px,calc(var(--f) * 100cqi),15px)}
+.dg .c{transform:translateX(-50%);text-align:center}.dg .e{transform:translateX(-100%)}
+#dr{--f:calc(10/584);width:min(1000px,100%,calc((100svh - 150px) / 1.3562))}#dl{--f:calc(10/555);width:min(1100px,100%,calc((100svh - 150px) / .6943))}
+.ag .sc{margin-top:clamp(80px,9vw,120px)}
+@media(max-width:700px){.sc{overflow-x:auto;scrollbar-width:thin}#dl{width:640px}#dr{width:720px}}
+</style>
+<section class="ag"><div class="wrap">
+<div class="rv"><h2 class="st">Nothing inside ages out</h2>
+<div class="b"><p>Rêverie’s passive design minimizes internal electronics by keeping the amplifier external. Its screw-fastened construction allows for complete disassembly, with individually replaceable drivers and crossover components. This extends the speaker’s lifespan and reduces electronic waste.</p></div></div>
+<div class="sc ex rv"><figure class="dg" id="dr"><img src="img/exploded.jpg" width="1460" height="1980" alt="Exploded view of Rêverie" loading="lazy"></figure></div>
+<div class="sc rv"><figure class="dg" id="dl"><img src="img/parts-flat.jpg" width="1387" height="963" alt="All components of Rêverie laid out flat" loading="lazy"></figure></div>
+</div></section>
+
+<style>
+.pr{text-align:center}
+.pr .sk{width:min(1000px,100%);margin:24px auto 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:clamp(88px,9vw,120px);text-align:left}
+.steps img{aspect-ratio:270/330;object-fit:contain;margin-bottom:28px}
+.steps p{font-size:15px;line-height:21px}.steps b{display:block;font-weight:500}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 28px}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.steps img{width:76%}}
+</style>
+<section class="pr" id="process"><div class="wrap">
+<span class="lab rv">Design Process</span>
+<figure class="sk rv"><img src="img/sketches.jpg" width="1617" height="1980" alt="Pages of speaker form sketches" loading="lazy"></figure>
+<div class="steps">
+<div class="rv"><img src="img/proc-rhythm.jpg" width="523" height="590" alt="Early sketch of the twisting form" loading="lazy"><p><b>From Rhythm to Form</b>The idea began with exploring how sound could diffuse into space. I sketched intuitively, capturing how music felt visually. Then I refined these abstract forms into a speaker design.</p></div>
+<div class="rv"><img src="img/proc-acoustic.jpg" width="612" height="670" alt="Side view sketch with sound reflection arrows" loading="lazy"><p><b>Acoustic Optimization</b>Then I explored the spatial relationship between the speaker and the curved surfaces, refining the sound reflection paths so the form more precisely follows function.</p></div>
+<div class="rv"><img src="img/proc-arch.jpg" width="533" height="670" alt="Geometric proportion drawing of the speaker" loading="lazy"><p><b>Architectural Approach</b>After establishing the core relationships, I began to approach the speaker as architecture. Rather than line-driven forms, I explored proportion through space and volume. I abstracted the curves into basic geometric masses and used the golden ratio to define their relationships.</p></div>
+<div class="rv"><img src="img/proc-digital.jpg" width="645" height="730" alt="Rhino surface model" loading="lazy"><p><b>Digital Refinement</b>I quickly built surfaces in Rhino, using digital modeling to explore and balance form, proportion, and function.</p></div>
+</div>
+</div></section>
+
+<style>
+.pt{text-align:center;padding-bottom:0}
+.pt .b{margin:0 auto}
+.row{display:flex;justify-content:center;gap:30px;margin:80px auto 0;max-width:1200px}
+.row figure{flex:0 1 var(--w0)}
+.row img{aspect-ratio:var(--a);object-fit:cover}
+.row.eq{align-items:flex-end;gap:40px}
+@media(max-width:760px){.row{flex-direction:column;align-items:center;gap:20px}.row figure{flex:none;width:100%}.row.p3 figure{width:min(100%,420px)}}
+</style>
+<section class="pt"><div class="wrap">
+<div class="rv"><span class="lab">First Prototype</span><div class="b"><p>The first 3D-printed model was a non-functional form study, used to evaluate proportions in real scale and test 3D print feasibility.<br>This iteration revealed the need to better integrate the base with the complex upper surfaces as a cohesive whole.</p></div></div>
+<div class="row p3"><figure class="rv" style="--w0:380px;--a:3/4"><img src="img/proto1-main.jpg" width="1400" height="1867" alt="First prototype, white 3D print" loading="lazy"></figure><figure class="rv" style="--w0:380px;--a:3/4"><img src="img/proto1-parts.jpg" width="1400" height="1133" alt="First prototype parts" loading="lazy"></figure><figure class="rv" style="--w0:380px;--a:3/4"><img src="img/proto1-front.jpg" width="1400" height="1867" alt="First prototype front view" loading="lazy"></figure></div>
+</div></section>
+<section class="pt"><div class="wrap">
+<div class="rv"><span class="lab">Second Prototype</span><div class="b"><p>In the second iteration, I refined the curvature to guide visual flow. The base was split into upper and lower sections to reduce perceived thickness, inspired by the iPhone’s camera lens. All audio components were integrated and tested for sound output.</p></div></div>
+<div class="row"><figure class="rv" style="--w0:585px;--a:3/4"><img src="img/proto2-shadow.jpg" width="1400" height="2100" alt="Second prototype casting a shadow" loading="lazy"></figure><figure class="rv" style="--w0:585px;--a:3/4"><img src="img/proto2-split.jpg" width="1157" height="1968" alt="Second prototype with split base" loading="lazy"></figure></div>
+</div></section>
+<section class="pt" style="padding-bottom:0"><div class="wrap">
+<div class="rv"><span class="lab">CMF Exploration</span><div class="b"><p>By placing the model in a furniture context, I began exploring CMF. I combined metal and wood, using a warm glossy finish to highlight the surfaces and help the speaker integrate into a cozy environment.</p></div></div>
+<div class="row eq"><figure class="rv" style="--w0:425px;--a:1400/933"><img src="img/proto2-blinds.jpg" width="1400" height="933" alt="Second prototype by window blinds" loading="lazy"></figure><figure class="rv" style="--w0:311px;--a:1400/1747"><img src="img/cmf-lamp.jpg" width="1400" height="1747" alt="Model under a warm wall lamp" loading="lazy"></figure><figure class="rv" style="--w0:385px;--a:1400/1139"><img src="img/cmf-colors.jpg" width="1400" height="1139" alt="Three color and finish studies" loading="lazy"></figure></div>
+</div></section>
+
+<style>
+.mk{text-align:center;padding-bottom:0}
+.mk .b{margin:0 auto}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(var(--g),calc((100vw - var(--w))/2));scroll-padding-inline:max(var(--g),calc((100vw - var(--w))/2));margin-top:80px;cursor:grab}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 min(360px,72vw);scroll-snap-align:start}
+.strip img{aspect-ratio:3/4;object-fit:cover}
+.ctl{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.ctl button{width:44px;height:44px;border:1px solid var(--rule);background:none;color:var(--ink);font:300 18px/1 var(--sans);cursor:pointer;border-radius:0;transition:border-color .3s}
+.ctl button:hover,.ctl button:focus-visible{border-color:var(--ink);outline:none}
+.lu{position:relative;margin-top:120px;container-type:inline-size;overflow:hidden}
+.lu img{aspect-ratio:1440/793;object-fit:cover}
+.lu span{position:absolute;top:19%;transform:translateX(-50%);white-space:nowrap;color:#bdbdbd;font-size:clamp(11px,1.15cqi,16px)}
+@media(max-width:620px){.lu .sc2{overflow-x:auto}.lu .in{width:760px;position:relative;container-type:inline-size}}
+</style>
+<section class="mk" id="making">
+<div class="wrap rv"><span class="lab">Model Making</span><div class="b"><p>The parts were 3D printed or CNC machined, then sanded by hand and spray-painted before assembly into a full-scale working prototype.</p></div></div>
+<div class="strip" id="strip" tabindex="0" aria-label="Model making photos">
+<figure><img src="img/make-parts.jpg" width="1366" height="1024" alt="3D printed parts" loading="lazy"></figure>
+<figure><img src="img/make-clamps.jpg" width="1280" height="1707" alt="Wood parts glued in clamps" loading="lazy"></figure>
+<figure><img src="img/make-sanding.jpg" width="1280" height="1707" alt="Sanding a printed part" loading="lazy"></figure>
+<figure><img src="img/make-cnc.jpg" width="1280" height="1707" alt="CNC milling the wooden chamber" loading="lazy"></figure>
+<figure><img src="img/make-primer.jpg" width="1280" height="1707" alt="Primed parts on stands" loading="lazy"></figure>
+<figure><img src="img/make-filler.jpg" width="960" height="1280" alt="Filling and sanding the base" loading="lazy"></figure>
+<figure><img src="img/make-spray.jpg" width="1280" height="1707" alt="Parts set up for spray painting" loading="lazy"></figure>
+<figure><img src="img/make-wood.jpg" width="1276" height="1702" alt="Finishing the cherrywood chamber" loading="lazy"></figure>
+</div>
+<div class="wrap"><div class="ctl"><button id="pv" aria-label="Previous photo">←</button><button id="nx" aria-label="Next photo">→</button></div></div>
+<figure class="lu rv"><div class="sc2"><div class="in">
+<img src="img/lineup.jpg" width="2400" height="1322" alt="Packaging, appearance prototype, functional prototype, final model and scale model in a row" loading="lazy">
+<span style="left:12.9%">Packaging</span><span style="left:30.8%">Appearance Prototype</span><span style="left:49.6%">Functional Prototype</span><span style="left:70.8%">Final Model</span><span style="left:85.2%">Scale Model</span>
+</div></div></figure>
+</section>
+
+<style>
+footer .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:64px;padding-bottom:64px;color:var(--mute);font-size:15px}
+footer b{font:400 22px/1 var(--serif);color:var(--ink)}
+</style>
+<footer><div class="wrap"><b>Rêverie</b><span>Yiding (Simon) Fan</span></div></footer>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L=[["Tractrix reflector",243.5,374,69,"l"],["Acoustic foam",336,374,62,"l"],["Chamber cover",428.5,374,67,"l"],["Rear-wave tube",54,469,68,"e"],["1″ tweeter",171.5,513,45,"c"],["4″ woofer",511.5,581,42,"l"],["Terminal cup",205,708,55,"l"],["Cherrywood\nWoofer Chamber",286,708,74,"c"],["Passive crossover",402.5,708,78,"l"]];
+const R=[["1″ tweeter",900,170,45,"c"],["Electroplated aluminum alloy",1078.2,307.1],["4″ woofer\nAcoustic Absorption Foam",1077.2,436.7],["Cherrywood Woofer\nChamber Cover (Laser Cut)",1079,483.8],["PCB",1079.2,562.2],["Cherrywood\nWoofer Chamber (3-axis CNC)",1079.1,580.3],["Acoustic Absorption Foam",957.6,681.6],["Terminal Cup",957.7,702.9],["W × L × H\n12″ × 11″ × 20″",1079.1,726]];
+const put=(id,list,ox,oy,w,h)=>{const f=document.getElementById(id);for(const[t,x,y,bw,m]of list){const s=document.createElement('span');s.textContent=t;let px=x;if(m==='c'){px=x+bw/2;s.className='c'}else if(m==='e'){px=x+bw;s.className='e'}s.style.left=((px-ox)/w*100)+'%';s.style.top=((y-oy)/h*100)+'%';f.appendChild(s)}};
+put('dl',L,20,355,555,385);put('dr',R,640,0,584,792);
+const ex=document.querySelector('.ex.sc');if(ex)ex.scrollLeft=ex.scrollWidth;
+
+const svg=document.getElementById('ch'),chart=document.getElementById('chart');
+const S=[{c:'#7a231c',d:'',p:[[0,0],[90,-2]]},{c:'#7a231c',d:'4 4',p:[[0,0],[30,-1],[60,-1]]},{c:'#8a8a8a',d:'',p:[[0,0],[90,-11]]},{c:'#8a8a8a',d:'4 4',p:[[0,0],[30,-5],[60,-8]]}];
+const draw=()=>{const W=svg.clientWidth||480,H=Math.round(W*.6),l=58,r=16,t=10,b=46,x=a=>l+a/90*(W-l-r),y=v=>t+(-v)/12*(H-t-b);
+ let o='';for(const v of[0,-3,-6,-9,-12]){o+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#d9d9d9"/><text x="${l-10}" y="${y(v)+5}" text-anchor="end" fill="#333">${v===0?'0':'−'+(-v)} dB</text>`}
+ for(const a of[0,30,60,90])o+=`<line x1="${x(a)}" x2="${x(a)}" y1="${y(-12)}" y2="${y(-12)+5}" stroke="#999"/><text x="${x(a)}" y="${y(-12)+23}" text-anchor="middle" fill="#333">${a}°</text>`;
+ o+=`<text x="${(l+W-r)/2}" y="${H-4}" text-anchor="middle" fill="#6e6e6e">Off-axis angle</text>`;
+ for(const s of S){const pts=s.p.map(q=>[x(q[0]),y(q[1])]);let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+  o+=`<g><polyline class="ln" style="--l:${Math.ceil(len)}" fill="none" stroke="${s.c}" stroke-width="1.6" points="${pts.map(p=>p.join(',')).join(' ')}"/>${s.d?`<polyline fill="none" stroke="#f4f4f4" stroke-width="2.4" stroke-dasharray="4 4" stroke-dashoffset="4" points="${pts.map(p=>p.join(',')).join(' ')}"/>`:''}</g>`;
+  for(const q of s.p.slice(1))o+=`<circle class="dt" cx="${x(q[0])}" cy="${y(q[1])}" r="3.5" fill="${s.c}"/>`}
+ o+=`<circle cx="${x(0)}" cy="${y(0)}" r="3.5" fill="#333"/>`;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+
+const st=document.getElementById('strip');
+const step=d=>{const f=st.querySelector('figure');st.scrollBy({left:d*(f.getBoundingClientRect().width+16),behavior:RM?'auto':'smooth'})};
+document.getElementById('pv').addEventListener('click',()=>step(-1));
+document.getElementById('nx').addEventListener('click',()=>step(1));
+st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+const n44=document.getElementById('n44');let counted=false;
+const count=()=>{if(counted||RM)return;counted=true;const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);n44.textContent=Math.round(44*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+
+const els=[...document.querySelectorAll('.rv')];
+if(RM||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));chart.classList.add('in')}
+else{
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const el=e.target;
+   const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));const i=Math.max(0,sib.indexOf(el));
+   el.style.transitionDelay=(Math.min(i,4)*0.12)+'s';el.classList.add('in');io.unobserve(el);
+   if(el.contains(n44))count()}},{rootMargin:'0px 0px -10% 0px'});
+ els.forEach(e=>io.observe(e));
+ const co=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){chart.classList.add('in');co.disconnect()}},{threshold:.35});co.observe(chart);
+}
+}
+</script>
+</body>
+</html>
