@@ -34,10 +34,12 @@ section{padding:var(--sec) 0;position:relative}
 /* hero: whole render, never cropped, title on its dark left side */
 .hero{padding:0}
 .hero .fr{position:relative;width:min(100%,calc((100svh - 72px) * 1.5444));margin:0 auto}
-.hero .t{position:absolute;z-index:2;left:6.2%;top:9%;color:#f4f4f4;padding-left:14px;border-left:1px solid rgba(244,244,244,.6)}
+.hero .t{position:absolute;z-index:2;left:6.2%;top:9%;color:#f4f4f4}
+.hero .r{width:93px;border-top:1px solid rgba(244,244,244,.5);margin:16px 0 14px}
+.hero .fr img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%)}
 .hero h1{margin:0;font:400 clamp(30px,3.2vw,46px)/1.05 var(--serif)}
-.hero p{font-size:15px;line-height:21px;margin-top:16px;color:rgba(244,244,244,.82)}
-@media(max-width:620px){.hero .t{position:static;color:var(--ink);border-color:var(--rule);margin:40px var(--g) 28px}.hero p{color:var(--mute)}}
+.hero p{font-size:15px;line-height:21px;color:rgba(244,244,244,.82)}
+@media(max-width:620px){.hero .t{position:static;color:var(--ink);margin:40px var(--g) 28px}.hero .r{border-color:var(--rule)}.hero .fr img{-webkit-mask-image:none;mask-image:none}.hero p{color:var(--mute)}}
 
 /* intro */
 .intro .st{font-size:clamp(28px,2.6vw,36px);line-height:1.22}
@@ -126,7 +128,7 @@ footer .nx{font:300 15px/1 var(--sans);color:var(--mute)}footer .nx:hover{color:
 <nav class="nav"><div class="wrap"><a class="home" href="../">Simon F. Design</a><div><a href="#calendar">A Personal Calendar</a><a href="#year">A Year in Light</a><a href="#form">Giving Time a Form</a><a href="#living">Living with Light</a><a href="#making">Model Making</a></div></div></nav>
 
 <section class="hero"><div class="fr">
- <div class="t"><h1>the<br>Lighthouse</h1><p>A year of memories, captured in color.</p></div>
+ <div class="t"><h1>the<br>Lighthouse</h1><div class="r"></div><p>A year of memories, captured in color.</p></div>
  <img src="img/hero.jpg" width="2400" height="1554" alt="The Lighthouse lamp on a bedside table at night, its base glowing">
 </div></section>
 
