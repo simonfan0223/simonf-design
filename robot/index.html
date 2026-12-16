@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIRST Global Challenge — Simon F. Design</title>
+<meta name="description" content="Team China’s competition robot for the 2023 FIRST Global Challenge in Singapore. Mechanical design by Yiding (Simon) Fan.">
+<style>
+:root{color-scheme:dark;--bg:#101025;--ink:#f4f4f4;--mute:#9a9a9a;--rule:#5c5c5c;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--serif:Optima,"Optima nova",Candara,"Segoe UI",sans-serif;--w:1200px;--sec:clamp(56px,5.6vw,80px);--blk:clamp(56px,6vw,96px);--g:clamp(20px,5vw,120px);--gap:clamp(20px,2.6vw,40px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/24px var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}figure{margin:0}p{margin:0}a{color:inherit}
+.wrap{max-width:calc(var(--w) + 2*var(--g));margin:0 auto;padding:0 var(--g)}
+section{padding:var(--sec) 0;position:relative}
+.ctr{text-align:center}
+.b{max-width:620px}.b p+p{margin-top:24px}.ctr .b{margin:0 auto}
+/* type scale: 52 name / 40 statement / 28 section / 17 body+items / 14 notes */
+.lab{display:block;font:300 28px/34px var(--sans);color:var(--ink);margin:0 0 40px}
+.lab::after{content:"";display:block;width:60px;border-top:1px solid var(--rule);margin:16px auto 0}
+.lab.l::after{margin-left:0}
+.it{display:block;font:500 17px/24px var(--sans);color:var(--ink);margin-bottom:4px}
+.ds{color:var(--mute)}
+.n{display:block;font-size:14px;line-height:20px;color:var(--mute);margin-bottom:8px}
+.note{font-size:14px;line-height:20px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+@media(max-width:760px){.lab{font-size:22px;line-height:28px;margin-bottom:32px}}
+
+.nav{position:sticky;top:0;z-index:9;background:rgba(16,16,37,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.nav .home{font:400 22px/1 var(--serif);text-decoration:none}
+.nav div{display:flex;gap:32px;overflow-x:auto;scrollbar-width:none}
+.nav div a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:12px 0;transition:color .3s}
+.nav div a:hover{color:var(--ink)}
+@media(max-width:760px){.nav .wrap{min-height:56px}.nav div{display:none}}
+
+/* hero */
+.hero{padding-top:clamp(24px,3vw,48px)}
+.hero h1{margin:0;font:300 clamp(32px,2.9vw,42px)/1.05 var(--sans)}
+.hero p{margin-top:8px;font-size:15px;line-height:21px;color:rgba(244,244,244,.82)}
+.meta{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 32px;margin:48px auto 0;padding-top:18px;border-top:1px solid var(--rule);max-width:620px;font-size:14px;line-height:24px;color:var(--mute)}
+
+.hero .g{display:grid;grid-template-columns:38% 62%;align-items:center}
+.hero .tx{position:relative;z-index:1}
+.hero img{width:112%;margin-left:-9%;mask-image:linear-gradient(to right,transparent 11%,rgba(0,0,0,.12) 13%,rgba(0,0,0,.78) 17%,#000 21%,#000 81%,rgba(0,0,0,.78) 85%,rgba(0,0,0,.12) 89%,transparent 91%),linear-gradient(to bottom,transparent,#000 5%,#000 77%,rgba(0,0,0,.92) 81%,rgba(0,0,0,.4) 89%,rgba(0,0,0,.06) 96%,transparent 99%);mask-composite:intersect}
+#mechanics .b{margin:0 auto;text-align:center}
+.map,.drawing{position:relative;margin:var(--gap) auto 0}
+.map{max-width:1160px}
+.route{position:absolute;width:51.06%;left:26.31%;top:34.3%}
+.steps{display:none}
+.drawing{max-width:900px;aspect-ratio:390/382;overflow:hidden}
+.drawing img{position:absolute;left:-34.4%;top:0;width:178%}
+.drawing svg{position:absolute;inset:0;width:100%;height:100%;font:300 7px var(--sans);fill:currentColor}
+.photos,.results{display:grid;gap:var(--gap);max-width:1100px;margin:var(--blk) auto 0}
+.photos{--gap:clamp(10px,1.3vw,20px);grid-template-columns:1.1fr 1fr}
+.photos figure{position:relative}
+@media(min-width:821px){.photos figure img{position:absolute;inset:0;height:100%;object-fit:cover}}
+.pair{display:grid;gap:var(--gap)}
+.results{grid-template-columns:2fr 1fr}
+.results>img{height:100%;object-fit:cover}
+.awards .it{margin-bottom:8px}
+@media(max-width:820px){
+ .hero .g,.photos,.results{grid-template-columns:1fr}
+ .hero img{width:110%;margin:16px -5% 0}
+ .steps{display:block;text-align:left;width:fit-content;margin:24px auto 0;padding-left:20px}
+ .results .pair{grid-template-columns:1fr 1fr;align-items:center}
+ .results>img{height:auto}
+ .drawing svg{font-size:8.5px}
+}
+footer .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:64px;padding-bottom:64px;color:var(--mute);font-size:15px}
+footer .home{font:400 22px/1 var(--serif);color:var(--ink);text-decoration:none}
+footer .nx{color:var(--mute);text-decoration:none}footer .nx:hover{color:var(--ink)}
+</style>
+<link rel="stylesheet" href="score.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap"><a class="home" href="../">Simon F. Design</a><div><a href="#challenge">FIRST Global Challenge</a><a href="#role">My Role</a><a href="#score">How to Score</a><a href="#mechanics">Mechanical Architecture</a><a href="#results">Competition Results</a></div></div></nav>
+<main>
+<section class="hero"><div class="wrap"><div class="g">
+ <div class="tx"><h1>Robot Design for the<br>FIRST Global Challenge</h1><p>Team China · Singapore 2023</p></div>
+ <img src="img/hero.png" width="2400" height="1800" fetchpriority="high" alt="Team China’s robot with an orange rotating intake and a vertical lift">
+</div></div></section>
+<section class="ctr" id="challenge"><div class="wrap rv">
+ <h2 class="lab">FIRST Global Challenge</h2>
+ <div class="b"><p>FIRST Global invites each country to send one team of high school students to its annual robotics competition. In 2023, 191 teams competed in Singapore.</p></div>
+</div></section>
+<section class="ctr" id="role"><div class="wrap rv">
+ <h2 class="lab">My Role</h2>
+ <div class="b"><p>Lead mechanical designer and lead driver<br>CAD modeling and team branding</p></div>
+ <div class="meta rv"><span>Team Project</span><span>SOLIDWORKS</span></div>
+</div></section>
+<section class="ctr" id="score"><div class="wrap">
+ <div class="rv"><h2 class="lab">How to Score</h2>
+ <div class="b"><p>In Hydrogen Horizons, small balls represented hydrogen and large balls represented oxygen. Aligning their containers increased the score. In the final 30 seconds, robots earned additional points by hanging from the central frame.</p></div></div>
+ <div class="run"><div class="stage">
+ <figure class="map">
+  <img src="img/field.png" width="2400" height="1799" loading="lazy" alt="Hydrogen Horizons competition field with two high goals and a central frame">
+  <img class="route" src="img/route.svg" alt="Collect both ball sizes, put small balls in the container and shoot large balls into the high goal. Repeat, then push the container under the goal and hang from the central frame.">
+ </figure>
+ <ol class="steps note"><li>Collect both ball sizes.</li><li>Put small balls in the container.</li><li>Shoot large balls into the high goal. Repeat steps 1–3.</li><li>Push the container under the high goal.</li><li>Hang from the central frame.</li></ol>
+ </div></div>
+</div></section>
+<section id="mechanics"><div class="wrap">
+ <h2 class="lab ctr rv">Mechanical Architecture</h2>
+ <div class="b rv"><p>Team China’s robot collects and sorts two sizes of balls, then hangs from the central frame at the end of the match.</p></div>
+ <figure class="drawing rv">
+ <img src="img/cad.png" width="2400" height="1314" loading="lazy" alt="Axonometric assembly drawing of the competition robot">
+ <svg viewBox="0 56 390 382" role="img" aria-label="Launcher, lift, chain drive, intake and chassis">
+  <g stroke="currentColor" stroke-width=".35" fill="none" opacity=".75">
+   <path d="M46 120H108L151 162 M350 108H315L299 144 M365 218H320L300 235 M12 280H68L115 265 M46 407H100L137 371"/>
+  </g>
+  <text x="46" y="115">Launcher</text><text x="350" y="103" text-anchor="end">Lift</text>
+  <text x="365" y="213" text-anchor="end">Chain drive</text><text x="12" y="275">Intake</text><text x="46" y="402">Chassis</text>
+ </svg>
+ </figure>
+ <div class="photos rv"><figure><img src="img/work.jpg" width="1279" height="1706" loading="lazy" alt="Assembled robot in the workshop"></figure>
+ <div class="pair"><img src="img/field-view.jpg" width="522" height="348" loading="lazy" alt="Overhead view of the competition field during a match"><img src="img/hang.jpg" width="522" height="348" loading="lazy" alt="Team China’s robot hanging from the frame in the final seconds"></div></div>
+</div></section>
+<section id="results" class="ctr"><div class="wrap">
+ <div class="awards rv"><h2 class="lab">Competition Results</h2>
+ <b class="it">World Champion</b><p>Engineering Design Award · Gold<br>Grand Challenge Award · Bronze</p></div>
+ <div class="results"><img class="rv" src="img/team.jpg" width="1533" height="1022" loading="lazy" alt="Team China holding the national flag on stage">
+ <div class="pair"><img class="rv" src="img/medals.jpg" width="685" height="867" loading="lazy" alt="Competition medals"><img class="rv" src="img/badge.jpg" width="685" height="484" loading="lazy" alt="Yiding Fan’s competition badge and gold medal"></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="home" href="../">Simon F. Design</a><a class="nx" href="../reverie/">Rêverie →</a><span>Yiding (Simon) Fan</span></div></footer>
+
+<script>
+{
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ addEventListener('load',()=>scrollTo(0,0));
+ document.querySelectorAll('.nav a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+<script src="score.js"></script>
+</body>
+</html>
