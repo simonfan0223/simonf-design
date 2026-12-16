@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simon F. Design — Yiding (Simon) Fan</title>
+<title>SimonF. Design — Yiding (Simon) Fan</title>
 <meta name="description" content="Industrial design portfolio of Yiding (Simon) Fan.">
 <style>
 :root{color-scheme:light;--bg:#f4f4f4;--ink:#111;--mute:#6e6e6e;--rule:#9a9a9a;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--serif:Optima,"Optima nova",Candara,"Segoe UI",sans-serif;--g:clamp(20px,5vw,120px);--sec:clamp(56px,5.6vw,80px)}
@@ -12,54 +12,144 @@ body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/24px var(--san
 img{display:block;width:100%;height:auto}figure{margin:0}p{margin:0}a{color:inherit}
 .wrap{max-width:calc(1200px + 2*var(--g));margin:0 auto;padding:0 var(--g)}
 .lab{display:block;font:500 14px/18px var(--sans);color:var(--mute);margin:0 0 20px}
-.nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px}
-.nav b{font:400 22px/1 var(--serif)}
-.nav a{color:var(--mute);text-decoration:none;font-size:15px}.nav a:hover{color:var(--ink)}
 .me{display:flex;align-items:flex-end;gap:32px;padding:var(--sec) 0}
 .me img{width:162px;flex:none}
 .me h1{margin:0 0 10px;font:300 clamp(28px,3vw,40px)/1.15 var(--sans)}
 .me a{color:var(--mute);text-decoration:none;font-size:15px}.me a:hover{color:var(--ink)}
-.pj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px}
-.pj a,.pj div{display:block;text-decoration:none}
-.pj .im{aspect-ratio:3/2;overflow:hidden;background:#e9e9e9}
-.pj .im img{height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.pj a:hover .im img{transform:scale(1.03)}
-.pj p{margin-top:14px;font-size:16px;line-height:22px;display:flex;gap:14px}
-.pj p span{color:var(--mute)}
-.pj a p::after{content:"→";margin-left:auto;color:var(--mute);transition:transform .4s}.pj a:hover p::after{transform:translateX(4px);color:var(--ink)}
-.pj div{opacity:.55}
 .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,2fr);gap:40px;padding:var(--sec) 0;margin-top:var(--sec);border-top:1px solid var(--rule)}
 .info p{font-size:15px;line-height:22px}.info p+p{margin-top:14px}
 .info ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:24px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:64px;color:var(--mute);font-size:15px}
-@media(max-width:700px){.pj{grid-template-columns:1fr;gap:40px}.info{grid-template-columns:1fr 1fr}.info .sk{grid-row:span 2}.me{gap:20px}.me img{width:112px}}
-</style>
-<style>/* phone tweaks */@media(max-width:700px){.nav a{display:none}.me{align-items:center}.info{grid-template-columns:1fr;gap:36px}.info .sk{grid-row:auto}.info .sk ul{display:flex;flex-wrap:wrap;gap:2px 18px}}</style>
-</head>
-<body>
-<nav class="nav"><div class="wrap"><b>Simon F. Design</b><a href="mailto:simonfan0223@gmail.com">simonfan0223@gmail.com</a></div></nav>
 
-<main class="wrap">
+
+:root{--bg:#fafaf9;--edge:clamp(24px,4.5vw,100px);--top:clamp(105px,18svh,245px)}
+body{display:grid;grid-template-columns:18vw 1fr;grid-template-rows:var(--top) auto;padding:0 var(--edge)}
+button{font:inherit;border:none;padding:0;background:none;cursor:pointer;color:inherit}
+#brand{font:400 clamp(19px,1.85vw,29px)/1 var(--serif);grid-column:1/-1;justify-self:start;align-self:center}
+nav{display:flex;flex-direction:column;align-items:start;gap:12px;font-size:16px}
+#about{color:var(--mute)}
+#about:hover{color:black}
+main{display:flex;height:clamp(310px,65svh,62vw);--ease:cubic-bezier(.28,.68,.24,1);gap:clamp(4px,.5vw,10px)}
+main a{position:relative;flex:25 1 0%;transition:flex-grow .78s var(--ease);text-decoration:none}
+figure{height:100%;position:relative;overflow:hidden;background:#111}
+figure img{position:absolute;top:50%;left:50%;height:100%;width:100%;object-fit:cover;object-position:var(--x) var(--y);transform:translate(-50%,-50%) scale(var(--zoom,1));transform-origin:50% 50%;filter:var(--grade,none)}
+main a:nth-child(1){--x:46%;--y:59%;--grade:grayscale(1)}
+main a:nth-child(2){--x:69%;--y:48%}
+/* Anchor the closed view to the printed label. Keep the entire box inside the open view. */
+main a:nth-child(3) figure{container-type:size;background:#091421}
+main a:nth-child(3) figure:before{content:"";position:absolute;inset:0;background:url(cocktail/img/kit-closed.jpg) 50.7% 54% / 315% 360% no-repeat;transition:opacity .32s .45s}
+main a.active:nth-child(3) figure:before{opacity:0;transition-delay:0s}
+main a:nth-child(3) img{
+ width:312cqw;height:auto;top:0;transform:translate(-50.5%,-15.1%);
+ transition:width .85s var(--ease),top .85s var(--ease);
+ mask-image:linear-gradient(to right,transparent,black 7% 93%,transparent),linear-gradient(transparent,black 8% 94%,transparent);mask-composite:intersect
+}
+@container (aspect-ratio < 3/10){
+ main a:not(.active):nth-child(3) img{mask-image:linear-gradient(black 70%,transparent 81%)}
+}
+main a.active:nth-child(3) img{width:min(117cqw,76cqh);top:calc(50cqh - min(66.5cqw,43.2cqh))}
+.index{display:grid;gap:3px;margin:3px 0 18px}
+.index a{display:flex;align-items:baseline;gap:clamp(6px,1vw,18px);font-size:clamp(12px,1.06vw,16px);line-height:1.55;text-decoration:none;color:#777;padding:4px 0;transition:color .3s,transform .45s}
+.index small{font-size:.8em;font-variant-numeric:tabular-nums}
+.index a.active,.index a:hover,.index a:focus-visible{color:#111;transform:translateX(4px)}
+#about{color:var(--ink)}
+#about:hover{text-decoration:underline;text-underline-offset:4px}
+main a:nth-child(4) figure{background:#09234b}
+main a:nth-child(4) img{object-position:49% 50%;filter:brightness(0) invert(1);opacity:1}
+.caption{display:flex;align-items:baseline;gap:clamp(6px,.8vw,16px);padding-top:15px;font-size:clamp(13px,1.08vw,18px);line-height:1.3}
+.num{font-size:.8em;color:#797979;font-variant-numeric:tabular-nums}
+.name{transition:color .35s;white-space:nowrap}
+main[data-active] a{flex-grow:20}
+main[data-active] a.active{flex-grow:40}
+main[data-active] a:not(.active) .name{color:#777}
+main a:focus-visible{outline:1px solid #111;outline-offset:3px}
+dialog{width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink);padding:0;border:none}
+dialog .wrap{padding-block:5vh}
+#close{display:block;margin-left:auto}
+@media(max-width:1200px){.caption{display:grid;gap:5px}.name{max-width:100%}nav{font-size:14px}}
+main a{container-type:inline-size} @container (max-width:105px){.caption .name{white-space:normal;line-height:1.25}}
+@media(max-width:800px){:root{--top:16svh}main{height:55svh}.caption{font-size:12px}}
+@media(max-width:520px),(max-width:700px) and (hover:none){
+.index{display:none}body{display:block;padding:0 5vw}#brand{margin:32px 0}nav{flex-direction:row;gap:24px;margin-bottom:18px}
+main{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:24px 7px}
+main a{height:auto}figure{height:32svh}.caption{display:flex;padding-top:8px}
+.info{grid-template-columns:1fr;gap:30px}.me{gap:18px;align-items:center}.me img{width:24vw}.me h1{font-size:21px}.me a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){main *{transition:none!important}}
+</style></head>
+<body>
+<button id="brand">SimonF. Design</button>
+<nav><button id="projects" aria-current="page">Projects</button>
+<div class="index">
+<a href="reverie/"><small>01</small>Speaker</a>
+<a href="lighthouse/"><small>02</small>Lighting</a>
+<a href="cocktail/"><small>03</small>Packaging</a>
+<a href="robot/"><small>04</small>Robotics</a>
+</div><button id="about" aria-haspopup="dialog">About</button></nav>
+<main aria-label="Selected projects">
+<a href="reverie/"><figure><img alt="" src="reverie/img/scene-olive.jpg"></figure><div class="caption"><div class="num">01</div><span class="name">Rêverie</span></div></a>
+<a href="lighthouse/"><figure><img alt="" src="lighthouse/img/hero.jpg"></figure><div class="caption"><div class="num">02</div><span class="name">The Lighthouse</span></div></a>
+<a href="cocktail/"><figure><img alt="" src="cocktail/img/kit-closed.jpg"></figure><div class="caption"><div class="num">03</div><span class="name">Takeaway Cocktail</span></div></a>
+<a href="robot/"><figure><img alt="" src="robot/img/cad.png"></figure><div class="caption"><div class="num">04</div><span class="name">FIRST Global</span></div></a>
+
+</main>
+<dialog aria-label="About Simon"><div class="wrap"><button id="close">Close ×</button>
  <header class="me">
   <img src="img/portrait.jpg" width="600" height="600" alt="Yiding (Simon) Fan with a Leica camera">
   <div><h1>YIDING (SIMON) FAN</h1><a href="mailto:simonfan0223@gmail.com">simonfan0223@gmail.com</a></div>
  </header>
-
- <span class="lab">CONTENTS</span>
- <div class="pj">
-  <a href="reverie/index.html"><figure class="im"><img src="img/t-reverie.jpg" width="1000" height="1561" alt="Rêverie speaker surface detail"></figure><p><span>1</span>Speaker — Rêverie</p></a>
-  <a href="lighthouse/index.html"><figure class="im"><img src="img/t-lighthouse.jpg" width="1200" height="800" alt="The Lighthouse lamp"></figure><p><span>2</span>Night Light — the Lighthouse</p></a>
-  <a href="cocktail/index.html"><figure class="im"><img src="img/t-package.jpg" width="1200" height="800" alt="Takeaway Cocktail package" loading="lazy"></figure><p><span>3</span>Cocktail Package — Takeaway Cocktail</p></a>
-  <a href="robot/index.html"><figure class="im"><img src="img/t-robot.jpg" width="1200" height="657" alt="Robot" loading="lazy"></figure><p><span>4</span>Robot</p></a>
- </div>
 
  <section class="info">
   <div class="sk"><span class="lab">SKILLS</span><ul><li>Rhino</li><li>Solidworks</li><li>Fusion 360</li><li>KeyShot</li><li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Lightroom</li></ul></div>
   <div><span class="lab">EDUCATION</span><p>University of Washington<br>B.Des. Industrial Design, Expected 2029</p><p>ArtCenter College of Design,<br>Product Design, 2025–2026</p></div>
   <div><span class="lab">DESIGN EXPERIENCE</span><p>Robotics designer for FIRST Tech Challenge<br>&amp; FIRST Global robotics competition</p><p>Founder &amp; main designer<br>of high school design club</p></div>
  </section>
-</main>
 
-<footer><div class="wrap"><span>Simon F. Design</span><span>Yiding (Simon) Fan</span></div></footer>
-</body>
-</html>
+</div></dialog>
+<script>
+const gallery=document.querySelector('main'), cards=[...gallery.children], bio=document.querySelector('dialog');
+const desktop=matchMedia('(min-width:521px) and (hover:hover)');
+const index=document.querySelector('.index'), links=[...index.children];
+let timer,opening=false;
+function select(card){
+ clearTimeout(timer);
+ if(opening)return;
+ gallery.toggleAttribute('data-active',!!card);
+ cards.forEach((el,i)=>{
+  el.classList.toggle('active',el===card);
+  links[i].classList.toggle('active',el===card);
+ });
+}
+function reset(){select(null)}
+cards.forEach((card,i)=>{
+ for(const target of [card,links[i]]){
+  target.onpointerenter=e=>{
+   if(!desktop.matches||e.pointerType==='touch')return;
+   clearTimeout(timer);timer=setTimeout(()=>select(card),95);
+  };
+  target.onpointerleave=()=>clearTimeout(timer);
+  target.onfocus=()=>{if(desktop.matches&&target.matches(':focus-visible'))select(card)};
+  if(i===2)target.onclick=e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+   const img=card.querySelector('img');
+   if(card.classList.contains('active')&&!img.getAnimations().length)return;
+   e.preventDefault();
+   if(opening)return;
+   select(card);opening=true;
+   const end=performance.now()+1100;
+   function proceed(){
+    if(performance.now()<end && img.getAnimations().length)requestAnimationFrame(proceed);
+    else location.assign(card.href);
+   }
+   requestAnimationFrame(()=>requestAnimationFrame(proceed));
+  };
+ }
+});
+index.onpointerleave=reset;
+index.onfocusout=reset;
+gallery.onpointerleave=reset;
+gallery.onfocusout=reset;
+desktop.onchange=reset;
+document.querySelector('#brand').onclick=document.querySelector('#projects').onclick=reset;
+document.querySelector('#about').onclick=()=>{reset();bio.showModal()};
+document.querySelector('#close').onclick=()=>bio.close();
+window.onpageshow=()=>{opening=false;reset()};
+</script></body></html>
