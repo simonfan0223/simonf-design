@@ -65,6 +65,12 @@ section{padding:var(--sec) 0;position:relative}
 .seq .cap{grid-row:2;margin-top:40px;font-size:16px;line-height:22px;color:var(--mute)}
 .seq .cap b{display:block;font-weight:300;color:var(--ink);margin-bottom:4px}
 .seq .c1{grid-column:1}.seq .c2{grid-column:3}.seq .c3{grid-column:5;width:250px}
+@media(min-width:761px){
+ .seq{grid-template-columns:1fr 5% 1fr 5% 1fr;column-gap:2%}
+ .seq .cap{align-self:start}
+ .seq .v3{justify-self:center}
+ .seq .c3{justify-self:center;max-width:100%}
+}
 @media(max-width:760px){.seq{grid-template-columns:1fr;gap:0;max-width:420px}.seq .ar{display:none}.seq .cap{grid-row:auto;grid-column:1;margin:24px 0 56px}.seq .v3{width:132px;margin:0}.seq>:nth-child(1){order:1}.seq .c1{order:2}.seq>:nth-child(3){order:3}.seq .c2{order:4}.seq>:nth-child(5){order:5}.seq .c3{order:6;width:auto}}
 
 /* giving time a form */
@@ -99,6 +105,9 @@ section{padding:var(--sec) 0;position:relative}
 footer .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:64px;padding-bottom:64px;color:var(--mute);font-size:15px}
 footer a{font:400 22px/1 var(--serif);color:var(--ink);text-decoration:none}
 footer .nx{font:300 15px/1 var(--sans);color:var(--mute)}footer .nx:hover{color:var(--ink)}
+#year .animating figure{position:relative}
+#year .animating :is(img,.ar,.cap){opacity:0;transition:opacity .45s ease}
+#year .animating img{transition-duration:.16s}
 </style>
 <style>
 /* unified type scale: 52 name / 40 statement / 28 section / 17 body+items / 14 notes */
@@ -215,7 +224,106 @@ Aluminum</span></figure>
  addEventListener('load',()=>scrollTo(0,0));
  document.querySelectorAll('.nav div a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
- document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ document.querySelectorAll('.rv:not(#year .seq)').forEach(el=>io.observe(el));
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches || !Element.prototype.animate)io.observe(document.querySelector('#year .seq'));
+}
+{
+ const seq=document.querySelector('#year .seq');
+ const figures=[...seq.querySelectorAll('figure')];
+ const mobile=matchMedia('(max-width:760px)');
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ // Original artwork coordinates, read left to right in two rows.
+ const sizes=[21,48,27,60,30,18,60,42,24,33,54,36];
+ const tones=[135,218,153,255,162,126,255,198,144,171,235,180];
+ const colors=['#9fb3e2','#c1a5d9','#eeb7ca','#f4c9a3','#fae6a4','#bce0c6',
+               '#8ed0d4','#81abe9','#af91d4','#da9cbf','#f2b5a6','#d4dae8'];
+ const ease='cubic-bezier(.46,0,.18,1)';
+ const images=figures.map(f=>f.querySelector('img'));
+ const show=el=>{el.style.opacity=1};
+ function reveal(stage){
+   show(seq.querySelector('.c'+(stage+1)));
+   if(stage)show(figures[stage].previousElementSibling);
+ }
+ // Use the destination figure as a coordinate system, so the copies can
+ // travel between the actual columns without affecting grid layout.
+ async function travel(stage){
+   const dest=figures[stage],rect=dest.getBoundingClientRect();
+   const source=figures[stage-1].getBoundingClientRect();
+   const ring=stage===2;
+   const layer=document.createElement('div');
+   layer.setAttribute('aria-hidden','true');
+   layer.style.cssText='position:absolute;inset:0;z-index:1;pointer-events:none';
+   dest.append(layer);
+   const scale=rect.width/(ring?260:454);
+   const unit=ring?scale*.47:scale;
+   const from=source.width/(ring?454:468);
+   const tiles=[];
+   for(let i=0;i<12;i++){
+     const col=i%6,row=Math.floor(i/6),tone=tones[i];
+     const gray='rgb('+[tone,tone,tone].join(',')+')';
+     const tile=document.createElement('div');
+     layer.append(tile);
+     const side=(ring?sizes[i]:62)*unit;
+     tile.style.cssText='position:absolute;left:0;top:0;width:'+side+'px;height:'+side+'px';
+     if(ring)tile.style.backgroundColor=gray;
+     else tile.style.border=Math.max(1,2*unit)+'px solid white';
+     const pose=(x,y,angle=0,sx=1,sy=sx)=>
+       'translate('+x+'px,'+y+'px) translate(-50%,-50%) rotate('+angle+'deg) scale('+sx+','+sy+')';
+     const x=30+80*col,y=35.5+92*row;
+     const target=pose(ring?scale*(35+38*col):x*unit,ring?scale*(107+45*row):y*unit);
+     // Stacked figures have captions in between. Keep their motion inside each image.
+     const start=mobile.matches?pose((x-36)*unit,(y+(ring?192:0))*unit):
+       pose(source.left-rect.left+(x+(ring?0:1))*from,source.top-rect.top+(y+(ring?0:1))*from,0,from/unit);
+     // Top row covers 10,11,0,1,2,3. Bottom row returns from 9 to 4.
+     const n=(row?9-col:10+col)%12;
+     const a=n*Math.PI/6;
+     const end=ring?pose((130.5+84*Math.sin(a))*scale,(129.5-84*Math.cos(a))*scale,
+       (n-(row?6:n>6?12:0))*30,16*scale/side,64*scale/side):pose(x*unit,y*unit,0,sizes[i]/62);
+     tiles.push({tile,start,target,end,gray,n,col,row});
+   }
+   const animate=(tile,frames,duration,delay=0)=>tile.animate(frames,{duration,delay,easing:ease,fill:'both'}).finished;
+   await Promise.all(tiles.map(({tile,start,target})=>animate(tile,[
+     {transform:start,opacity:mobile.matches?0:1},{transform:target,opacity:1}
+   ],mobile.matches?440:900)));
+   reveal(stage);
+   await Promise.all(tiles.map(({tile,target,end,gray,col,row})=>animate(tile,[
+     {transform:target,backgroundColor:ring?gray:'transparent',borderColor:'white'},
+     {transform:end,backgroundColor:gray,borderColor:gray}
+   ],ring?890:690,110+col*33+row*25)));
+   if(ring){
+     await Promise.all(tiles.map(({tile,gray,n})=>animate(tile,[
+       {backgroundColor:gray},{backgroundColor:colors[n]}
+     ],460,240+n*65)));
+   }
+   show(images[stage]);
+   await animate(layer,[{opacity:1},{opacity:0}],190);
+   layer.remove();
+ }
+ if(!reduced.matches && Element.prototype.animate){
+   seq.classList.replace('rv','animating');
+   show(images[0]);
+   reveal(0);
+   let chain=Promise.resolve();
+   let next=1;
+   const observer=new IntersectionObserver(entries=>{
+     for(const entry of entries){
+       if(!entry.isIntersecting)continue;
+       observer.unobserve(entry.target);
+       const last=mobile.matches?figures.indexOf(entry.target):2;
+       while(next<=last){
+         const stage=next++;
+         chain=chain.then(async()=>{
+           if(stage===1)await new Promise(done=>setTimeout(done,560));
+           if(!reduced.matches)await travel(stage);
+         }).finally(()=>{reveal(stage);show(images[stage])});
+       }
+     }
+   },{rootMargin:'0px 0px -10% 0px',threshold:.45});
+   figures.slice(1).forEach(figure=>observer.observe(figure));
+ }
+ if(location.hostname==='127.0.0.1' && location.search==='?preview=year'){
+   addEventListener('load',()=>document.querySelector('#year').scrollIntoView({behavior:'instant'}));
+ }
 }
 </script>
 </body>
