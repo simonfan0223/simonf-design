@@ -61,9 +61,35 @@ main[data-active] a{flex-grow:20}
 main[data-active] a.active{flex-grow:40}
 main[data-active] a:not(.active) .name{color:#777}
 main a:focus-visible{outline:1px solid #111;outline-offset:3px}
+
+/* About */
 dialog{width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink);padding:0;border:none}
-dialog .wrap{padding-block:5vh}
-#close{display:block;margin-left:auto}
+dialog::backdrop{background:var(--bg)}
+.ab{padding:0 var(--edge) 12vh}
+.ab-top{display:flex;justify-content:space-between;align-items:center;height:var(--top)}
+.ab-brand{font:400 clamp(19px,1.85vw,29px)/1 var(--serif)}
+#close{font-size:16px;color:var(--ink)}#close:hover{text-decoration:underline;text-underline-offset:4px}
+.ab-grid{display:grid;grid-template-columns:18vw minmax(0,1fr);column-gap:0}
+.ab-me{grid-column:1/-1;display:grid;grid-template-columns:18vw minmax(0,1fr);align-items:end;padding-bottom:clamp(48px,6vw,88px);border-bottom:1px solid #ddd;margin-bottom:clamp(40px,5vw,72px)}
+.ab-me img{width:clamp(96px,9vw,150px);grid-row:1/4}
+.ab-me h1{margin:0;font:300 clamp(28px,3vw,44px)/1.1 var(--sans)}
+.ab-lede{margin-top:10px;font-size:clamp(15px,1.15vw,18px);color:var(--mute)}
+.ab-contact{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:22px 0 0;font-size:15px;line-height:22px}
+.ab-contact dt,.ab-skills dt{color:#8a8a8a}.ab-contact dd,.ab-skills dd{margin:0}
+.ab-contact a{text-decoration:none}.ab-contact a:hover{text-decoration:underline;text-underline-offset:4px}
+.ab-cv{grid-column:2;max-width:820px}
+.ab-cv section{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:clamp(36px,4vw,56px)}
+.ab-cv h2{margin:0;font:500 14px/18px var(--sans);color:var(--mute)}
+.ab-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;font-size:15px;line-height:22px}
+.ab-row b{font-weight:500}.ab-yr{color:#8a8a8a;font-variant-numeric:tabular-nums}
+.ab-row p{grid-column:1/-1;color:var(--mute);max-width:640px}.ab-row .ab-role{color:var(--ink)}
+.ab-skills{display:grid;grid-template-columns:110px 1fr;gap:6px 18px;margin:0;font-size:15px;line-height:22px}
+.ab-cv section>p{font-size:15px;line-height:22px}
+@media(max-width:700px){
+ .ab{padding:0 5vw 10vh}.ab-top{height:auto;padding:32px 0}
+ .ab-grid,.ab-me{grid-template-columns:1fr}.ab-me img{grid-row:auto;width:96px;margin-bottom:18px}
+ .ab-cv{grid-column:1}.ab-row{grid-template-columns:1fr}.ab-yr{order:-1;font-size:13px}
+ .ab-skills{grid-template-columns:1fr;gap:2px}.ab-skills dd{margin-bottom:10px}}
 @media(max-width:1200px){.caption{display:grid;gap:5px}.name{max-width:100%}nav{font-size:14px}}
 main a{container-type:inline-size} @container (max-width:105px){.caption .name{white-space:normal;line-height:1.25}}
 @media(max-width:800px){:root{--top:16svh}main{height:55svh}.caption{font-size:12px}}
@@ -95,18 +121,40 @@ main a{height:auto}figure{height:32svh}.caption{display:flex;padding-top:8px}
 <a href="robot/"><figure><img alt="" src="robot/img/cad.png"></figure><div class="caption"><div class="num">04</div><span class="name">FIRST Global</span></div></a>
 
 </main>
-<dialog aria-label="About Simon"><div class="wrap"><button id="close">Close ×</button>
- <header class="me">
-  <img src="img/portrait.jpg" width="600" height="600" alt="Yiding (Simon) Fan with a Leica camera">
-  <div><h1>YIDING (SIMON) FAN</h1><a href="mailto:simonfan0223@gmail.com">simonfan0223@gmail.com</a></div>
- </header>
-
- <section class="info">
-  <div class="sk"><span class="lab">SKILLS</span><ul><li>Rhino</li><li>Solidworks</li><li>Fusion 360</li><li>KeyShot</li><li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Lightroom</li></ul></div>
-  <div><span class="lab">EDUCATION</span><p>University of Washington<br>B.Des. Industrial Design, Expected 2029</p><p>ArtCenter College of Design,<br>Product Design, 2025–2026</p></div>
-  <div><span class="lab">DESIGN EXPERIENCE</span><p>Robotics designer for FIRST Tech Challenge<br>&amp; FIRST Global robotics competition</p><p>Founder &amp; main designer<br>of high school design club</p></div>
- </section>
-
+<dialog aria-label="About Simon"><div class="ab">
+ <div class="ab-top"><span class="ab-brand">SimonF. Design</span><button id="close">Close ×</button></div>
+ <div class="ab-grid">
+  <aside class="ab-me">
+   <img src="img/portrait.jpg" width="600" height="600" alt="Yiding (Simon) Fan with a Leica camera">
+   <h1>Yiding (Simon) Fan</h1>
+   <p class="ab-lede">Industrial designer based in Seattle.</p>
+   <dl class="ab-contact">
+    <dt>Email</dt><dd><a href="mailto:simonfan0223@gmail.com">simonfan0223@gmail.com</a></dd>
+    <dt>Phone</dt><dd><a href="tel:+13232403536">+1 (323) 240-3536</a></dd>
+   </dl>
+  </aside>
+  <div class="ab-cv">
+   <section><h2>Education</h2>
+    <div class="ab-row"><b>University of Washington</b><span class="ab-yr">Expected 2029</span><p>B.Des. in Industrial Design · Seattle, WA</p></div>
+    <div class="ab-row"><b>ArtCenter College of Design</b><span class="ab-yr">2025–2026</span><p>Product Design coursework · GPA 3.917 / 4.0 · Pasadena, CA</p></div>
+   </section>
+   <section><h2>Leadership &amp; Experience</h2>
+    <div class="ab-row"><b>ArtCenter Photo Studio</b><span class="ab-yr">2025–2026</span><p class="ab-role">Builder &amp; Lighting Lead</p><p>Led construction and lighting design for a shared studio where students photograph their design models.</p></div>
+    <div class="ab-row"><b>FIRST Tech Challenge Robotics Team</b><span class="ab-yr">2022–2025</span><p class="ab-role">Founder &amp; Captain</p><p>Founded and captained the team, leading mechanical design, prototyping and testing. Secured sponsorships from nearly ten companies, including Xiaomi and Huawei.</p></div>
+    <div class="ab-row"><b>High School Design &amp; Photography Club</b><span class="ab-yr">2024–2025</span><p class="ab-role">Founder &amp; Lead Designer</p><p>Organized design and photography events and designed school merchandise to fund arts education.</p></div>
+    <div class="ab-row"><b>FIRST Global Challenge — World Champion</b><span class="ab-yr">2023</span><p class="ab-role">Team China · Lead Mechanical Designer &amp; Lead Driver</p><p>Led mechanical design and prototyping of a robot that sorts balls by size and lifts itself onto a central frame. The team also won gold for engineering design.</p></div>
+   </section>
+   <section><h2>Skills</h2>
+    <dl class="ab-skills">
+     <dt>CAD &amp; 3D</dt><dd>Rhino, SOLIDWORKS, Fusion 360</dd>
+     <dt>Rendering</dt><dd>KeyShot</dd>
+     <dt>Graphics</dt><dd>Illustrator, Photoshop, InDesign, Lightroom, Figma</dd>
+     <dt>Fabrication</dt><dd>3D printing, rapid prototyping, model making</dd>
+    </dl>
+   </section>
+   <section><h2>Interests</h2><p>Film photography, jazz, classical music, literature and coffee.</p></section>
+  </div>
+ </div>
 </div></dialog>
 <script>
 const gallery=document.querySelector('main'), cards=[...gallery.children], bio=document.querySelector('dialog');
