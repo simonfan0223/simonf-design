@@ -38,6 +38,17 @@ section{padding:var(--sec) 0;position:relative}
 .tri p,.steps p{font-size:17px;line-height:24px;color:var(--mute)}.tri b,.steps b{color:var(--ink);margin-bottom:4px}
 .note{font-size:14px;line-height:20px}
 </style>
+<style>
+.hero img{transform-origin:75% 100%}
+#chart{position:relative}
+#ch{cursor:crosshair;touch-action:pan-y}
+#ch:focus-visible{outline:1px solid var(--rule);outline-offset:6px}
+#chart .readout{position:absolute;pointer-events:none;background:rgba(244,244,244,.97);padding:9px 12px;border:1px solid #d9d9d9;line-height:1.5;white-space:nowrap}
+#chart .readout div{display:flex;justify-content:space-between;gap:14px;color:var(--ink)}
+#chart .readout div:first-of-type{color:#7a231c}
+#chart .readout span{font-variant-numeric:tabular-nums}
+#ch .probe{pointer-events:none}
+</style>
 </head>
 <body>
 
@@ -138,12 +149,148 @@ sup a{color:inherit;text-decoration:none}
 @media(max-width:620px){.fig{grid-template-columns:1fr;margin:0}.calls{display:grid;gap:24px;margin-top:32px}.calls div{position:static;transform:none}}
 </style>
 <section class="stc" id="structure"><div class="wrap">
+<style>
+#sound-sequence .im canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sound-sequence .speakerTag{display:block;margin-top:14px}
+#sound-sequence .speakerTag:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7B1B24;margin:0 9px 2px 0}
+#sound-sequence.running{height:410svh;position:relative}
+#sound-sequence.running .fig{position:sticky;top:72px;height:calc(100svh - 72px);align-items:center;grid-template-columns:minmax(0,min(653px,calc((100svh - 96px)*.5934))) minmax(220px,320px)}
+#sound-sequence.running .calls{display:block;height:100%;margin:0}
+#sound-sequence.running .calls div{position:absolute;top:0!important;will-change:transform,opacity}
+#sound-sequence.running .dot{display:none}
+@media(max-width:620px){
+#sound-sequence.running .fig{top:56px;height:calc(100svh - 56px);display:flex;flex-direction:column}
+#sound-sequence.running .im{height:calc(100% - var(--notes));aspect-ratio:1410/2376;flex:none}
+#sound-sequence.running .im img{height:100%}
+#sound-sequence.running .calls{width:100%;height:var(--notes)}
+#sound-sequence.running .calls b:before{display:none}
+#sound-sequence .speakerTag{margin-top:4px}
+}
+</style>
+<div id="sound-sequence">
 <figure class="fig rv"><div class="im"><img src="img/section.jpg" width="1410" height="2376" alt="Cutaway of Rêverie showing sound paths from the tweeter, reflector and woofer" loading="lazy"><i class="dot" style="top:31.57%">1</i><i class="dot" style="top:55.68%">2</i><i class="dot" style="top:80.05%">3</i></div>
 <div class="calls">
 <div style="top:31.57%"><b>Tractrix Reflection Surface</b><p>A tractrix-curved surface spreads treble across the room.</p></div>
 <div style="top:55.68%"><b>Rear Wave Dissipation Tube</b><p>A narrow chamber behind the tweeter absorbs the sound it sends backward, so it doesn’t blur the sound in front.</p></div>
 <div style="top:80.05%"><b>Spatial Bass Diffusion</b><p>The woofer fires upward, so bass spreads around the room instead of straight ahead.</p></div>
 </div></figure>
+</div>
+<script>
+(()=>{
+const zone=document.getElementById('sound-sequence'),fig=zone.querySelector('.fig'),img=fig.querySelector('img'),notes=[...zone.querySelectorAll('.calls div')];
+const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const tag=document.createElement('span');tag.className='speakerTag';tag.textContent='Tweeter';notes[0].querySelector('p').append(tag);
+const canvas=document.createElement('canvas'),base=document.createElement('canvas');
+const ctx=canvas.getContext('2d'),bg=base.getContext('2d');
+const W=1410,H=2376,w=W*1000/H;
+canvas.width=base.width=W;canvas.height=base.height=H;
+canvas.setAttribute('aria-hidden','true');
+let current=0,goal=0,frame=0,previous=0,span=0,small=false,heights=[],gap=0,room=0;
+const sourceImage=new Image();
+sourceImage.src='section-base.png';
+function prepare(){
+ bg.fillStyle='#f4f4f4';bg.fillRect(0,0,W,H);
+ bg.save();bg.scale(3,3);
+ bg.drawImage(sourceImage,-57.323345-.0001131901954*599.446106/.4896326363,-6.887695,599.446106/.4896326363,791.775024);
+ bg.translate(312.559875,496.19043);bg.scale(1,-1);
+ bg.fillStyle='#bababa';bg.fill(new Path2D('M 27.32000160117042 29.189998626708984 C 27.32000160117042 24.489998715407395 4.930000093018777 0.2800001158274029 0 1.1500000765814504 L 5.860002142927179 0 C 5.860002142927179 0 11.480001113091287 3.089999585226757 15.630001101925679 3.1299995864732297 C 28.890001084920875 3.2399995840802633 27.32000160117042 29.189998626708984 27.32000160117042 29.189998626708984 Z'));bg.restore();
+ img.after(canvas);resize();
+}
+const fronts=[[[[311.8729,457.4413,311.8729,457.4413,307.3929,462.5213,305.8529,470.1713,304.3229,477.8213,306.6729,483.3613,306.6729,483.3613],1.8,"#7B1B24"],[[280.3109,446.7157,280.3109,446.7157,276.8609,454.0257,277.6409,463.3057,278.4209,472.5857,282.9509,478.1557,282.9509,478.1557],1.8,"#892527"],[[248.7479,435.9899,248.7479,435.9899,246.3279,445.5399,249.4179,456.4399,252.5179,467.3399,259.2379,472.9399,259.2379,472.9399],1.8,"#972E2A"],[[217.1859,425.2629,217.1859,425.2629,215.7959,437.0429,221.2059,449.5729,226.6059,462.1029,235.5159,467.7329,235.5159,467.7329],1.8,"#A5382D"],[[185.6229,414.5366,185.6229,414.5366,185.2629,428.5466,192.9829,442.7066,200.7029,456.8566,211.7929,462.5166,211.7929,462.5166],2,"#B34230"],[[205.7459,458.6377,205.7459,458.6377,205.9759,449.7377,201.0759,440.7477,196.1759,431.7477,189.1359,428.1477,189.1359,428.1477],1.8,"#BB4C34"],[[212.9289,425.1837,212.9289,425.1837,209.0689,419.0737,201.7089,415.2237,194.3389,411.3637,187.9689,412.1137,187.9689,412.1137],1.8,"#C25739"],[[220.1119,391.7287,220.1119,391.7287,212.1619,388.4086,202.3319,389.6986,192.5019,390.9787,186.8019,396.0787,186.8019,396.0787],1.8,"#C9623D"],[[227.2939,358.2749,227.2939,358.2749,215.2539,357.7449,202.9639,364.1749,190.6639,370.5949,185.6339,380.0449,185.6339,380.0449],1.95,"#D06D42"],[[234.4769,324.8205,234.4769,324.8205,218.3469,327.0805,203.5869,338.6505,188.8269,350.2105,184.4669,364.0005,184.4669,364.0005],2.1,"#D17342"],[[241.6599,291.3668,241.6599,291.3668,221.4399,296.4168,204.2099,313.1268,186.9899,329.8268,183.2999,347.9668,183.2999,347.9668],2.25,"#CC763F"],[[185.6199,330.4527,185.6199,330.4527,197.7599,327.2027,207.9799,316.9527,218.1999,306.7027,220.2399,295.7227,220.2399,295.7227],1.8,"#C7783C"],[[221.8919,340.9417,221.8919,340.9417,235.3919,332.4019,243.9019,316.1119,252.4119,299.8319,250.7419,285.7419,250.7419,285.7419],1.92,"#C37A39"],[[258.1639,351.4307,258.1639,351.4307,273.0139,337.6107,279.8239,315.2807,286.6339,292.9507,281.2439,275.7607,281.2439,275.7607],2.08,"#BF7D37"],[[294.4359,361.9197,294.4359,361.9197,310.6359,342.8197,315.7459,314.4495,320.8459,286.0795,311.7459,265.7895,311.7459,265.7895],2.25,"#BD8038"],[[330.7079,372.4097,330.7079,372.4097,348.2579,348.0297,351.6579,313.6197,355.0679,279.2097,342.2479,255.8097,342.2479,255.8097],2.42,"#BB8338"],[[366.9799,382.8987,366.9799,382.8987,385.8799,353.2287,387.5799,312.7785,389.2799,272.3285,372.7499,245.8285,372.7499,245.8285],2.58,"#B98639"],[[403.2519,393.3877,403.2519,393.3877,423.5019,358.4377,423.5019,311.9477,423.5019,265.4577,403.2519,235.8477,403.2519,235.8477],2.75,"#B78939"]],[[[214.1899,641.0293,214.1899,641.0293,206.4899,636.5693,196.2399,636.5693,185.9999,636.5693,179.4699,641.0293,179.4699,641.0293],1.8,"#7B1B24"],[[224.9459,624.8089,224.9459,624.8089,210.6759,620.6889,194.0859,624.8189,177.4859,628.9389,168.7159,638.7989,168.7159,638.7989],1.8,"#952D2A"],[[235.7009,608.5888,235.7009,608.5888,214.8609,604.8088,191.9209,613.0588,168.9809,621.3189,157.9609,636.5689,157.9609,636.5689],2,"#AF3F30"],[[179.1479,618.9336,179.1479,618.9336,188.0379,619.3836,197.1479,614.7036,206.2679,610.0336,210.0279,603.0836,210.0279,603.0836],1.8,"#C05337"],[[218.0029,629.4038,218.0029,629.4038,228.5729,624.3238,236.1629,613.1738,243.7629,602.0238,243.7429,591.6138,243.7429,591.6138],1.8,"#CD6840"],[[256.8579,639.8727,256.8579,639.8727,269.1079,629.2626,275.1779,611.6426,281.2579,594.0126,277.4479,580.1426,277.4479,580.1426],1.92,"#CF7441"],[[295.7119,650.3427,295.7119,650.3427,309.6319,634.2127,314.1919,610.1128,318.7519,586.0028,311.1519,568.6728,311.1519,568.6728],2.12,"#C6793B"],[[334.5669,660.8127,334.5669,660.8127,350.1669,639.1527,353.2069,608.5725,356.2469,578.0025,344.8569,557.2025,344.8569,557.2025],2.33,"#BE7D37"],[[373.4219,671.2817,373.4219,671.2817,390.7019,644.0917,392.2219,607.0417,393.7419,569.9917,378.5719,545.7317,378.5719,545.7317],2.54,"#BB8338"],[[412.2769,681.7517,412.2769,681.7517,431.2369,649.0317,431.2369,605.512,431.2369,561.982,412.2769,534.262,412.2769,534.262],2.75,"#B78939"]]];
+function curve(v){ctx.beginPath();ctx.moveTo(v[0],v[1]);ctx.bezierCurveTo(...v.slice(2,8));ctx.bezierCurveTo(...v.slice(8,14));ctx.stroke()}
+function paintWave(set,p){
+ if(!p)return;
+ ctx.save();ctx.scale(1000/792,1000/792);
+ const at=p*(set.length-1+.85);
+ set.forEach(([v,width,color],i)=>{
+ const a=clamp((at-i)/.85);if(!a)return;
+ ctx.globalAlpha=.88*ease(a);ctx.lineWidth=width;ctx.strokeStyle=color;curve(v);
+ });
+ if(p<1){
+ const index=p*(set.length-1),i=Math.floor(index),v=set[i];
+ ctx.globalAlpha=.72*Math.sin(Math.PI*p)**.5;ctx.strokeStyle=v[2];ctx.lineWidth=v[1]*1.45;
+ curve(v[0].map((x,k)=>mix(x,set[i+1][0][k],index-i)));
+ }ctx.restore()
+}
+function line(x,y,X,Y,color,width){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+function dot(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+const tubeShape=new Path2D('M8.189 423.156L14.029 429.646L11.919 430.566L-0.000999293 0.776031C-0.0109993 0.356049 0.319019 0.0160217 0.729019 -0.0039978C1.14902 -0.0139771 1.49901 0.315979 1.50901 0.735992L14.399 430.486C14.419 431.176 13.879 431.746 13.199 431.766C12.869 431.776 12.569 431.656 12.349 431.456L12.289 431.406L5.72902 425.646C4.99902 425.006 4.92899 423.906 5.56899 423.176C6.20899 422.446 7.30901 422.376 8.03901 423.016C8.08901 423.056 8.139 423.106 8.189 423.156Z');
+function tube(q){
+ if(q<=0)return;
+ ctx.save();ctx.scale(1000/792,1000/792);ctx.translate(314.30386,49.211914);
+ const grad=ctx.createLinearGradient(7.02902,432.676,7.02902,-.324219);
+ ['#B78939','#BF7C37','#D37244','#B64431','#7B1B24'].forEach((c,i)=>grad.addColorStop(i/4,c));
+ const out=clamp(q/.26),up=clamp((q-.26)/.74);
+ ctx.beginPath();ctx.rect(4.8,421.5,10*out,11);if(up>0)ctx.rect(10.8-12*up,431-432*up,5+12*up,432*up);ctx.clip();
+ ctx.fillStyle=grad;ctx.fill(tubeShape);ctx.restore();
+}
+function render(p){
+ const range=(l,h)=>clamp((p-l)/(h-l)),smooth=(l,h)=>ease(range(l,h));
+ const reflection=range(.035,.302),rear=range(.396,.635),bass=range(.731,.962);
+ const reveal=[1,smooth(.335,.398),smooth(.67,.733)];
+ ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(base,0,0);
+ ctx.scale(H/1000,H/1000);ctx.lineCap='round';
+ paintWave(fronts[0],reflection);
+ dot(395,595,6,'#fff');dot(395,595,4.4,'#7B1B24');
+ if(rear>0)tube(rear);paintWave(fronts[1],bass);
+ const scope=smooth(.36,.404)*(1-smooth(.55,.63));
+ if(scope>0){
+ ctx.save();ctx.globalAlpha=scope;line(415,606,474,628,'#8c8c8c',1.25);
+ dot(516,636,58,'#fff');ctx.beginPath();ctx.arc(516,636,55,0,Math.PI*2);ctx.clip();
+ ctx.translate(516,636);ctx.scale(4.3,4.3);ctx.translate(-410,-599);
+ ctx.drawImage(base,0,0,w,1000);if(rear>0)tube(rear);ctx.restore();
+ }
+ const total=heights.reduce((a,b)=>a+b,0)+2*gap;
+ let cursor=(room-total)/2;
+ const raiseA=smooth(.305,.393),raiseB=smooth(.64,.73);
+ const lift=(heights[1]+gap)*.5*(1-raiseA)+(heights[2]+gap)*.5*(1-raiseB);
+ notes.forEach((n,i)=>{
+ const y=cursor+lift+18*(1-reveal[i]);
+ n.style.transform='translate3d(0,'+y+'px,0)';n.style.opacity=reveal[i];n.style.visibility=reveal[i]?'visible':'hidden';
+ if(!small&&reveal[i]){
+ const end=(y+11-room/2)*1000/imgHeight+500;
+ const start=[316,556,800][i],sx=[357,414,357][i];
+ ctx.globalAlpha=reveal[i]*.65;
+ line(sx,start,540,start,'#888',1);line(540,start,577,end,'#888',1);line(577,end,590,end,'#888',1);ctx.globalAlpha=1;
+ }
+ cursor+=heights[i]+gap
+ });
+}
+let imgHeight=0;
+function tick(now){
+ const dt=Math.min(48,now-previous||16);previous=now;
+ current+=(goal-current)*(1-Math.exp(-dt/85));
+ if(Math.abs(goal-current)<.00015)current=goal;
+ render(current);frame=current===goal?0:requestAnimationFrame(tick)
+}
+function update(){
+ if(!span)return;
+ goal=clamp(((small?56:72)-zone.getBoundingClientRect().top)/span);
+ if(!frame&&current!==goal){previous=performance.now();frame=requestAnimationFrame(tick)}
+}
+function resize(){
+ small=matchMedia('(max-width:620px)').matches;
+ zone.classList.add('running');canvas.hidden=false;tag.hidden=false;
+ heights=notes.map(n=>n.offsetHeight);
+ const sum=heights.reduce((a,b)=>a+b,0);
+ gap=small?13:Math.max(14,Math.min(64,(fig.offsetHeight-sum)/4));
+ zone.style.setProperty('--notes',(sum+gap*2+28)+'px');
+ room=zone.querySelector('.calls').offsetHeight;
+ imgHeight=img.getBoundingClientRect().height;
+ if(reduced.matches||room<sum+gap*2||imgHeight<205){
+ zone.classList.remove('running');canvas.hidden=true;span=0;
+ notes.forEach(n=>['opacity','visibility','transform'].forEach(k=>n.style.removeProperty(k)));
+ cancelAnimationFrame(frame);frame=0;return
+ }
+ span=zone.offsetHeight-fig.offsetHeight;update();render(current);
+}
+img.loading='eager';
+Promise.all([img.decode(),sourceImage.decode()]).then(()=>{prepare();addEventListener('scroll',update,{passive:true});addEventListener('resize',resize);reduced.addEventListener('change',resize)}).catch(()=>{canvas.remove();zone.classList.remove('running');tag.remove()});
+if(location.hash==='#structure'||location.search==='?preview=structure')addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>zone.scrollIntoView({behavior:'instant'}))));
+})();
+</script>
+
 <div class="test rv"><h2 class="st">Off to the side, still clear</h2>
 <div class="b"><p>Step to the side (90°) and Rêverie’s treble drops only about 2 dB; from 30° below to 60° above, about 1 dB. A typical studio monitor (Genelec 8010) drops about 11 dB to the side and 5–8 dB vertically.</p></div></div>
 <div class="chart" id="chart"><p class="cap c">Treble level off-axis (10–18 kHz)</p><svg id="ch" role="img" aria-label="Treble level off-axis: Rêverie drops about 2 dB at 90 degrees horizontally and about 1 dB vertically; Genelec 8010 drops about 11 dB horizontally and 5 to 8 dB vertically."></svg>
@@ -309,8 +456,8 @@ put('dl',L,20,355,555,385);put('dr',R,640,0,584,792);
 
 const svg=document.getElementById('ch'),chart=document.getElementById('chart');
 const S=[{c:'#7a231c',d:'',p:[[0,0],[90,-2]]},{c:'#7a231c',d:'4 4',p:[[0,0],[30,-1],[60,-1]]},{c:'#8a8a8a',d:'',p:[[0,0],[90,-11]]},{c:'#8a8a8a',d:'4 4',p:[[0,0],[30,-5],[60,-8]]}];
-const draw=()=>{const W=svg.clientWidth||480,H=Math.round(W*.6),l=58,r=16,t=10,b=46,x=a=>l+a/90*(W-l-r),y=v=>t+(-v)/12*(H-t-b);
- let o='';for(const v of[0,-3,-6,-9,-12]){o+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#d9d9d9"/><text x="${l-10}" y="${y(v)+5}" text-anchor="end" fill="#333">${v===0?'0':'−'+(-v)} dB</text>`}
+let projectPoint;const draw=()=>{const W=svg.clientWidth||480,H=Math.round(W*.6),l=58,r=16,t=10,b=46,x=a=>l+a/90*(W-l-r),y=v=>t+(-v)/12*(H-t-b);
+ projectPoint={x,y};let o='';for(const v of[0,-3,-6,-9,-12]){o+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#d9d9d9"/><text x="${l-10}" y="${y(v)+5}" text-anchor="end" fill="#333">${v===0?'0':'−'+(-v)} dB</text>`}
  for(const a of[0,30,60,90])o+=`<line x1="${x(a)}" x2="${x(a)}" y1="${y(-12)}" y2="${y(-12)+5}" stroke="#999"/><text x="${x(a)}" y="${y(-12)+23}" text-anchor="middle" fill="#333">${a}°</text>`;
  o+=`<text x="${(l+W-r)/2}" y="${H-4}" text-anchor="middle" fill="#6e6e6e">Off-axis angle</text>`;
  for(const s of S){const pts=s.p.map(q=>[x(q[0]),y(q[1])]);let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
@@ -318,6 +465,75 @@ const draw=()=>{const W=svg.clientWidth||480,H=Math.round(W*.6),l=58,r=16,t=10,b
   for(const q of s.p.slice(1))o+=`<circle class="dt" cx="${x(q[0])}" cy="${y(q[1])}" r="3.5" fill="${s.c}"/>`}
  o+=`<circle cx="${x(0)}" cy="${y(0)}" r="3.5" fill="#333"/>`;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o};
 const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+{
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const hero=document.querySelector('.hero'),photo=hero.querySelector('img'),title=hero.querySelector('.t');
+const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x);
+let nav=0,queued=false;
+function paint(){
+ queued=false;
+ if(reduced.matches)return;
+ const box=hero.getBoundingClientRect(),p=clamp((nav-box.top)/box.height);
+ const mobile=innerWidth<=760;
+ photo.style.transform='translate3d(0,'+(p*box.height*(mobile?.045:.085))+'px,0) scale('+(1+p*(mobile?.024:.045))+')';
+ title.style.opacity=1-ease(clamp((p-.03)/(mobile?.21:.45)));
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(paint)}}
+function layout(){
+ nav=document.querySelector('.nav').offsetHeight;
+ if(reduced.matches){photo.style.removeProperty('transform');title.style.removeProperty('opacity')}
+ paint()
+}
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',layout);
+addEventListener('load',layout);reduced.addEventListener('change',layout);layout();
+const chartEl=document.getElementById('chart'),plot=document.getElementById('ch');
+const tip=document.createElement('div');tip.className='note readout';tip.hidden=true;tip.setAttribute('aria-live','polite');chartEl.append(tip);
+const angles=[0,30,60,90];
+let selected=-1;
+plot.setAttribute('tabindex','0');
+function clearReadout(){selected=-1;tip.hidden=true;plot.querySelector('.probe')?.remove()}
+function inspect(i){
+ if(selected===i&&plot.querySelector('.probe'))return;
+ clearReadout();selected=i;
+ const a=angles[i],{x,y}=projectPoint;
+ const series=[S[a===30||a===60?1:0],S[a===30||a===60?3:2]];
+ const vals=series.map(s=>s.p.find(pt=>pt[0]===a)[1]);
+ const group=document.createElementNS(plot.namespaceURI,'g');group.setAttribute('class','probe');
+ function mark(tag,props){const item=document.createElementNS(plot.namespaceURI,tag);for(const [key,value] of Object.entries(props))item.setAttribute(key,value);group.append(item)}
+ mark('line',{x1:x(a),x2:x(a),y1:y(0),y2:y(-12),stroke:'#999','stroke-width':1});
+ series.forEach((s,j)=>mark('circle',{cx:x(a),cy:y(vals[j]),r:a===0?6-3*j:5,fill:s.c,stroke:'#f4f4f4','stroke-width':1.3}));
+ plot.append(group);
+ const desc=a===0?'On-axis':a===90?'Horizontal':'Vertical';
+ tip.textContent=a+'° · '+desc;
+ vals.forEach((val,j)=>{const row=document.createElement('div'),amount=document.createElement('span');row.textContent=j?'Genelec 8010':'Rêverie';amount.textContent=(val<0?'−'+Math.abs(val):'0')+' dB';row.append(amount);tip.append(row)});
+ tip.hidden=false;
+ const X=x(a),W=plot.clientWidth;
+ tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,X>W*.55?X-tip.offsetWidth-14:X+14))+'px';
+ const bounds=plot.getBoundingClientRect();
+ const low=nav+8-bounds.top,high=innerHeight-bounds.top-tip.offsetHeight-12;
+ tip.style.top=bounds.top-chartEl.getBoundingClientRect().top+Math.max(low,Math.min(high,Math.max(8,y(-12)-tip.offsetHeight-7)))+'px';
+}
+function probe(e){
+ const px=e.clientX-plot.getBoundingClientRect().left;
+ const {x}=projectPoint;
+ const nearest=angles.reduce((best,a)=>Math.abs(x(a)-px)<Math.abs(x(best)-px)?a:best,0);
+ inspect(angles.indexOf(nearest))
+}
+addEventListener('scroll',()=>{if(selected!==-1)clearReadout()},{passive:true});
+plot.addEventListener('pointermove',probe);plot.addEventListener('pointerdown',probe);
+plot.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')clearReadout()});
+plot.addEventListener('blur',clearReadout);plot.addEventListener('pointercancel',clearReadout);
+document.addEventListener('pointerdown',e=>{if(!plot.contains(e.target))clearReadout()});
+plot.addEventListener('focus',()=>{if(selected<0)inspect(0)});
+plot.addEventListener('keydown',e=>{
+ if(e.key==='Escape')clearReadout();
+ if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+ e.preventDefault();inspect(e.key==='Home'?0:e.key==='End'?3:Math.min(3,Math.max(0,selected+(e.key==='ArrowRight'?1:-1))))
+ }
+});
+new ResizeObserver(clearReadout).observe(plot);
+}
+
 
 const st=document.getElementById('strip');
 const step=d=>{const f=st.querySelector('figure');st.scrollBy({left:d*(f.getBoundingClientRect().width+16),behavior:RM?'auto':'smooth'})};
