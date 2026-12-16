@@ -73,9 +73,9 @@ main{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:24px 7px}
 main a{height:auto}figure{height:32svh}.caption{display:flex;padding-top:8px}
 .info{grid-template-columns:1fr;gap:30px}.me{gap:18px;align-items:center}.me img{width:24vw}.me h1{font-size:21px}.me a{font-size:13px}}
 @media(min-width:521px) and (hover:hover){
- /* Speaker: fixed size, never zooms, centred like the robot card. At rest only the clean wall shows (x 16%–66%); widening opens both sides and reveals some dark at each edge. */
- main a:nth-child(1){--Wc:calc(.25 * (82vw - 2 * var(--edge) - 3 * clamp(4px,.5vw,10px)));--W:calc(var(--Wc) / .5)}
- main a:nth-child(1) img{object-fit:fill;height:auto;width:var(--W);left:50%;top:auto;bottom:calc(-.045 * var(--W));transform:translateX(-41%)}
+ /* Speaker: fixed size, never zooms. At rest only the clean wall shows (x 15%–67%); opening moves it slightly left so the full dark band on the right comes into view. */
+ main a:nth-child(1){--Wc:calc(.25 * (82vw - 2 * var(--edge) - 3 * clamp(4px,.5vw,10px)));--W:calc(1.93 * var(--Wc))}
+ main a:nth-child(1) img{object-fit:fill;height:auto;width:var(--W);left:calc(-6.45% - .2268 * var(--Wc));top:auto;bottom:calc(-.08 * var(--W));transform:none}
 }
 @media(prefers-reduced-motion:reduce){main *{transition:none!important}}
 </style></head>
