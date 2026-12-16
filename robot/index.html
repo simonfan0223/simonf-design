@@ -53,8 +53,8 @@ section{padding:var(--sec) 0;position:relative}
 .drawing{max-width:900px;aspect-ratio:390/382;overflow:hidden}
 .drawing img{position:absolute;left:-34.4%;top:0;width:178%}
 .drawing svg{position:absolute;inset:0;width:100%;height:100%;font:300 7px var(--sans);fill:currentColor}
-.photos,.results{display:grid;gap:var(--gap);max-width:1100px;margin:var(--blk) auto 0}
-.photos{--gap:clamp(10px,1.3vw,20px);grid-template-columns:1.1fr 1fr}
+.photos,.results{--gap:clamp(10px,1.3vw,20px);display:grid;gap:var(--gap);max-width:1100px;margin:var(--blk) auto 0}
+.photos{grid-template-columns:1.1fr 1fr}
 .photos figure{position:relative}
 @media(min-width:821px){.photos figure img{position:absolute;inset:0;height:100%;object-fit:cover}}
 .pair{display:grid;gap:var(--gap)}
@@ -122,8 +122,8 @@ footer .nx{color:var(--mute);text-decoration:none}footer .nx:hover{color:var(--i
 <section id="results" class="ctr"><div class="wrap">
  <div class="awards rv"><h2 class="lab">Competition Results</h2>
  <b class="it">World Champion</b><p>Engineering Design Award · Gold<br>Grand Challenge Award · Bronze</p></div>
- <div class="results"><img class="rv" src="img/team.jpg" width="1533" height="1022" loading="lazy" alt="Team China holding the national flag on stage">
- <div class="pair"><img class="rv" src="img/medals.jpg" width="685" height="867" loading="lazy" alt="Competition medals"><img class="rv" src="img/badge.jpg" width="685" height="484" loading="lazy" alt="Yiding Fan’s competition badge and gold medal"></div></div>
+ <div class="results rv"><img src="img/team.jpg" width="1533" height="1022" loading="lazy" alt="Team China holding the national flag on stage">
+ <div class="pair"><img src="img/medals.jpg" width="685" height="867" loading="lazy" alt="Competition medals"><img src="img/badge.jpg" width="685" height="484" loading="lazy" alt="Yiding Fan’s competition badge and gold medal"></div></div>
 </div></section>
 </main>
 <footer><div class="wrap"><a class="home" href="../">Simon F. Design</a><a class="nx" href="../reverie/">Rêverie →</a><span>Yiding (Simon) Fan</span></div></footer>
