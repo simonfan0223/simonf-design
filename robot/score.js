@@ -24,7 +24,7 @@
   <radialGradient id="shadow"><stop stop-opacity=".35"/><stop offset="1" stop-opacity="0"/></radialGradient>
   <radialGradient id="small" cx=".3" cy=".25" r=".8"><stop stop-color="#e5f7bd"/><stop offset="1" stop-color="#669737"/></radialGradient>
   <radialGradient id="large" cx=".3" cy=".25" r=".8"><stop stop-color="#c7f5f4"/><stop offset="1" stop-color="#278d93"/></radialGradient>
-  <image id="arena" href="img/field.png" width="1060" height="795" preserveAspectRatio="none"/>
+  <image id="arena" href="img/field.webp" width="1060" height="795" preserveAspectRatio="none"/>
  </defs>
  <use href="#arena"/>
  <g id="vacant"><ellipse cx="593" cy="478" rx="67" ry="84" fill="url(#floor)"/><path d="M577 490L560 514L601 527" stroke="#e8333d" stroke-width="3" fill="none"/></g>

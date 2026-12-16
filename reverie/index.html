@@ -61,7 +61,7 @@ section{padding:var(--sec) 0;position:relative}
 .nav a:hover,.nav a:focus-visible{color:var(--ink)}
 @media(max-width:760px){.nav .wrap{min-height:56px}.nav div{display:none}}
 </style>
-<nav class="nav"><div class="wrap"><a class="home" href="../">Simon F. Design</a><div><a href="#context">Context</a><a href="#goals">Design Goals</a><a href="#space">Living Within Space</a><a href="#process">Design Process</a><a href="#making">Model Making</a></div></div></nav>
+<nav class="nav"><div class="wrap"><a class="home" href="../">Simon F. Design</a><div><a href="#context">Context</a><a href="#goals">Design Goals</a><a href="#structure">Acoustic Design</a><a href="#space">Living Within Space</a><a href="#process">Design Process</a><a href="#making">Model Making</a></div></div></nav>
 
 <style>
 .hero{position:relative;overflow:hidden;height:max(520px,calc(100svh - 72px))}
@@ -286,16 +286,20 @@ function resize(){
  span=zone.offsetHeight-fig.offsetHeight;update();render(current);
 }
 img.loading='eager';
-Promise.all([img.decode(),sourceImage.decode()]).then(()=>{prepare();addEventListener('scroll',update,{passive:true});addEventListener('resize',resize);reduced.addEventListener('change',resize)}).catch(()=>{canvas.remove();zone.classList.remove('running');tag.remove()});
-if(location.hash==='#structure'||location.search==='?preview=structure')addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>zone.scrollIntoView({behavior:'instant'}))));
+Promise.all([img.decode(),sourceImage.decode()]).then(()=>{
+ prepare();
+ const target=document.querySelector('section:target');
+ if(target && target.offsetTop>=zone.closest('section').offsetTop)target.scrollIntoView({behavior:'instant'});
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',resize);reduced.addEventListener('change',resize)}).catch(()=>{canvas.remove();zone.classList.remove('running');tag.remove()});
+if(location.search==='?preview=structure'&&!location.hash)addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>zone.scrollIntoView({behavior:'instant'}))));
 })();
 </script>
 
 <div class="test rv"><h2 class="st">Off to the side, still clear</h2>
-<div class="b"><p>Step to the side (90°) and Rêverie’s treble drops only about 2 dB; from 30° below to 60° above, about 1 dB. A typical studio monitor (Genelec 8010) drops about 11 dB to the side and 5–8 dB vertically.</p></div></div>
+<div class="b"><p>In my prototype test, Rêverie’s treble dropped about 2 dB at 90° to the side and about 1 dB at the two vertical angles tested. The Genelec 8010 dropped about 11 dB to the side and 5–8 dB vertically.</p></div></div>
 <div class="chart" id="chart"><p class="cap c">Treble level off-axis (10–18 kHz)</p><svg id="ch" role="img" aria-label="Treble level off-axis: Rêverie drops about 2 dB at 90 degrees horizontally and about 1 dB vertically; Genelec 8010 drops about 11 dB horizontally and 5 to 8 dB vertically."></svg>
-<div class="leg"><span><i style="border-color:#7a231c"></i>Rêverie</span><span><i style="border-color:#8a8a8a"></i>Genelec 8010</span><span><i style="border-color:#555"></i>Horizontal (side)</span><span><i style="border-color:#555;border-top-style:dashed"></i>Vertical (up)</span></div>
-<p class="note c">In-room, 0.7 m, pink noise, smartphone, 10–18 kHz; ±2 dB.</p></div>
+<div class="leg"><span><i style="border-color:#7a231c"></i>Rêverie</span><span><i style="border-color:#8a8a8a"></i>Genelec 8010</span><span><i style="border-color:#555"></i>Horizontal (side)</span><span><i style="border-color:#555;border-top-style:dashed"></i>Vertical</span></div>
+<p class="note c">In-room, 0.7 m, pink noise, smartphone, 10–18 kHz; ±1 dB.</p></div>
 </div></section>
 
 <style>
@@ -348,9 +352,9 @@ if(location.hash==='#structure'||location.search==='?preview=structure')addEvent
 .ag .sc{margin-top:var(--blk)}
 @media(max-width:700px){#dl,#dr{width:100%;margin:0;transform:none}.dg span{display:none}}
 </style>
-<section class="ag"><div class="wrap">
-<div class="rv"><h2 class="st">Nothing inside ages out</h2>
-<div class="b"><p>Rêverie is a passive speaker: the amplifier sits outside it, so very little electronics are built in. Its screw-fastened construction allows for complete disassembly, with individually replaceable drivers and crossover components. This extends the speaker’s lifespan and reduces electronic waste.</p></div></div>
+<section class="ag" id="repair"><div class="wrap">
+<div class="rv"><h2 class="st">Designed for Repair</h2>
+<div class="b"><p>Rêverie is a passive speaker with an external amplifier. Screws hold the enclosure together, so you can open it and replace a driver or a crossover component without replacing the whole speaker.</p></div></div>
 <div class="sc ex rv"><figure class="dg" id="dr"><img src="img/exploded.jpg" width="1460" height="1980" alt="Exploded view of Rêverie" loading="lazy"></figure></div>
 <div class="sc rv"><figure class="dg" id="dl"><img src="img/parts-flat.jpg" width="1387" height="963" alt="All components of Rêverie laid out flat" loading="lazy"></figure></div>
 </div></section>
@@ -440,10 +444,6 @@ footer b,footer .home{font:400 22px/1 var(--serif);color:var(--ink);text-decorat
 <script>
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if('scrollRestoration' in history)history.scrollRestoration='manual';
-if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));
-document.querySelectorAll('.nav a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth'})}}));
 const L=[["Tractrix reflector",243.5,374,69,"l"],["Acoustic foam",336,374,62,"l"],["Chamber cover",428.5,374,67,"l"],["Rear-wave tube",54,469,68,"e"],["1″ tweeter",171.5,513,45,"c"],["4″ woofer",511.5,581,42,"l"],["Terminal cup",205,708,55,"l"],["Cherrywood\nWoofer Chamber",286,708,74,"c"],["Passive crossover",402.5,708,78,"l"]];
 const R=[["1″ tweeter",900,170,45,"c"],["Electroplated aluminum alloy",1078.2,307.1],["4″ woofer\nAcoustic Absorption Foam",1077.2,436.7],["Cherrywood Woofer\nChamber Cover (Laser Cut)",1079,483.8],["PCB",1079.2,562.2],["Cherrywood\nWoofer Chamber (3-axis CNC)",1079.1,580.3,0,"l",0,45],["Acoustic Absorption Foam",957.6,681.6],["Terminal Cup",957.7,702.9,0,"l",0,45],["W × L × H\n12″ × 11″ × 20″",1079.1,726,0,"l",1]];
 const put=(id,list,ox,oy,w,h)=>{const f=document.getElementById(id);const ol=document.createElement('ol');ol.className='keys';let n=0;for(const[t,x,y,bw,m,nomk,dx]of list){const s=document.createElement('span');s.textContent=t;let px=x;if(m==='c'){px=x+bw/2;s.className='c'}else if(m==='e'){px=x+bw;s.className='e'}s.style.left=((px-ox)/w*100)+'%';s.style.top=((y-oy)/h*100)+'%';f.appendChild(s);

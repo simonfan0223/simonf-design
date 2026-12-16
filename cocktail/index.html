@@ -54,13 +54,15 @@ section{padding:var(--sec) 0;position:relative}
 }
 @media(max-width:820px){.hero .g{grid-template-columns:.59fr 1fr}.hero .tx{grid-column:1/-1;max-width:none;margin-bottom:16px}.hero .big,.hero .sm{width:100%}}
 
+/* The exported diagram has the old fill amounts baked in. Keep the sleeve values aligned with the static cutaway. */
+.dia .amounts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;font:300 30px var(--sans);fill:#e8e5de}
 /* pool steps */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px var(--gap);max-width:1100px;margin:0 auto}
 .steps img{aspect-ratio:2/3;object-fit:cover;margin-bottom:20px}
 @media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}}
 
 /* kept separate */
-.dia{width:min(1000px,100%);margin:var(--blk) auto 0}
+.dia{position:relative;width:min(1000px,100%);margin:var(--blk) auto 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);width:min(1000px,100%);margin:40px auto 0;text-align:left}
 .row{display:flex;gap:var(--gap);max-width:1100px;margin:var(--blk) auto 0;align-items:flex-start}
 .row figure{flex:var(--r) 1 0}
@@ -103,14 +105,14 @@ footer .nx{color:var(--mute);text-decoration:none}footer .nx:hover{color:var(--i
 <section class="hero"><div class="wrap"><div class="g">
  <div class="tx">
   <h1><img src="img/wordmark.svg" width="211" height="95" alt="Takeaway Cocktail"></h1>
-  <p>Cocktail packaging that keeps the bar experience in takeaway.</p>
+  <p>A takeaway cocktail kit that brings the mixing ritual home.</p>
  </div>
  <figure class="sm"><img src="img/kit-closed.jpg" width="1400" height="2100" alt="The Whisky Sour kit, closed in its red sleeve"></figure>
  <figure class="big"><img src="img/kit-open.jpg" width="1600" height="2400" alt="The kit unfolded: extended shaker, two cups and caps, and the sleeve"></figure>
 </div></div></section>
 
 <section class="intro ctr"><div class="wrap">
- <div class="b rv"><p>This takeaway cocktail kit unfolds into a shaker and two cups. The ingredients stay separate until you’re ready to mix. Add ice, shake, and pour a drink for two.</p></div>
+ <div class="b rv"><p>I designed this kit as an independent brand concept for Starbucks Reserve. The pack unfolds into a shaker and two cups. Just add ice, shake, and pour for two.</p></div>
  <div class="meta rv"><span>Personal Project</span><span>7 weeks</span></div>
 </div></section>
 
@@ -129,10 +131,16 @@ footer .nx{color:var(--mute);text-decoration:none}footer .nx:hover{color:var(--i
 <section id="separate" class="ctr"><div class="wrap">
  <span class="lab rv">Kept Separate for Freshness, Shaken Together</span>
  <div class="b rv"><p>Pull the ends apart to turn four compartments into one shaker.</p></div>
- <figure class="dia rv"><img src="img/diagram.jpg" width="1728" height="1050" alt="Four stacked compartments with 50 mL and 100 mL portions, pulled apart into one shaker" loading="lazy"></figure>
+ <figure class="dia rv"><img src="img/diagram.jpg" width="1728" height="1050" alt="Four compartments open into one shaker: 30 mL egg white, 40 mL lemon juice, 30 mL simple syrup and 100 mL whisky" loading="lazy">
+  <svg class="amounts" viewBox="0 0 1728 1050" aria-hidden="true">
+   <rect x="582" y="545" width="98" height="33" fill="#a9a091"/><text x="586" y="572">30 mL</text>
+   <rect x="609" y="654" width="98" height="34" fill="#a28742"/><text x="614" y="682">40 mL</text>
+   <rect x="555" y="769" width="98" height="32" fill="#9a8b6a"/><text x="559" y="796">30 mL</text>
+  </svg>
+ </figure>
  <div class="two rv">
-  <p><b class="it">Stored separately</b><span class="ds">Whisky, lemon juice, simple syrup and egg white each have their own compartment to keep them fresh.</span></p>
-  <p><b class="it">Pull to open</b><span class="ds">Pulling the ends apart opens the folds so the ingredients flow together. Add ice, close the lid and shake.</span></p>
+  <p><b class="it">Stored separately</b><span class="ds">Whisky, lemon juice, simple syrup and egg white sit in four separate compartments. In this concept, peelable heat seals join the inner lining at each fold.</span></p>
+  <p><b class="it">Pull to open</b><span class="ds">Pulling the ends apart would peel the seals open and let the ingredients flow together. The outer seams stay closed.</span></p>
  </div>
  <div class="row">
   <figure class="rv" style="--r:.6667"><img src="img/sleeve-on.jpg" width="708" height="1062" alt="The kit in its Whisky Sour sleeve" loading="lazy"></figure>
@@ -202,10 +210,6 @@ footer .nx{color:var(--mute);text-decoration:none}footer .nx:hover{color:var(--i
 
 <script>
 {
- if('scrollRestoration' in history)history.scrollRestoration='manual';
- if(location.hash)history.replaceState(null,'',location.pathname+location.search);
- addEventListener('load',()=>scrollTo(0,0));
- document.querySelectorAll('.nav a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 }

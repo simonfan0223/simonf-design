@@ -134,8 +134,7 @@ footer .nx{font:300 15px/1 var(--sans);color:var(--mute)}footer .nx:hover{color:
 
 <section class="intro ctr"><div class="wrap">
   <div class="b rv" style="margin-top:0">
-  <p>The Lighthouse is a bedside lamp with twelve panels, one for every month of the year, rising in steps around a central axis.</p>
-  <p>With a companion app, you give each panel a color, one memory or feeling at a time.</p>
+  <p>The Lighthouse is a bedside lamp that doubles as a calendar. Its twelve panels light up one month at a time.</p>
  </div>
  <div class="meta rv"><span>Software: Rhino, KeyShot</span><span>Personal Project</span><span>5 months</span></div>
 </div></section>
@@ -148,30 +147,30 @@ footer .nx{font:300 15px/1 var(--sans);color:var(--mute)}footer .nx:hover{color:
   <figure class="split rv"><img class="off" src="img/panels-off.jpg" width="846" height="1810" alt="" loading="lazy"><img class="on" src="img/panels-on.jpg" width="846" height="1810" alt="Close-up of the panels, unlit above and lit in colors below" loading="lazy"></figure>
   <figure class="ph rv"><img src="img/phone.jpg" width="1200" height="1628" alt="The Lighthouse app: choose this month's color, brightness, 7 of 12 months recorded" loading="lazy"></figure>
   <div class="items rv">
-   <p><b>Twelve panels</b>Together, they hold a whole year.</p>
-   <p><b>One color a month</b>Picked in the app to match a memory from that month.</p>
-   <p><b>A year you can see</b>Panel by panel, your year fills in with color.</p>
+   <p><b>Choose a color</b>Pick a color in the app that reminds you of the month. The matching panel lights up.</p>
+   <p><b>Set the brightness</b>Use the slider on your phone or turn the ring at the base of the lamp.</p>
+   <p><b>Replay a year</b>In the app, you can go back to any past year and replay its colors.</p>
   </div>
  </div>
 </div></section>
 
 <section class="yr" id="year"><div class="wrap">
- <div class="ctr"><span class="lab rv">A Year in Light</span><p class="st rv" style="margin:0 auto;max-width:760px">We measure time in numbers,<br>but remember it through experiences.</p></div>
+ <div class="ctr"><span class="lab rv">A Year in Light</span><p class="st rv" style="margin:0 auto;max-width:760px">Which month do you remember best?</p></div>
  <div class="seq rv">
   <figure><img src="img/v1.jpg" width="468" height="164" alt="Twelve equal boxes" loading="lazy"></figure>
   <i class="ar"></i>
   <figure><img src="img/v2.jpg" width="454" height="164" alt="Twelve squares of uneven size and tone" loading="lazy"></figure>
   <i class="ar"></i>
   <figure class="v3"><img src="img/v3.jpg" width="260" height="260" alt="Twelve colored panels in a ring" loading="lazy"></figure>
-  <p class="cap c1"><b>01&nbsp;&nbsp;Calendar time</b>On a calendar, every month weighs the same: twelve equal squares, year after year.</p>
-  <p class="cap c2"><b>02&nbsp;&nbsp;Memory</b>Memory keeps a different count. A single month can stay with us for years, while others are gone within weeks.</p>
-  <p class="cap c3"><b>03&nbsp;&nbsp;Color</b>So you give every month a color of its own, kept on one of the lamp’s twelve panels. By December, they read as a record of how the year felt.</p>
+  <p class="cap c1"><b>01&nbsp;&nbsp;Calendar time</b>On a wall calendar, every month gets the same amount of space.</p>
+  <p class="cap c2"><b>02&nbsp;&nbsp;Memory</b>You might remember one afternoon in July more clearly than the whole of June.</p>
+  <p class="cap c3"><b>03&nbsp;&nbsp;Color</b>If you spent that afternoon by the lake, July might be the blue of the water.</p>
  </div>
 </div></section>
 
 <section class="form ctr" id="form"><div class="wrap">
  <span class="lab rv">Giving Time a Form</span>
- <div class="b rv"><p>Twelve panels sit 30° apart around a single axis. A spiral stem climbs from the base, where a ring around the edge sets the brightness.</p></div>
+ <div class="b rv"><p>I spaced the panels 30° apart so a year makes one full turn. The rising spiral puts January and December side by side, one at the bottom and the other at the top. You can see where the year starts and ends.</p></div>
  <div class="board" style="text-align:left">
   <figure class="init rv"><h3>Initial Idea</h3><img src="img/initial.jpg" width="450" height="900" alt="Initial idea render" loading="lazy"></figure>
   <div class="rv">
@@ -183,8 +182,8 @@ footer .nx{font:300 15px/1 var(--sans);color:var(--mute)}footer .nx:hover{color:
    <div class="hr"></div>
    <h3>Base Development</h3>
    <div class="pin"><img src="img/base.jpg" width="1500" height="1065" alt="Base development: spiral stem, brightness control ring, weighted base section" loading="lazy">
-    <span style="left:61%;top:42.3%;transform:translateX(-100%)">Brightness control ring</span><span style="left:5.8%;top:84.2%">Sense of gravity</span></div>
-   <ul class="keys"><li>Brightness control ring</li><li>Sense of gravity</li></ul>
+    <span style="left:61%;top:42.3%;transform:translateX(-100%)">Brightness control ring</span></div>
+   <ul class="keys"><li>Brightness control ring</li></ul>
   </div>
  </div>
 </div></section>
@@ -221,10 +220,6 @@ Aluminum</span></figure>
 
 <script>
 {
- if('scrollRestoration' in history)history.scrollRestoration='manual';
- if(location.hash)history.replaceState(null,'',location.pathname+location.search);
- addEventListener('load',()=>scrollTo(0,0));
- document.querySelectorAll('.nav a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  document.querySelectorAll('.rv:not(#year .seq)').forEach(el=>io.observe(el));
  if(matchMedia('(prefers-reduced-motion:reduce)').matches || !Element.prototype.animate)io.observe(document.querySelector('#year .seq'));
