@@ -36,15 +36,17 @@ main a:nth-child(1){--x:46%;--y:59%}
 main a:nth-child(2){--x:69%;--y:48%}
 /* Anchor the closed view to the printed label. Keep the entire box inside the open view. */
 main a:nth-child(3) figure{container-type:size;background:#091421}
+/* Cocktail: one fixed-size image, hover = pure camera pull-back (transform only, no layout change).
+   Idle: zoomed in, right edge of the card on the right edge of the red sleeve (x = 66.9% of the photo). */
+main a:nth-child(3){--Wc:calc(.25 * (82vw - 2 * var(--edge) - 3 * clamp(4px,.5vw,10px)))}
 main a:nth-child(3) img{
- width:312cqw;height:auto;top:0;transform:translate(-50.5%,-15.1%);
- transition:width .85s var(--ease),top .85s var(--ease);
+ width:64cqh;height:auto;top:0;left:50%;transform-origin:0 0;
+ transform:translate(calc(var(--Wc) / 2 - 51.3cqh),-12cqh) scale(1.22);
+ transition:transform .9s var(--ease);will-change:transform;
  mask-image:linear-gradient(to right,transparent,black 7% 93%,transparent),linear-gradient(transparent,black 8% 94%,transparent);mask-composite:intersect
 }
-@container (aspect-ratio < 3/10){
- main a:not(.active):nth-child(3) img{mask-image:linear-gradient(black 70%,transparent 81%)}
-}
-main a.active:nth-child(3) img{width:min(117cqw,76cqh);top:calc(50cqh - min(66.5cqw,43.2cqh))}
+main a.active:nth-child(3) img{transform:translate(-32cqh,-1cqh) scale(1)}
+@media(max-width:520px),(max-width:700px) and (hover:none){main a:nth-child(3) img{transform:translate(calc(50cqw - 51.3cqh),-12cqh) scale(1.22)}}
 .index{display:grid;gap:3px;margin:3px 0 18px}
 .index a{display:flex;align-items:baseline;gap:clamp(6px,1vw,18px);font-size:clamp(12px,1.06vw,16px);line-height:1.55;text-decoration:none;color:#777;padding:4px 0;transition:color .3s,transform .45s}
 .index small{font-size:.8em;font-variant-numeric:tabular-nums}
@@ -72,7 +74,8 @@ main{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:24px 7px}
 main a{height:auto}figure{height:32svh}.caption{display:flex;padding-top:8px}
 .info{grid-template-columns:1fr;gap:30px}.me{gap:18px;align-items:center}.me img{width:24vw}.me h1{font-size:21px}.me a{font-size:13px}}
 @media(min-width:521px) and (hover:hover){
- main a:nth-child(1) img{object-fit:fill;height:auto;width:calc(1.12 * max(.4 * (82vw - 2 * var(--edge)), clamp(310px,65svh,62vw) * .6667));transform:translate(-46%,-56%)}
+ main a:nth-child(1){--A:calc(.4 * (82vw - 2 * var(--edge) - 3 * clamp(4px,.5vw,10px)));--W:calc(var(--A) / .87 + 2px)}
+ main a:nth-child(1) img{object-fit:fill;height:auto;width:var(--W);left:calc(var(--A) - var(--W));top:auto;bottom:-1%;transform:none}
 }
 @media(prefers-reduced-motion:reduce){main *{transition:none!important}}
 </style></head>
