@@ -41,7 +41,8 @@ section{padding:var(--sec) 0;position:relative}
 .hero .g{display:grid;grid-template-columns:minmax(240px,1fr) auto auto;gap:var(--gap);align-items:end;max-width:1200px;margin:0 auto}
 .hero .tx{align-self:start;padding-top:8px;max-width:420px}
 .hero h1{margin:0;font:400 clamp(32px,2.9vw,42px)/1.05 var(--serif)}
-.meta{display:flex;flex-wrap:wrap;gap:0 24px;margin:8px 0 32px;font-size:15px;line-height:21px;color:var(--mute)}
+.hero p{margin-top:8px;font-size:15px;line-height:21px;color:rgba(244,244,244,.82)}
+.meta{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 32px;margin:48px auto 0;padding-top:18px;border-top:1px solid var(--rule);max-width:620px;font-size:14px;line-height:24px;color:var(--mute)}
 .hero .big{width:min(calc((100svh - 150px) * .6667),36vw,480px)}
 .hero .sm{width:min(calc((100svh - 150px) * .6667 * .5904),21vw,284px)}
 @media(max-width:820px){.hero .g{grid-template-columns:.59fr 1fr}.hero .tx{grid-column:1/-1;max-width:none;margin-bottom:16px}.hero .big,.hero .sm{width:100%}}
@@ -95,12 +96,16 @@ footer .nx{color:var(--mute);text-decoration:none}footer .nx:hover{color:var(--i
 <section class="hero"><div class="wrap"><div class="g">
  <div class="tx">
   <h1>Takeaway<br>Cocktail</h1>
-  <div class="meta"><span>03</span><span>Built without 3D Software</span><span>Personal Project</span><span>7 weeks</span></div>
-  <p>This takeaway cocktail kit unfolds into a shaker and two cups. The ingredients stay separate until you’re ready to mix. Add ice, shake, and pour a drink for two.</p>
+  <p>Built without 3D Software</p>
  </div>
  <figure class="sm"><img src="img/kit-closed.jpg" width="1400" height="2100" alt="The Whisky Sour kit, closed in its red sleeve"></figure>
  <figure class="big"><img src="img/kit-open.jpg" width="1600" height="2400" alt="The kit unfolded: extended shaker, two cups and caps, and the sleeve"></figure>
 </div></div></section>
+
+<section class="intro ctr"><div class="wrap">
+ <div class="b rv"><p>This takeaway cocktail kit unfolds into a shaker and two cups. The ingredients stay separate until you’re ready to mix. Add ice, shake, and pour a drink for two.</p></div>
+ <div class="meta rv"><span>03</span><span>Personal Project</span><span>7 weeks</span></div>
+</div></section>
 
 <section id="pool"><div class="wrap">
  <div class="ctr"><span class="lab rv">Cocktails by the Pool</span></div>
