@@ -41,6 +41,11 @@ main a:nth-child(3){--Wc:calc(.25 * (82vw - 2 * var(--edge) - 3 * clamp(4px,.5vw
 main a:nth-child(3) img{width:78cqh;height:auto;top:-12cqh;left:calc(var(--Wc) - 52cqh);transform:none;
  mask-image:linear-gradient(to right,transparent,black 7% 93%,transparent),linear-gradient(transparent,black 8% 94%,transparent);mask-composite:intersect}
 @media(max-width:520px),(max-width:700px) and (hover:none){main a:nth-child(3) img{left:calc(100cqw - 52cqh)}}
+/* Desktop: image width tied to the resting card width (1.7x). left grows with the card (14.55% of its width), so at rest the
+   card edge sits on the red sleeve and fully opened (1.6x wider) the box is exactly centred. */
+@media(min-width:521px) and (hover:hover){
+ main a:nth-child(3) img{width:calc(1.7 * var(--Wc));top:calc(50% - 1.3515 * var(--Wc));left:calc(14.55% - .2828 * var(--Wc))}
+}
 .index{display:grid;gap:3px;margin:3px 0 18px}
 .index a{display:flex;align-items:baseline;gap:clamp(6px,1vw,18px);font-size:clamp(12px,1.06vw,16px);line-height:1.55;text-decoration:none;color:#777;padding:4px 0;transition:color .3s,transform .45s}
 .index small{font-size:.8em;font-variant-numeric:tabular-nums}
@@ -68,9 +73,9 @@ main{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:24px 7px}
 main a{height:auto}figure{height:32svh}.caption{display:flex;padding-top:8px}
 .info{grid-template-columns:1fr;gap:30px}.me{gap:18px;align-items:center}.me img{width:24vw}.me h1{font-size:21px}.me a{font-size:13px}}
 @media(min-width:521px) and (hover:hover){
- /* Speaker: fixed size, never zooms. At rest the card sits inside the clean wall (x 15%–67%); widening may reveal the dark edges. */
- main a:nth-child(1){--Wc:calc(.25 * (82vw - 2 * var(--edge) - 3 * clamp(4px,.5vw,10px)));--W:calc(var(--Wc) / .515)}
- main a:nth-child(1) img{object-fit:fill;height:auto;width:var(--W);left:calc(-.152 * var(--W));top:auto;bottom:calc(-.045 * var(--W));transform:none}
+ /* Speaker: fixed size, never zooms, centred like the robot card. At rest only the clean wall shows (x 16%–66%); widening opens both sides and reveals some dark at each edge. */
+ main a:nth-child(1){--Wc:calc(.25 * (82vw - 2 * var(--edge) - 3 * clamp(4px,.5vw,10px)));--W:calc(var(--Wc) / .5)}
+ main a:nth-child(1) img{object-fit:fill;height:auto;width:var(--W);left:50%;top:auto;bottom:calc(-.045 * var(--W));transform:translateX(-41%)}
 }
 @media(prefers-reduced-motion:reduce){main *{transition:none!important}}
 </style></head>
