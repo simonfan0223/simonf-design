@@ -36,17 +36,11 @@ main a:nth-child(1){--x:46%;--y:59%}
 main a:nth-child(2){--x:69%;--y:48%}
 /* Anchor the closed view to the printed label. Keep the entire box inside the open view. */
 main a:nth-child(3) figure{container-type:size;background:#091421}
-/* Cocktail: one fixed-size image, hover = pure camera pull-back (transform only, no layout change).
-   Idle: zoomed in, right edge of the card on the right edge of the red sleeve (x = 66.9% of the photo). */
+/* Cocktail: fixed framing, no zoom. At rest the card's right edge sits on the red sleeve; widening reveals the rest of the box. */
 main a:nth-child(3){--Wc:calc(.25 * (82vw - 2 * var(--edge) - 3 * clamp(4px,.5vw,10px)))}
-main a:nth-child(3) img{
- width:64cqh;height:auto;top:0;left:50%;transform-origin:0 0;
- transform:translate(calc(var(--Wc) / 2 - 51.3cqh),-12cqh) scale(1.22);
- transition:transform .9s var(--ease);will-change:transform;
- mask-image:linear-gradient(to right,transparent,black 7% 93%,transparent),linear-gradient(transparent,black 8% 94%,transparent);mask-composite:intersect
-}
-main a.active:nth-child(3) img{transform:translate(-32cqh,-1cqh) scale(1)}
-@media(max-width:520px),(max-width:700px) and (hover:none){main a:nth-child(3) img{transform:translate(calc(50cqw - 51.3cqh),-12cqh) scale(1.22)}}
+main a:nth-child(3) img{width:78cqh;height:auto;top:-12cqh;left:calc(var(--Wc) - 52cqh);transform:none;
+ mask-image:linear-gradient(to right,transparent,black 7% 93%,transparent),linear-gradient(transparent,black 8% 94%,transparent);mask-composite:intersect}
+@media(max-width:520px),(max-width:700px) and (hover:none){main a:nth-child(3) img{left:calc(100cqw - 52cqh)}}
 .index{display:grid;gap:3px;margin:3px 0 18px}
 .index a{display:flex;align-items:baseline;gap:clamp(6px,1vw,18px);font-size:clamp(12px,1.06vw,16px);line-height:1.55;text-decoration:none;color:#777;padding:4px 0;transition:color .3s,transform .45s}
 .index small{font-size:.8em;font-variant-numeric:tabular-nums}
@@ -74,8 +68,9 @@ main{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:24px 7px}
 main a{height:auto}figure{height:32svh}.caption{display:flex;padding-top:8px}
 .info{grid-template-columns:1fr;gap:30px}.me{gap:18px;align-items:center}.me img{width:24vw}.me h1{font-size:21px}.me a{font-size:13px}}
 @media(min-width:521px) and (hover:hover){
- main a:nth-child(1){--A:calc(.4 * (82vw - 2 * var(--edge) - 3 * clamp(4px,.5vw,10px)));--W:calc(var(--A) / .87 + 2px)}
- main a:nth-child(1) img{object-fit:fill;height:auto;width:var(--W);left:calc(var(--A) - var(--W));top:auto;bottom:-1%;transform:none}
+ /* Speaker: fixed size, never zooms. At rest the card sits inside the clean wall (x 15%–67%); widening may reveal the dark edges. */
+ main a:nth-child(1){--Wc:calc(.25 * (82vw - 2 * var(--edge) - 3 * clamp(4px,.5vw,10px)));--W:calc(var(--Wc) / .515)}
+ main a:nth-child(1) img{object-fit:fill;height:auto;width:var(--W);left:calc(-.152 * var(--W));top:auto;bottom:calc(-.045 * var(--W));transform:none}
 }
 @media(prefers-reduced-motion:reduce){main *{transition:none!important}}
 </style></head>
