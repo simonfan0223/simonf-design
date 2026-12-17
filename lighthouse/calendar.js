@@ -1,4 +1,4 @@
-// Scroll through the year on the two original photographs.
+// Play the year on the two original photographs.
 (() => {
   const cal = document.querySelector('#calendar');
   const track = cal.querySelector('.track');
@@ -78,7 +78,7 @@
         demoTimer=setTimeout(()=>{
           setWarm(true);
           demoTimer=setTimeout(()=>setWarm(false),1500);
-        },180);
+        },750);
       }
     }
     const buttons=['Calendar','Warm'].map((name,i)=>{
@@ -378,61 +378,43 @@
   }
 
   function start() {
-    let illuminate, display;
-    let pin=0, distance=0, hold=0, frame=0, clock, last;
-    function draw(t) {
-      frame=0;
-      const offset=pin-track.getBoundingClientRect().top;
-      const target = distance ? clamp(offset/distance)*12.55 : 6.99;
-      if (clock===undefined || !distance) clock=target;
-      else clock+=(target-clock)*(1-Math.exp(-Math.min(48,t-last)/68));
-      last=t;
-      if (Math.abs(clock-target)<.002) clock=target;
-      if (display) {
-        display(clock, distance>0 && offset<=distance+hold);
-        illuminate(clock);
-      }
-      if (clock!==target) request();
-    }
-    function request() { if (!frame) frame=requestAnimationFrame(draw); }
-    function layout() {
-      const nav = document.querySelector('.nav').offsetHeight;
-      const active = !reduced.matches && innerHeight>450;
-      track.classList.toggle('pinned',active);
-      const imageHeight = Math.max(lamp.offsetTop+lamp.offsetHeight,phone.offsetTop+phone.offsetHeight);
-      pin = Math.max(nav+8, Math.round((innerHeight + nav - imageHeight)/2));
-      distance = active ? Math.max(1450,Math.min(innerHeight*2.45,2600)) : 0;
-      // Keep the existing month-by-month pace, then leave the controls
-      // pinned a little longer for the demo and the visitor's own input.
-      hold=active ? Math.round(innerHeight*1.3) : 0;
-      track.style.setProperty('--pin',pin+'px');
-      track.style.setProperty('--length',(stage.offsetHeight+distance+hold)+'px');
-      request();
-    }
-    const observer = new ResizeObserver(layout);
-    observer.observe(stage);
-    addEventListener('resize',layout);
-    reduced.addEventListener('change',layout);
-    addEventListener('scroll',request,{passive:true});
-    // Reserve the scroll distance before anchor navigation. Prepare the
-    // light textures just once, as the photographs approach the viewport.
-    layout();
     const prepare = new IntersectionObserver(entries=>{
       if (!entries.some(e=>e.isIntersecting)) return;
       prepare.disconnect();
       off.loading=on.loading='eager';
       Promise.all([off.decode(),on.decode()]).then(()=>{
-        const {lights,reveal} = makeLight();
-        illuminate = reveal;
-        display = makeDisplay(lights);
-        request();
-      }).catch(()=>{
-        track.classList.remove('pinned');
-        observer.disconnect();
-        removeEventListener('resize',layout);
-        removeEventListener('scroll',request);
-        reduced.removeEventListener('change',layout);
-      });
+        const {lights,reveal}=makeLight();
+        const display=makeDisplay(lights);
+        const duration=3500;
+        let elapsed=0, last=null, frame=0, visible=false;
+        function draw(now) {
+          frame=0;
+          if(last!==null)elapsed=Math.min(duration,elapsed+now-last);
+          last=now;
+          const time=12.55*elapsed/duration;
+          display(time,true);
+          reveal(time);
+          if(elapsed<duration)frame=requestAnimationFrame(draw);
+        }
+        function update() {
+          cancelAnimationFrame(frame);
+          last=null;
+          if(reduced.matches)elapsed=duration;
+          const active=visible&&!document.hidden&&!reduced.matches;
+          const time=12.55*elapsed/duration;
+          display(time,active);
+          reveal(time);
+          if(active&&elapsed<duration)frame=requestAnimationFrame(draw);
+        }
+        new IntersectionObserver(([entry])=>{
+          visible=entry.isIntersecting && (visible || entry.intersectionRatio>=.65 ||
+            entry.rootBounds && entry.intersectionRect.height>=entry.rootBounds.height*.85);
+          update();
+        },{threshold:[0,.65],rootMargin:'-56px 0px 0px'}).observe(lamp);
+        reduced.addEventListener('change',update);
+        document.addEventListener('visibilitychange',update);
+        update();
+      }).catch(()=>lamp.classList.remove('enhanced'));
     },{rootMargin:'1200px 0px'});
     prepare.observe(cal);
   }
