@@ -335,21 +335,38 @@ Aluminum</span></figure>
    reveal(0);
    let chain=Promise.resolve();
    let next=1;
-   const observer=new IntersectionObserver(entries=>{
-     for(const entry of entries){
-       if(!entry.isIntersecting)continue;
-       observer.unobserve(entry.target);
-       const last=mobile.matches?figures.indexOf(entry.target):2;
-       while(next<=last){
-         const stage=next++;
-         chain=chain.then(async()=>{
-           if(stage===1)await new Promise(done=>setTimeout(done,560));
-           if(!reduced.matches)await travel(stage);
-         }).finally(()=>{reveal(stage);show(images[stage])});
-       }
+   // Wait for the whole spread on desktop, or each figure and its
+   // caption on stacked layouts. Keep the original animation timing.
+   const captions=[...seq.querySelectorAll('.cap')];
+   const nav=document.querySelector('.nav');
+   let frame=0;
+   function checkView(){
+     frame=0;
+     const bottom=innerHeight-Math.min(72,innerHeight*.08);
+     const available=bottom-nav.offsetHeight;
+     while(next<figures.length){
+       const top=(mobile.matches?figures[next]:seq).getBoundingClientRect().top;
+       const end=(mobile.matches?captions[next]:seq).getBoundingClientRect().bottom;
+       // On very short screens, start once as much as fits is visible.
+       if(Math.min(end,top+available)>bottom)break;
+       const stage=next++;
+       chain=chain.then(async()=>{
+         if(stage===1)await new Promise(done=>setTimeout(done,560));
+         if(!reduced.matches)await travel(stage);
+       }).finally(()=>{reveal(stage);show(images[stage])});
      }
-   },{rootMargin:'0px 0px -10% 0px',threshold:.45});
-   figures.slice(1).forEach(figure=>observer.observe(figure));
+     if(next===figures.length){
+       removeEventListener('scroll',requestCheck);
+       removeEventListener('resize',requestCheck);
+       resize.disconnect();
+     }
+   }
+   function requestCheck(){if(!frame)frame=requestAnimationFrame(checkView)}
+   const resize=new ResizeObserver(requestCheck);
+   resize.observe(seq);
+   addEventListener('scroll',requestCheck,{passive:true});
+   addEventListener('resize',requestCheck);
+   requestCheck();
  }
  if(location.hostname==='127.0.0.1' && location.search==='?preview=year'){
    addEventListener('load',()=>document.querySelector('#year').scrollIntoView({behavior:'instant'}));
