@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch — SimonF. Design</title>
+<meta name="description" content="Sketchbook selections by Yiding (Simon) Fan. Aircraft, natural history studies and a spacecraft concept.">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0c;--ink:#f4f4f4;--mute:#9a9a9a;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--serif:Optima,"Optima nova",Candara,"Segoe UI",sans-serif;--w:1200px;--g:clamp(20px,5vw,120px);--bar:72px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/24px var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:calc(var(--w) + 2*var(--g));margin:0 auto;padding:0 var(--g)}
+.nav{position:sticky;top:0;z-index:1;background:rgba(12,12,12,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--bar);font-size:15px;color:var(--mute)}
+.home{font:400 22px/1 var(--serif);color:var(--ink)}
+.nav a,footer a{padding:12px 0;transition:color .3s}
+.nav a:hover,footer a:hover{color:var(--ink)}
+footer .wrap{flex-wrap:wrap;padding-top:64px;padding-bottom:64px}
+
+/* The four original sheets meet at the same cross as on portfolio page 29. */
+main.wrap{min-height:calc(100svh - var(--bar));display:grid;place-items:center;padding-block:24px 48px}
+.sheet{width:min(100%,1110px,max(760px,calc((100svh - var(--bar) - 72px)*1.39)));container-type:inline-size}
+.gallery{display:grid;grid-template-columns:492.3fr 425.93fr;gap:1cqw;align-items:start}
+h1{grid-area:1/1;margin:0;align-self:start;justify-self:start;font:300 clamp(32px,2.9vw,42px)/1.05 var(--sans)}
+.gallery a{display:block;cursor:zoom-in}
+.fw{grid-area:1/1;align-self:end;justify-self:end;width:69.58%}
+.fossil{grid-area:1/2}
+.wing{grid-area:2/1}
+.warhawk{grid-area:2/2;width:80.43%}
+a:focus-visible,button:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+@media(max-width:760px){:root{--bar:56px}}
+@media(max-width:640px){
+ main.wrap{padding-block:32px 0}
+ .gallery{display:flex;flex-direction:column;gap:16px}
+ .gallery a{width:100%}
+ h1{margin-bottom:16px}
+ footer .wrap{padding-block:40px}
+}
+
+/* Each drawing remains an ordinary image link when dialogs are unavailable. */
+html:has(dialog[open]){overflow:hidden}
+dialog{position:fixed;inset:0;margin:auto;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:var(--bg)}
+dialog[open]{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:12px;padding:clamp(16px,4vh,48px) 4vw 16px}
+dialog img{width:100%;height:100%;min-height:0;max-width:1250px;object-fit:contain;cursor:zoom-out}
+.controls{display:flex;gap:12px;align-items:center}
+.controls span{min-width:62px;text-align:center;font:300 14px/20px var(--sans);font-variant-numeric:tabular-nums;color:var(--mute)}
+button{border:0;background:none;color:inherit;font:300 22px/1 var(--sans);width:44px;height:44px;cursor:pointer;padding:0}
+.close{position:absolute;top:12px;right:12px;border-radius:50%;background:rgba(12,12,12,.8);font-size:26px}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="home" href="../">SimonF. Design</a><a href="../">Projects</a></div></nav>
+<main class="wrap">
+ <div class="sheet">
+  <div class="gallery">
+   <h1>Sketch</h1>
+   <a class="fw" href="img/fw-190.webp"><img src="img/fw-190.webp" width="686" height="543" alt="Focke-Wulf Fw 190 aircraft study with plan and side views on toned paper"></a>
+   <a class="fossil" href="img/paramylodon.webp"><img src="img/paramylodon.webp" width="852" height="676" alt="Paramylodon ground sloth skeleton and shoulder blade studies"></a>
+   <a class="wing" href="img/t-wing.webp"><img src="img/t-wing.webp" width="985" height="642" alt="T-Wing spacecraft concept drawn in colored pencil on dark paper"></a>
+   <a class="warhawk" href="img/warhawk.webp"><img src="img/warhawk.webp" width="686" height="543" alt="Flying Tigers P-40 Warhawk nose and tail details"></a>
+  </div>
+ </div>
+</main>
+<footer><div class="wrap"><a class="home" href="../">SimonF. Design</a><a href="../reverie/">Rêverie →</a><span>Yiding (Simon) Fan</span></div></footer>
+<dialog aria-label="Sketch viewer">
+ <button type="button" class="close" aria-label="Close" autofocus>×</button>
+ <img alt="">
+ <div class="controls">
+  <button type="button" aria-label="Previous sketch" data-step="-1">←</button>
+  <span aria-live="polite"></span>
+  <button type="button" aria-label="Next sketch" data-step="1">→</button>
+ </div>
+</dialog>
+<script>
+const viewer=document.querySelector('dialog');
+const sheets=[...document.querySelectorAll('.gallery img')];
+const drawing=viewer.querySelector('img');
+let current=0;
+function show(index){
+ current=(index+sheets.length)%sheets.length;
+ drawing.src=sheets[current].src;
+ drawing.alt=sheets[current].alt;
+ viewer.querySelector('span').textContent=(current+1)+' / '+sheets.length;
+}
+if(viewer.showModal){
+ sheets.forEach((img,i)=>img.parentElement.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  show(i);
+  viewer.showModal();
+ }));
+ viewer.querySelectorAll('[data-step]').forEach(button=>{
+  button.onclick=()=>show(current+Number(button.dataset.step));
+ });
+ viewer.onkeydown=event=>{
+  if(event.key==='ArrowRight')show(current+1);
+  if(event.key==='ArrowLeft')show(current-1);
+ };
+ viewer.querySelector('.close').onclick=drawing.onclick=()=>viewer.close();
+ viewer.onclick=event=>{if(event.target===viewer)viewer.close()};
+}
+</script>
+</body>
+</html>

@@ -101,7 +101,8 @@ dialog::backdrop{background:var(--bg)}
 main a{container-type:inline-size} @container (max-width:105px){.caption .name{white-space:normal;line-height:1.25}}
 @media(max-width:800px){:root{--top:16svh}main{height:55svh}.caption{font-size:12px}}
 @media(max-width:520px),(max-width:700px) and (hover:none){
-.index{display:none}body{display:block;padding:0 5vw}.identity{margin:32px 0}nav{flex-direction:row;gap:24px;margin-bottom:18px}
+.index{display:contents}.index a:not(.sketch),.index small{display:none}.index .sketch{font:inherit;color:inherit;padding:0}
+body{display:block;padding:0 5vw}.identity{margin:32px 0}nav{flex-direction:row;flex-wrap:wrap;gap:12px clamp(12px,5vw,24px);margin-bottom:18px}
 main{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:24px 7px}
 main a{height:auto}figure{height:32svh}.caption{display:flex;padding-top:8px}
 .info{grid-template-columns:1fr;gap:30px}.me{gap:18px;align-items:center}.me img{width:24vw}.me h1{font-size:21px}.me a{font-size:13px}}
@@ -115,6 +116,7 @@ main a{height:auto}figure{height:32svh}.caption{display:flex;padding-top:8px}
 <a href="lighthouse/"><small>02</small>Lighting</a>
 <a href="cocktail/"><small>03</small>Packaging</a>
 <a href="robot/"><small>04</small>Robotics</a>
+<a class="sketch" href="sketch/"><small>05</small>Sketch</a>
 </div><button id="about" aria-haspopup="dialog">About</button>
 <a class="resume" href="Yiding_Fan_Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <span aria-hidden="true">↗</span></a></nav>
 <main aria-label="Selected projects">
@@ -195,6 +197,7 @@ cards.forEach((card,i)=>{
   };
  }
 });
+index.querySelector('.sketch').onpointerenter=reset;
 index.onpointerleave=reset;
 index.onfocusout=reset;
 gallery.onpointerleave=reset;
