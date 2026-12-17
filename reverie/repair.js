@@ -41,8 +41,9 @@
    g.translate(-x,-y);
    const mask=new Path2D(path);
    if(prepare)prepare(g,source);
-   g.clip(mask);
+   g.save();g.clip(mask);
    g.drawImage(source,x,y,w,h,x,y,w,h);
+   g.restore();
    layers.push({group,sprite,x,y,travel,lift,delay,hit:new Path2D(hit)});
   }
   // Terminal, gasket and the three fasteners come out beneath the enclosure.
@@ -72,13 +73,29 @@
    g.fillStyle='#674632';g.beginPath();g.ellipse(766,1209,173,14,0,0,Math.PI*2);g.fill();
    g.restore();
   });
-  // Mirror only the hidden portion of the circular driver behind the front wing.
-  const woofer='M644 1085Q808 1074 895 1089Q934 1092 938 1100Q981 1104 982 1112V1123Q982 1128 928 1133L926 1137Q983 1140 982 1151Q980 1161 914 1164L903 1185Q900 1191 887 1193L885 1205L858 1206Q651 1132 644 1085Z';
-  layer(2,[583,1074,405,138],woofer,[0,94],[0,-14],300,(g,img)=>{
+  // Rebuild the obscured half from the exposed rim. The casting crosses the
+  // centerline below the cone, so neither half contains the bottom center.
+  const woofer='M784 1081Q863 1081 905 1090Q932 1094 936 1101Q982 1105 982 1113V1123Q982 1129 928 1133L926 1137Q983 1142 982 1151Q980 1161 914 1164L901 1187Q894 1193 839 1196L784 1198Z';
+  layer(2,[583,1074,405,141],woofer,[0,94],[0,-14],300,(g,img)=>{
    g.save();g.translate(1568,0);g.scale(-1,1);
    g.clip(new Path2D(woofer));
    g.drawImage(img,784,1077,200,132,784,1077,200,132);g.restore();
   });
+  const unit=layers.at(-1);
+  unit.hit.addPath(new Path2D(woofer),new DOMMatrix([-1,0,0,1,1568,0]));
+  const driver=unit.sprite.getContext('2d');
+  driver.save();
+  driver.setTransform(1,0,0,1,-583,-1074);
+  driver.drawImage(source,776,1084,8,30,776,1084,8,30);
+  const metal=driver.createLinearGradient(682,0,886,0);
+  for(const [offset,color] of [[0,'#51443d'],[.12,'#bebcba'],[.29,'#837d77'],[.53,'#615e59'],[.78,'#89827d'],[.9,'#d7d7d6'],[1,'#78706a']])metal.addColorStop(offset,color);
+  driver.fillStyle=metal;
+  driver.fill(new Path2D('M683 1192Q784 1200 885 1192V1202Q876 1210 784 1210Q692 1210 683 1202Z'));
+  const cone=driver.createLinearGradient(0,1171,0,1198);
+  cone.addColorStop(0,'#392b1e');cone.addColorStop(1,'#281c13');
+  driver.fillStyle=cone;
+  driver.fill(new Path2D('M723 1195L745 1181L776 1171H792L823 1181L845 1195Q784 1200 723 1195Z'));
+  driver.restore();
   layer(2,[748,1050,231,64],
    'M753 1054H769V1082H753Z M955 1068H976V1099H955Z M781 1087Q786 1081 792 1087V1111H781Z',
    [0,120],[0,-27],100);
