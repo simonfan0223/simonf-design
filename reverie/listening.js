@@ -101,7 +101,7 @@
    <g transform="translate(62 231)"><rect width="36" height="11"/><path class="fine" d="M0 3H36M0 8H36"/><rect x="3" y="-5" width="37" height="5"/></g>
    <!-- Elevation traced in the hero render's coordinates. The slim stem
         and the curved reflector meet at the top and overlap above the base. -->
-   <g class="speaker" transform="translate(180 242) scale(.13) translate(-181 -659)" style="stroke-width:7">
+   <g class="speaker" transform="translate(180 242) scale(-.13 .13) translate(-181 -659)" style="stroke-width:7">
     <path d="M96 602L121 651Q124 662 310 651L326 602Z" fill="#bca68d"/>
     <path d="M36 564L388 572V581Q342 605 322 611Q218 630 100 609Q54 598 36 580Z" fill="#e0d3c1"/>
     <path d="M36 564Q117 529 165 469L185 443C207 402 239 338 228 301Q185 177 166 27H179C204 161 228 229 269 270C308 305 320 349 279 397Q262 420 222 453L170 524L182 600Q93 593 36 578Z" fill="#e4e0da"/>
