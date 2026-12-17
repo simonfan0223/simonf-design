@@ -345,10 +345,12 @@
     for(let i=0;i<data.length;i+=4) {
       if(!data[i+3])continue;
       const l=data[i]*.25+data[i+1]*.6+data[i+2]*.15;
+      // Lift the warm midtones, tapering the gain near white to retain detail.
+      const white=l+.045*l*clamp((255-l)/65);
       const warmth=l*(1-.52*clamp((l-185)/65));
-      data[i]=l+warmth*.18;
-      data[i+1]=l-warmth*.014;
-      data[i+2]=l-warmth*.23;
+      data[i]=white+warmth*.205;
+      data[i+1]=white-warmth*.014;
+      data[i+2]=white-warmth*.28;
     }
     base.putImageData(pixels,0,0);
     lights.append(warm,colorsLayer);
