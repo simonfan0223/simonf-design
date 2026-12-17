@@ -40,16 +40,9 @@ section{padding:var(--sec) 0;position:relative}
 </style>
 <style>
 .hero img{transform-origin:75% 100%}
-#chart{position:relative}
-#ch{cursor:crosshair;touch-action:pan-y}
-#ch:focus-visible{outline:1px solid var(--rule);outline-offset:6px}
-#chart .readout{position:absolute;pointer-events:none;background:rgba(244,244,244,.97);padding:9px 12px;border:1px solid #d9d9d9;line-height:1.5;white-space:nowrap}
-#chart .readout div{display:flex;justify-content:space-between;gap:14px;color:var(--ink)}
-#chart .readout div:first-of-type{color:#7a231c}
-#chart .readout span{font-variant-numeric:tabular-nums}
-#ch .probe{pointer-events:none}
 </style>
 <style>/* phone tweaks */@media(max-width:620px){.lu span{font-size:12px}}</style>
+<link rel="stylesheet" href="listening.css">
 </head>
 <body>
 
@@ -137,16 +130,6 @@ sup a{color:inherit;text-decoration:none}
 .calls p{font-size:16px;line-height:22px;color:var(--mute)}
 .test{text-align:center;margin-top:var(--blk)}
 .test .b{margin:28px auto 0}
-.chart{width:min(600px,100%);margin:72px auto 0}
-.chart .cap{font-size:14px;line-height:20px;color:var(--mute);margin-bottom:28px}
-.chart .note{font-size:14px;line-height:20px}
-.chart svg{display:block;width:100%;height:auto;overflow:visible;font:300 14px var(--sans)}
-.chart .ln{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
-.chart.in .ln{stroke-dashoffset:0}
-.chart .dt{opacity:0;transition:opacity .5s 1.2s}.chart.in .dt{opacity:1}
-.leg{display:grid;grid-template-columns:auto auto;justify-content:center;gap:8px 40px;margin:32px 0 28px;font-size:14px;line-height:20px;text-align:left}
-.leg span{display:flex;align-items:center;gap:10px}
-.leg i{width:26px;border-top:2px solid}
 .im{position:relative}.dot{display:none}
 .keys{display:none}
 @media(max-width:700px){.dot{display:flex;position:absolute;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font:400 13px/1 var(--sans);font-style:normal;transform:translate(-50%,-50%)}.im .dot{left:calc(100% - 11px)}
@@ -294,8 +277,8 @@ function resize(){
 img.loading='eager';
 Promise.all([img.decode(),sourceImage.decode()]).then(()=>{
  prepare();
- const target=document.querySelector('section:target');
- if(target && target.offsetTop>=zone.closest('section').offsetTop)target.scrollIntoView({behavior:'instant'});
+ const target=document.querySelector('section:target, #chart:target');
+ if(target && (target.id==='chart'||target.offsetTop>=zone.closest('section').offsetTop))target.scrollIntoView({behavior:'instant'});
  addEventListener('scroll',update,{passive:true});addEventListener('resize',resize);reduced.addEventListener('change',resize)}).catch(()=>{canvas.remove();zone.classList.remove('running');tag.remove()});
 if(location.search==='?preview=structure'&&!location.hash)addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>zone.scrollIntoView({behavior:'instant'}))));
 })();
@@ -303,9 +286,33 @@ if(location.search==='?preview=structure'&&!location.hash)addEventListener('load
 
 <div class="test rv"><h2 class="st">Off to the side, still clear</h2>
 <div class="b"><p>In my prototype test, Rêverie’s treble dropped about 2 dB at 90° to the side and about 1 dB at the two vertical angles tested. The Genelec 8010 dropped about 11 dB to the side and 5–8 dB vertically.</p></div></div>
-<div class="chart" id="chart"><p class="cap c">Treble level off-axis (10–18 kHz)</p><svg id="ch" role="img" aria-label="Treble level off-axis: Rêverie drops about 2 dB at 90 degrees horizontally and about 1 dB vertically; Genelec 8010 drops about 11 dB horizontally and 5 to 8 dB vertically."></svg>
-<div class="leg"><span><i style="border-color:#7a231c"></i>Rêverie</span><span><i style="border-color:#8a8a8a"></i>Genelec 8010</span><span><i style="border-color:#555"></i>Horizontal (side)</span><span><i style="border-color:#555;border-top-style:dashed"></i>Vertical</span></div>
-<p class="note c">In-room, 0.7 m, pink noise, smartphone, 10–18 kHz; ±1 dB.</p></div>
+<div id="chart" role="group" aria-label="Off-axis listening test">
+ <div class="listen-demo">
+  <div class="listen-visual">
+   <div class="listen-tools">
+    <div role="group" aria-label="Listening direction">
+     <button type="button" aria-pressed="true" data-view="0">Horizontal</button>
+     <button type="button" aria-pressed="false" data-view="1">Vertical</button>
+    </div>
+    <button type="button" class="listen-play"><svg width="15" height="15" aria-hidden="true" viewBox="0 0 16 16"><path d="M5 3V13M11 3V13"/></svg><span>Pause</span></button>
+   </div>
+   <svg class="listen-room" viewBox="0 0 540 340" role="slider" tabindex="0" aria-label="Listener angle" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" aria-describedby="listen-help"></svg>
+   <div class="listen-caption note">
+    <span id="listen-help">Drag to explore</span>
+    <span><span class="listen-angle">0°</span> · <span class="listen-source">Measured</span></span>
+   </div>
+  </div>
+  <div class="listen-results">
+   <p class="listen-metric">Treble level off-axis (10–18 kHz)</p>
+   <div class="listen-values">
+    <div><span>Rêverie</span><p><span>0</span> <small>dB</small></p></div>
+    <div><span>Genelec 8010</span><p><span>0</span> <small>dB</small></p></div>
+   </div>
+   <svg class="listen-plot" role="img" aria-label="Measured treble levels relative to the front of each speaker"></svg>
+  </div>
+ </div>
+ <p class="note c listen-method">In-room, 0.7 m, pink noise, smartphone, 10–18 kHz; ±1 dB.</p>
+</div>
 </div></section>
 
 <style>
@@ -325,21 +332,23 @@ if(location.search==='?preview=structure'&&!location.hash)addEventListener('load
 </div></section>
 
 <style>
-.interiors{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,3vw,44px);row-gap:var(--blk);align-items:center}
-.interiors .tx{grid-column:1/5}
-.interiors .marble{grid-column:5/-1}
-.interiors .bedroom{grid-column:1/8}
-.interiors .mirror{grid-column:8/-1}
+.interiors{display:grid;grid-template-columns:51.17% 1fr;gap:2%;margin-top:var(--blk);align-items:start}
+.interiors .bedroom{margin-top:3.91%}
 .pk{display:flex;justify-content:center;align-items:center;gap:48px;margin:var(--blk) auto 0}
 .pk .lab{margin-bottom:10px}
 .pk img{width:min(360px,48vw)}
-@media(max-width:760px){.interiors{display:flex;flex-direction:column;align-items:stretch;gap:28px}.interiors .mirror{width:78%;align-self:flex-end}.pk{flex-direction:column;align-items:center;text-align:center;gap:24px}.pk img{width:72%}}
+@media(max-width:760px){.interiors{display:flex;flex-direction:column;align-items:stretch;gap:28px}.interiors .bedroom{margin-top:28px}.interiors .mirror{width:78%;align-self:flex-end}.pk{flex-direction:column;align-items:center;text-align:center;gap:24px}.pk img{width:72%}}
 </style>
 <section class="sp" id="space"><div class="wrap">
-<div class="interiors">
+<div class="duo flip">
+<figure class="rv"><img src="img/space-shelf.jpg" width="1600" height="2400" alt="Rêverie in front of a wooden shelf of ceramics" loading="lazy"></figure>
 <div class="tx rv"><span class="lab l">Living Within Space</span><p>Observed through interior environments.<br><span style="color:var(--soft)">Photographed at Design Within Reach and Arhaus, Pasadena, CA.</span></p></div>
+</div>
+<div class="interiors">
+<div>
 <figure class="marble rv"><img src="img/space-marble.jpg" width="1600" height="1067" alt="Rêverie on a marble table near a sofa" loading="lazy"></figure>
 <figure class="bedroom rv"><img src="img/space-bedroom.jpg" width="1600" height="1067" alt="Rêverie beside a bed" loading="lazy"></figure>
+</div>
 <figure class="mirror rv"><img src="img/scene-mirror.jpg" width="1400" height="2100" alt="Rêverie in a bedroom beside a round mirror" loading="lazy"></figure>
 </div>
 <div class="pk rv"><div><b class="it">Package Design</b><p>13″ × 13″ × 21″</p></div><img src="img/package.jpg" width="1024" height="1024" alt="Rêverie packaging box" loading="lazy"></div>
@@ -457,17 +466,6 @@ const put=(id,list,ox,oy,w,h)=>{const f=document.getElementById(id);const ol=doc
 put('dl',L,20,355,555,385);put('dr',R,640,0,584,792);
 
 
-const svg=document.getElementById('ch'),chart=document.getElementById('chart');
-const S=[{c:'#7a231c',d:'',p:[[0,0],[90,-2]]},{c:'#7a231c',d:'4 4',p:[[0,0],[30,-1],[60,-1]]},{c:'#8a8a8a',d:'',p:[[0,0],[90,-11]]},{c:'#8a8a8a',d:'4 4',p:[[0,0],[30,-5],[60,-8]]}];
-let projectPoint;const draw=()=>{const W=svg.clientWidth||480,H=Math.round(W*.6),l=58,r=16,t=10,b=46,x=a=>l+a/90*(W-l-r),y=v=>t+(-v)/12*(H-t-b);
- projectPoint={x,y};let o='';for(const v of[0,-3,-6,-9,-12]){o+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#d9d9d9"/><text x="${l-10}" y="${y(v)+5}" text-anchor="end" fill="#333">${v===0?'0':'−'+(-v)} dB</text>`}
- for(const a of[0,30,60,90])o+=`<line x1="${x(a)}" x2="${x(a)}" y1="${y(-12)}" y2="${y(-12)+5}" stroke="#999"/><text x="${x(a)}" y="${y(-12)+23}" text-anchor="middle" fill="#333">${a}°</text>`;
- o+=`<text x="${(l+W-r)/2}" y="${H-4}" text-anchor="middle" fill="#6e6e6e">Off-axis angle</text>`;
- for(const s of S){const pts=s.p.map(q=>[x(q[0]),y(q[1])]);let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
-  o+=`<g><polyline class="ln" style="--l:${Math.ceil(len)}" fill="none" stroke="${s.c}" stroke-width="1.6" points="${pts.map(p=>p.join(',')).join(' ')}"/>${s.d?`<polyline fill="none" stroke="#f4f4f4" stroke-width="2.4" stroke-dasharray="4 4" stroke-dashoffset="4" points="${pts.map(p=>p.join(',')).join(' ')}"/>`:''}</g>`;
-  for(const q of s.p.slice(1))o+=`<circle class="dt" cx="${x(q[0])}" cy="${y(q[1])}" r="3.5" fill="${s.c}"/>`}
- o+=`<circle cx="${x(0)}" cy="${y(0)}" r="3.5" fill="#333"/>`;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o};
-const ro=new ResizeObserver(draw);ro.observe(svg);draw();
 {
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const hero=document.querySelector('.hero'),photo=hero.querySelector('img'),title=hero.querySelector('.t');
@@ -489,52 +487,7 @@ function layout(){
 }
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',layout);
 addEventListener('load',layout);reduced.addEventListener('change',layout);layout();
-const chartEl=document.getElementById('chart'),plot=document.getElementById('ch');
-const tip=document.createElement('div');tip.className='note readout';tip.hidden=true;tip.setAttribute('aria-live','polite');chartEl.append(tip);
-const angles=[0,30,60,90];
-let selected=-1;
-plot.setAttribute('tabindex','0');
-function clearReadout(){selected=-1;tip.hidden=true;plot.querySelector('.probe')?.remove()}
-function inspect(i){
- if(selected===i&&plot.querySelector('.probe'))return;
- clearReadout();selected=i;
- const a=angles[i],{x,y}=projectPoint;
- const series=[S[a===30||a===60?1:0],S[a===30||a===60?3:2]];
- const vals=series.map(s=>s.p.find(pt=>pt[0]===a)[1]);
- const group=document.createElementNS(plot.namespaceURI,'g');group.setAttribute('class','probe');
- function mark(tag,props){const item=document.createElementNS(plot.namespaceURI,tag);for(const [key,value] of Object.entries(props))item.setAttribute(key,value);group.append(item)}
- mark('line',{x1:x(a),x2:x(a),y1:y(0),y2:y(-12),stroke:'#999','stroke-width':1});
- series.forEach((s,j)=>mark('circle',{cx:x(a),cy:y(vals[j]),r:a===0?6-3*j:5,fill:s.c,stroke:'#f4f4f4','stroke-width':1.3}));
- plot.append(group);
- const desc=a===0?'On-axis':a===90?'Horizontal':'Vertical';
- tip.textContent=a+'° · '+desc;
- vals.forEach((val,j)=>{const row=document.createElement('div'),amount=document.createElement('span');row.textContent=j?'Genelec 8010':'Rêverie';amount.textContent=(val<0?'−'+Math.abs(val):'0')+' dB';row.append(amount);tip.append(row)});
- tip.hidden=false;
- const X=x(a),W=plot.clientWidth;
- tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,X>W*.55?X-tip.offsetWidth-14:X+14))+'px';
- const bounds=plot.getBoundingClientRect();
- const low=nav+8-bounds.top,high=innerHeight-bounds.top-tip.offsetHeight-12;
- tip.style.top=bounds.top-chartEl.getBoundingClientRect().top+Math.max(low,Math.min(high,Math.max(8,y(-12)-tip.offsetHeight-7)))+'px';
-}
-function probe(e){
- const px=e.clientX-plot.getBoundingClientRect().left;
- const {x}=projectPoint;
- const nearest=angles.reduce((best,a)=>Math.abs(x(a)-px)<Math.abs(x(best)-px)?a:best,0);
- inspect(angles.indexOf(nearest))
-}
-addEventListener('scroll',()=>{if(selected!==-1)clearReadout()},{passive:true});
-plot.addEventListener('pointermove',probe);plot.addEventListener('pointerdown',probe);
-plot.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')clearReadout()});
-plot.addEventListener('blur',clearReadout);plot.addEventListener('pointercancel',clearReadout);
-document.addEventListener('pointerdown',e=>{if(!plot.contains(e.target))clearReadout()});
-plot.addEventListener('focus',()=>{if(selected<0)inspect(0)});
-plot.addEventListener('keydown',e=>{
- if(e.key==='Escape')clearReadout();
- if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
- e.preventDefault();inspect(e.key==='Home'?0:e.key==='End'?3:Math.min(3,Math.max(0,selected+(e.key==='ArrowRight'?1:-1))))
- }
-});
-new ResizeObserver(clearReadout).observe(plot);
+
 }
 
 
@@ -548,16 +501,17 @@ const n44=document.getElementById('n44');let counted=false;
 const count=()=>{if(counted||RM)return;counted=true;const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);n44.textContent=Math.round(44*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
 
 const els=[...document.querySelectorAll('.rv')];
-if(RM||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));chart.classList.add('in')}
+if(RM||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}
 else{
  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const el=e.target;
    const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));const i=Math.max(0,sib.indexOf(el));
    el.style.transitionDelay=(Math.min(i,4)*0.12)+'s';el.classList.add('in');io.unobserve(el);
    if(el.contains(n44))count()}},{rootMargin:'0px 0px -10% 0px'});
  els.forEach(e=>io.observe(e));
- const co=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){chart.classList.add('in');co.disconnect()}},{threshold:.35});co.observe(chart);
+
 }
 }
 </script>
+<script src="listening.js"></script>
 </body>
 </html>
