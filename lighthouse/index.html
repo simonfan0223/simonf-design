@@ -58,6 +58,33 @@ section{padding:var(--sec) 0;position:relative}
 @media(max-width:900px){.cal .g3{grid-template-columns:1fr 1fr}.cal .items{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.items p+p{margin-top:0}}
 @media(max-width:620px){.cal .g3{grid-template-columns:1fr}.split{width:52%}.split .off{width:100%;max-height:none}.cal .ph{width:78%}.cal .items{grid-template-columns:1fr}}
 
+/* Calendar light study. Keep the original photographs as the static fallback. */
+.cal .ph{position:relative}
+.cal .ph svg,.split .unlit-glass,.split .lighting{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.split .lighting canvas{position:absolute;top:0;height:100%}
+.split .lit-colors{position:absolute;inset:0;transition:opacity .38s ease}
+.split .lighting.warm .lit-colors{opacity:0}
+.split.enhanced .on{visibility:hidden}
+.cal .ph .modes,.cal .ph input{position:absolute;left:16.25%;width:39.17%;box-sizing:border-box;margin:0}
+.cal .ph .modes{top:50.61%;height:9%;display:flex}
+.cal .ph .modes button{flex:1;border:0;background:transparent;padding:0;cursor:pointer;touch-action:manipulation}
+.cal .ph input{top:60.32%;height:9%;padding:0;cursor:ew-resize;touch-action:pan-y;opacity:0}
+.cal .ph .modes button:focus-visible{outline:1px solid #fff;outline-offset:-3px;border-radius:20px}
+.cal .ph:has(input:focus-visible) .slider-handle{stroke:#8ed0d4;stroke-width:9}
+.split .beam{
+  -webkit-mask-image:linear-gradient(transparent 32%,#000 68%);
+  mask-image:linear-gradient(transparent 32%,#000 68%);
+  -webkit-mask-size:100% 320%;mask-size:100% 320%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat
+}
+.cal .track{margin-top:var(--blk)}
+.cal .track .g3{margin-top:0}
+.cal .track.pinned{height:var(--length)}
+.cal .pinned .g3{position:sticky;top:var(--pin)}
+@media(max-width:620px) and (prefers-reduced-motion:no-preference){
+ .cal .pinned .split{width:min(52%,17svh)}
+ .cal .pinned .ph{width:min(78%,27svh)}
+}
 /* year in light */
 .yr .st{max-width:760px}
 .seq{display:grid;grid-template-columns:minmax(0,234fr) 64px minmax(0,227fr) 64px minmax(0,130fr);gap:0 clamp(16px,2.4vw,40px);align-items:center;max-width:1100px;margin:var(--blk) auto 0}
@@ -144,7 +171,7 @@ footer .nx{font:300 15px/1 var(--sans);color:var(--mute)}footer .nx:hover{color:
 
 <section class="cal" id="calendar"><div class="wrap">
  <div class="ctr"><span class="lab rv">A Personal Calendar</span></div>
- <div class="g3">
+ <div class="track"><div class="g3">
   <figure class="split rv"><img class="off" src="img/panels-off.jpg" width="846" height="1810" alt="" loading="lazy"><img class="on" src="img/panels-on.jpg" width="846" height="1810" alt="Close-up of the panels, unlit above and lit in colors below" loading="lazy"></figure>
   <figure class="ph rv"><img src="img/phone.jpg" width="1200" height="1628" alt="The Lighthouse app: choose this month's color, brightness, 7 of 12 months recorded" loading="lazy"></figure>
   <div class="items rv">
@@ -152,7 +179,7 @@ footer .nx{font:300 15px/1 var(--sans);color:var(--mute)}footer .nx:hover{color:
    <p><b>Set the brightness</b>Use the slider on your phone or turn the ring at the base of the lamp.</p>
    <p><b>Replay a year</b>In the app, you can go back to any past year and replay its colors.</p>
   </div>
- </div>
+ </div></div>
 </div></section>
 
 <section class="yr" id="year"><div class="wrap">
@@ -219,6 +246,7 @@ Aluminum</span></figure>
 
 <footer><div class="wrap"><a href="../">SimonF. Design</a><a class="nx" href="../cocktail/">Takeaway Cocktail →</a><span>Yiding (Simon) Fan</span></div></footer>
 
+<script src="calendar.js" defer></script>
 <script>
 {
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
