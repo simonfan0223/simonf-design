@@ -1,0 +1,72 @@
+/* Reuse the assembly at its original scale, with independent clipped highlights. */
+.drawing img,.part,.part use{transition:opacity .28s}
+.part{cursor:pointer;outline:none}
+.part use{opacity:0;pointer-events:none;filter:brightness(1.8)}
+.part path{fill:none;stroke:currentColor;stroke-width:.35;opacity:.75}
+.part rect{fill:transparent}
+.drawing.inspect img{opacity:.22}
+.inspect .part:not(.lit){opacity:.45}
+.part.lit use,.part.lit path{opacity:1}
+.part.lit path,.part:focus-visible path{stroke-width:.65}
+.details{display:flex;flex-wrap:wrap;justify-content:center;gap:8px var(--gap);margin-top:var(--gap)}
+.details a{color:var(--mute);text-decoration:none;transition:color .25s}
+.details a::after{content:"↘";margin-left:8px;font-size:14px}
+.details a:is(:hover,:focus-visible){color:var(--ink)}
+
+.sort-stage .wrap{display:grid;width:100%;grid-template-columns:65% 1fr;align-items:center;gap:var(--gap)}
+.section-view svg,.comparisons svg{display:block;width:100%;height:auto;overflow:visible}
+.section-view text{font:300 15px var(--sans);stroke:none;fill:var(--ink)}
+.sort-copy{max-width:345px;justify-self:center}
+.channels{margin:var(--gap) 0 12px}
+.channels button,.motion-control{display:block;background:none;border:0;cursor:pointer;font:inherit;text-align:inherit;color:var(--mute);padding:0;transition:color .25s}
+.channels button{border-top:1px solid var(--rule);padding:16px 0;width:100%;position:relative;text-align:left}
+.channels button::after{content:"";position:absolute;top:-1px;left:0;width:100%;height:1px;background:var(--ink);transform-origin:left;transform:scaleX(var(--progress,0))}
+.channels .it{color:inherit}
+.channels .it::before{display:inline-block;content:"";width:12px;height:12px;background:#80c6c8;border-radius:50%;margin-right:10px}
+.channels button+button .it::before{background:#aacd76;width:8px;height:8px;margin:0 12px 2px 2px}
+.channels button:is([aria-current],:hover,:focus-visible),.motion-control:is(:hover,:focus-visible){color:var(--ink)}
+.motion-control{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:36px;font:300 14px/20px var(--sans)}
+.motion-control::before{content:"";width:0;height:0;border:5px solid transparent;border-left:8px solid currentColor;border-right:0}
+.motion-control.playing::before{width:4px;height:10px;border:none;border-inline:2px solid currentColor}
+.comparisons,.iterations{margin:var(--gap) auto 0;display:grid;align-items:start;max-width:1100px;gap:var(--gap)}
+.comparisons{grid-template-columns:1fr 1fr}
+.comparisons svg{overflow:hidden}
+#driving .motion-control{margin-top:20px}
+.iterations{grid-template-columns:repeat(3,1fr)}
+.iterations img{width:100%}
+.iterations figcaption,.comparisons figcaption{margin-top:16px}
+#capacity .photos{text-align:left}
+@media(min-width:821px) and (max-height:690px){
+ .section-view svg{max-height:76svh}
+ .sort-copy .lab{margin-bottom:24px}
+ .channels{margin:20px 0 0}
+ .channels button{padding:10px 0}
+}
+@media(max-width:820px){
+ .sort-stage .wrap{grid-template-columns:1fr;gap:20px;padding-block:22px}
+ .section-view svg{max-height:39svh}
+ .section-view text{font-size:20px}
+ .sort-copy{max-width:580px}
+ .sort-copy .lab{margin-bottom:18px}
+ .sort-copy .lab::after{margin-top:12px}
+ .channels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 0}
+ .channels button{align-self:start;padding:10px 0}
+ .comparisons{gap:10px}
+ .comparisons figure{font-size:14px;line-height:20px}
+ .details{font-size:15px;column-gap:16px}
+}
+@media(max-width:600px){
+ .details{flex-direction:column;align-items:center}
+ .iterations{grid-template-columns:1fr;gap:36px;max-width:330px}
+ .iterations img{max-height:255px}
+ .iterations figcaption{margin-top:0}
+ .section-view text{font-size:23px}
+ .comparisons .it{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce),(max-height:560px),(max-width:820px) and (max-height:730px){
+ .section-view svg{max-height:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .motion-control{display:none}
+ .channels button{color:var(--ink);cursor:default}
+}

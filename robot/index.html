@@ -75,6 +75,7 @@ footer .nx{color:var(--mute);text-decoration:none}footer .nx:hover{color:var(--i
 </style>
 <link rel="stylesheet" href="score.css">
 <style>/* phone tweaks */@media(max-width:620px){.drawing svg{font-size:13px}}</style>
+<link rel="stylesheet" href="mechanisms.css">
 </head>
 <body>
 
@@ -109,14 +110,80 @@ footer .nx{color:var(--mute);text-decoration:none}footer .nx:hover{color:var(--i
  <div class="b rv"><p>Team China’s robot collects and sorts two sizes of balls, then hangs from the central frame at the end of the match.</p></div>
  <figure class="drawing rv">
  <img src="img/cad.png" width="2400" height="1314" loading="lazy" alt="Axonometric assembly drawing of the competition robot">
- <svg viewBox="0 56 390 382" role="img" aria-label="Launcher, lift, chain drive, intake and chassis">
-  <g stroke="currentColor" stroke-width=".35" fill="none" opacity=".75">
-   <path d="M46 120H108L151 162 M350 108H315L299 144 M365 218H320L300 235 M12 280H68L115 265 M46 407H100L137 371"/>
+ <svg viewBox="0 56 390 382" role="group" aria-label="Explore the assembly">
+  <defs>
+   <image id="assembly" href="img/cad.png" x="-134.16" y="56" width="694.2" height="380.07"/>
+   <clipPath id="launcher-cut"><path d="M225 154L242 125L462 86L535 84L538 115L473 163L466 290L247 414L229 380Z" transform="translate(0 56) scale(.5 .4975)"/></clipPath>
+   <clipPath id="lift-cut"><path d="M513 136L606 157L625 251L651 283L619 333L625 429L589 438L577 364L536 340L544 298L536 173L520 189Z M223 320L248 233L267 269L251 405L207 440Z" transform="translate(0 56) scale(.5 .4975)"/></clipPath>
+   <clipPath id="chain-cut"><path d="M423 344L549 380L600 421L639 433L678 488L701 475L747 511L727 571L687 579L409 430Z" transform="translate(0 56) scale(.5 .4975)"/></clipPath>
+   <clipPath id="intake-cut"><path d="M167 465L203 449L196 391L222 417L365 336L358 288L386 326L404 288L415 332L434 300L447 340L409 360L411 411L389 377L367 395L356 453L322 425L274 456L263 483L240 457L227 492L202 471Z M345 543L503 465L546 484L534 521L377 594L348 578Z" transform="translate(0 56) scale(.5 .4975)"/></clipPath>
+   <clipPath id="chassis-cut"><path d="M156 539L207 474L234 469L320 501L432 437L473 449L321 540L431 604L568 516L711 561L461 693L392 703L369 667L308 653L267 616L159 577Z" transform="translate(0 56) scale(.5 .4975)"/></clipPath>
+  </defs>
+  <g class="part" data-part="launcher" tabindex="0" role="button" aria-pressed="false" aria-label="Highlight launcher">
+   <use href="#assembly" clip-path="url(#launcher-cut)"/><path d="M46 120H108L151 162"/><text x="46" y="115">Launcher</text><rect x="40" y="101" width="62" height="22"/>
   </g>
-  <text x="46" y="115">Launcher</text><text x="350" y="103" text-anchor="end">Lift</text>
-  <text x="365" y="213" text-anchor="end">Chain drive</text><text x="12" y="275">Intake</text><text x="46" y="402">Chassis</text>
+  <g class="part" data-part="lift" tabindex="0" role="button" aria-pressed="false" aria-label="Highlight lift">
+   <use href="#assembly" clip-path="url(#lift-cut)"/><path d="M350 108H315L299 144"/><text x="350" y="103" text-anchor="end">Lift</text><rect x="312" y="91" width="43" height="20"/>
+  </g>
+  <g class="part" data-part="chain" tabindex="0" role="button" aria-pressed="false" aria-label="Highlight chain drive">
+   <use href="#assembly" clip-path="url(#chain-cut)"/><path d="M365 218H320L300 235"/><text x="365" y="213" text-anchor="end">Chain drive</text><rect x="304" y="200" width="66" height="21"/>
+  </g>
+  <g class="part" data-part="intake" tabindex="0" role="button" aria-pressed="false" aria-label="Highlight intake">
+   <use href="#assembly" clip-path="url(#intake-cut)"/><path d="M12 280H68L115 265"/><text x="12" y="275">Intake</text><rect x="7" y="262" width="61" height="21"/>
+  </g>
+  <g class="part" data-part="chassis" tabindex="0" role="button" aria-pressed="false" aria-label="Highlight chassis">
+   <use href="#assembly" clip-path="url(#chassis-cut)"/><path d="M46 407H100L137 371"/><text x="46" y="402">Chassis</text><rect x="41" y="389" width="66" height="21"/>
+  </g>
  </svg>
  </figure>
+ <nav class="details" aria-label="Mechanical design studies">
+  <a href="#sorting">Sorting by size</a><a href="#driving">Designed for driving</a><a href="#capacity">Increasing capacity</a>
+ </nav>
+</div></section>
+
+<section id="sorting">
+ <div class="sort-stage"><div class="wrap">
+  <figure class="section-view">
+   <svg viewBox="0 0 780 470" role="img" aria-label="The front roller carries a large ball over the aluminum rail into the launcher. A smaller ball rolls under the rail to the rear roller."></svg>
+  </figure>
+  <div class="sort-copy">
+   <h2 class="lab l">Sorting by size</h2>
+   <p>A single aluminum rail behind the intake separates the balls by diameter.</p>
+   <div class="channels">
+    <button type="button" data-route="0"><span class="it">Oxygen</span>The front roller lifts each large ball over the rail into the launcher.</button>
+    <button type="button" data-route="1"><span class="it">Hydrogen</span>Small balls fit underneath. A second roller at the back draws them into storage.</button>
+   </div>
+   <button class="motion-control note" type="button" aria-label="Play sorting animation">Play both</button>
+  </div>
+ </div></div>
+</section>
+
+<section id="driving" class="ctr"><div class="wrap">
+ <div class="rv">
+  <h2 class="lab">Designed for driving</h2>
+  <div class="b"><p>As lead driver, I could push the hydrogen tank into place, but if I overshot, I couldn’t pull it back. We added a V-shaped guide to line up the tank with a hinged hook that snaps into place.</p></div>
+ </div>
+ <div class="comparisons">
+  <figure><svg viewBox="0 0 510 390" role="img" aria-label="A straight bar pushes the tank and leaves it behind when the robot reverses."></svg>
+   <figcaption><b class="it">Straight bar</b><span class="ds">Push only</span></figcaption>
+  </figure>
+  <figure><svg viewBox="0 0 510 390" role="img" aria-label="The guide centers the same off-axis tank and the hook pulls it back as the robot reverses."></svg>
+   <figcaption><b class="it">V-shaped guide and hook</b><span class="ds">Push and pull</span></figcaption>
+  </figure>
+ </div>
+ <button class="motion-control note" type="button" aria-label="Pause driving comparison">Pause</button>
+</div></section>
+
+<section id="capacity" class="ctr"><div class="wrap">
+ <div class="rv">
+  <h2 class="lab">Increasing capacity</h2>
+  <div class="b"><p>To reach the two-meter goal, we switched from a sliding lift to a flywheel. Our first launcher held three balls. In CAD, we found room for three balls side by side, bringing the total to about nine.</p></div>
+ </div>
+ <div class="iterations rv">
+  <figure><img loading="lazy" src="img/slide.svg" width="360" height="350" alt="Slide rail concept with a raised ball tray"><figcaption><b class="it">Slide rail</b><span class="ds">Short of the goal</span></figcaption></figure>
+  <figure><img loading="lazy" src="img/single.svg" width="360" height="350" alt="A single column of three balls under a flywheel"><figcaption><b class="it">Single track</b><span class="ds">3 balls</span></figcaption></figure>
+  <figure><img loading="lazy" src="img/wide.svg" width="360" height="350" alt="Wider flywheel assembly with three columns of balls"><figcaption><b class="it">Full width</b><span class="ds">About 9 balls</span></figcaption></figure>
+ </div>
  <div class="photos rv"><figure><img src="img/work.jpg" width="1279" height="1706" loading="lazy" alt="Assembled robot in the workshop"></figure>
  <div class="pair"><img src="img/field-view.jpg" width="522" height="348" loading="lazy" alt="Overhead view of the competition field during a match"><img src="img/hang.jpg" width="522" height="348" loading="lazy" alt="Team China’s robot hanging from the frame in the final seconds"></div></div>
 </div></section>
@@ -136,5 +203,6 @@ footer .nx{color:var(--mute);text-decoration:none}footer .nx:hover{color:var(--i
 }
 </script>
 <script src="score.js"></script>
+<script src="mechanisms.js"></script>
 </body>
 </html>
