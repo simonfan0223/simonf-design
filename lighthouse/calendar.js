@@ -313,17 +313,22 @@
     base.drawImage(glowing,0,0);
     const pixels=base.getImageData(0,0,W,H);
     const data=pixels.data;
-    // The two wide glass faces have colored pools at different heights.
-    // Average along the vertical axis on the warm copy only, keeping the
-    // side-to-side falloff of each face and a trace of the glass texture.
-    for(const [left,right] of [faces[1],faces[2]]) {
+    // Estimate a neutral light field from the KeyShot render. Peak channel
+    // and RMS retain bright blue and pink areas that grayscale underweights.
+    // Only this warm canvas is changed; the colored beams above use the source.
+    const lightAt=i=>{
+      const r=data[i],g=data[i+1],b=data[i+2];
+      return .65*Math.max(r,g,b)+.35*Math.sqrt((r*r+g*g+b*b)/3);
+    };
+    for(const [left,right] of faces) {
+      const wide=left===faces[1][0] || left===faces[2][0];
       const profile=new Float32Array(right-left);
       let total=0, columns=0;
       for(let x=left;x<right;x++) {
         let sum=0, samples=0;
         for(let i=x*4;i<data.length;i+=W*4) {
           if(data[i+3]<250)continue;
-          sum+=data[i]*.25+data[i+1]*.6+data[i+2]*.15;
+          sum+=lightAt(i);
           samples++;
         }
         if(!samples)continue;
@@ -332,25 +337,25 @@
         columns++;
       }
       if(!columns)continue;
+      // Keep the full cross-panel falloff. On the two broad faces, blend
+      // only a little of the vertical average to soften color-band changes.
       const mean=total/columns;
+      const lift=wide ? .65*(184-mean) : 0;
       for(let x=left;x<right;x++) {
-        const target=184+.48*((profile[x-left]||mean)-mean);
+        const column=profile[x-left]||mean;
         for(let i=x*4;i<data.length;i+=W*4) {
           if(!data[i+3])continue;
-          const original=data[i]*.25+data[i+1]*.6+data[i+2]*.15;
-          data[i]=data[i+1]=data[i+2]=target+.03*(original-target);
+          const raw=lightAt(i);
+          const l=Math.min(255,raw+(wide ? .32 : 0)*(column-raw)+lift);
+          const white=l+.045*l*clamp((255-l)/65);
+          const warmth=l*(1-.52*clamp((l-185)/65));
+          // Roll off the red channel smoothly instead of clipping the hot edge.
+          const red=white+warmth*.205;
+          data[i]=red<=235 ? red : 255-20*Math.exp((235-red)/20);
+          data[i+1]=white-warmth*.014;
+          data[i+2]=white-warmth*.28;
         }
       }
-    }
-    for(let i=0;i<data.length;i+=4) {
-      if(!data[i+3])continue;
-      const l=data[i]*.25+data[i+1]*.6+data[i+2]*.15;
-      // Lift the warm midtones, tapering the gain near white to retain detail.
-      const white=l+.045*l*clamp((255-l)/65);
-      const warmth=l*(1-.52*clamp((l-185)/65));
-      data[i]=white+warmth*.205;
-      data[i+1]=white-warmth*.014;
-      data[i+2]=white-warmth*.28;
     }
     base.putImageData(pixels,0,0);
     lights.append(warm,colorsLayer);
