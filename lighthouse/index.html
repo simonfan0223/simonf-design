@@ -64,6 +64,10 @@ section{padding:var(--sec) 0;position:relative}
 .split .lighting canvas{position:absolute;top:0;height:100%}
 .split .lit-colors{position:absolute;inset:0;transition:opacity .38s ease}
 .split .lighting.warm .lit-colors{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .split .lighting.demo .lit-colors{transition:opacity .62s ease-in-out}
+ .cal .ph .mode-selection{transition:x .38s cubic-bezier(.3,.7,.2,1),fill .38s ease}
+}
 .split.enhanced .on{visibility:hidden}
 .cal .ph .modes,.cal .ph input{position:absolute;left:16.25%;width:39.17%;box-sizing:border-box;margin:0}
 .cal .ph .modes{top:50.61%;height:9%;display:flex}

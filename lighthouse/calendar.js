@@ -36,7 +36,7 @@
     const title = label(430,791,42,'#fafafa');
     const counter = label(430,1150,18,'#a09da0');
     add('rect',{x:195,y:845,width:470,height:96,rx:48,fill:'#201f1d'});
-    const active = add('rect',{x:201,y:851,width:229,height:84,rx:42,fill:'#41403e'});
+    const active = add('rect',{class:'mode-selection',x:201,y:851,width:229,height:84,rx:42,fill:'#41403e'});
     const labels = [label(315,905,34,'#fff'),label(544,905,34,'#fff')];
     label(195,1018,24,'#bbb8b4','start').textContent='Brightness';
     const percent=label(665,1018,24,'#bbb8b4','end');
@@ -48,15 +48,47 @@
     modes.setAttribute('role','group');
     modes.setAttribute('aria-label','Lamp mode');
     let warm=false, current=-1;
+    let manual=false, armed=false, demoTimer;
+
+    function setWarm(value) {
+      warm=value;
+      lights.classList.toggle('warm',warm);
+      paint();
+    }
+    // A deliberate choice always wins, including dragging the slider while
+    // the automatic warm-light preview is on screen.
+    function takeControl() {
+      manual=true;
+      clearTimeout(demoTimer);
+      lights.classList.remove('demo');
+    }
+    function preview(time,inView) {
+      if(manual)return;
+      if(!inView || time<12) {
+        clearTimeout(demoTimer);
+        if(warm)setWarm(false);
+        lights.classList.remove('demo');
+        if(time<11)armed=true;
+        else if(!inView)armed=false;
+      } else if(armed && time>=12.5) {
+        armed=false;
+        lights.classList.add('demo');
+        // Briefly show the complete ring before switching. No scroll events
+        // are intercepted, and the return also works if scrolling stops.
+        demoTimer=setTimeout(()=>{
+          setWarm(true);
+          demoTimer=setTimeout(()=>setWarm(false),1500);
+        },180);
+      }
+    }
     const buttons=['Calendar','Warm'].map((name,i)=>{
       labels[i].textContent=name;
       const button=document.createElement('button');
       button.type='button';
       button.setAttribute('aria-label',name);
       button.addEventListener('click',()=>{
-        warm=i===1;
-        lights.classList.toggle('warm',warm);
-        paint();
+        takeControl();
+        setWarm(i===1);
       });
       modes.append(button);
       return button;
@@ -94,11 +126,14 @@
       percent.textContent=slider.value+'%';
       slider.setAttribute('aria-valuetext',percent.textContent);
     }
-    slider.addEventListener('input',brightness);
+    modes.addEventListener('pointerdown',takeControl);
+    slider.addEventListener('pointerdown',takeControl);
+    slider.addEventListener('input',()=>{takeControl();brightness()});
     brightness();
     phone.append(svg,modes,slider);
     phone.querySelector('img').alt='The Lighthouse app showing the months of the year.';
-    return time=>{
+    return (time,inView)=>{
+      preview(time,inView);
       const count=Math.min(12,Math.ceil(time-.1));
       if(count===current)return;
       current=count;
@@ -337,16 +372,17 @@
 
   function start() {
     let illuminate, display;
-    let pin=0, distance=0, frame=0, clock, last;
+    let pin=0, distance=0, hold=0, frame=0, clock, last;
     function draw(t) {
       frame=0;
-      const target = distance ? clamp((pin-track.getBoundingClientRect().top)/distance)*12.55 : 6.99;
+      const offset=pin-track.getBoundingClientRect().top;
+      const target = distance ? clamp(offset/distance)*12.55 : 6.99;
       if (clock===undefined || !distance) clock=target;
       else clock+=(target-clock)*(1-Math.exp(-Math.min(48,t-last)/68));
       last=t;
       if (Math.abs(clock-target)<.002) clock=target;
       if (display) {
-        display(clock);
+        display(clock, distance>0 && offset<=distance+hold);
         illuminate(clock);
       }
       if (clock!==target) request();
@@ -359,8 +395,11 @@
       const imageHeight = Math.max(lamp.offsetTop+lamp.offsetHeight,phone.offsetTop+phone.offsetHeight);
       pin = Math.max(nav+8, Math.round((innerHeight + nav - imageHeight)/2));
       distance = active ? Math.max(1450,Math.min(innerHeight*2.45,2600)) : 0;
+      // Keep the existing month-by-month pace, then leave the controls
+      // pinned a little longer for the demo and the visitor's own input.
+      hold=active ? Math.round(innerHeight*1.3) : 0;
       track.style.setProperty('--pin',pin+'px');
-      track.style.setProperty('--length',(stage.offsetHeight+distance)+'px');
+      track.style.setProperty('--length',(stage.offsetHeight+distance+hold)+'px');
       request();
     }
     const observer = new ResizeObserver(layout);
