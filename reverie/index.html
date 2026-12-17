@@ -57,12 +57,17 @@ section{padding:var(--sec) 0;position:relative}
 .nav{position:sticky;top:0;z-index:9;background:rgba(244,244,244,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
 .nav b,.nav .home{font:400 22px/1 var(--serif)}.nav .home{color:var(--ink);text-decoration:none}
-.nav div{display:flex;gap:32px;overflow-x:auto;scrollbar-width:none}
+.nav div{display:flex;gap:clamp(12px,calc(10vw - 98px),32px);overflow-x:auto;scrollbar-width:none}
 .nav a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:12px 0;transition:color .3s}
 .nav a:hover,.nav a:focus-visible{color:var(--ink)}
+@media(min-width:761px) and (max-width:1100px){
+ .nav .wrap{gap:16px}
+ .nav .wrap>div{align-items:center;justify-content:space-between;column-gap:clamp(8px,calc(2vw - 8px),12px)}
+ .nav .wrap>div a{flex:0 1 auto;min-width:min-content;line-height:20px;text-align:center;text-wrap:balance}
+}
 @media(max-width:760px){.nav .wrap{min-height:56px}.nav div{display:none}}
 </style>
-<nav class="nav"><div class="wrap"><a class="home" href="../">SimonF. Design</a><div><a href="#context">Context</a><a href="#goals">Design Goals</a><a href="#structure">Acoustic Design</a><a href="#space">Living Within Space</a><a href="#process">Design Process</a><a href="#making">Model Making</a></div></div></nav>
+<nav class="nav"><div class="wrap"><a class="home" href="../">SimonF. Design</a><div><a href="#context">Context</a><a href="#goals">Design Goals</a><a href="#structure">Acoustic Design</a><a href="#space">Living Within Space</a><a href="#repair">Designed for Repair</a><a href="#process">Design Process</a><a href="#making">Model Making</a></div></div></nav>
 
 <style>
 .hero{position:relative;overflow:hidden;height:max(520px,calc(100svh - 72px))}
@@ -320,27 +325,24 @@ if(location.search==='?preview=structure'&&!location.hash)addEventListener('load
 </div></section>
 
 <style>
-.cl{position:relative;max-width:1200px;margin:var(--blk) auto 0;aspect-ratio:1/1.77}
-.cl figure{position:absolute;margin:0}
+.interiors{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,3vw,44px);row-gap:var(--blk);align-items:center}
+.interiors .tx{grid-column:1/5}
+.interiors .marble{grid-column:5/-1}
+.interiors .bedroom{grid-column:1/8}
+.interiors .mirror{grid-column:8/-1}
 .pk{display:flex;justify-content:center;align-items:center;gap:48px;margin:var(--blk) auto 0}
 .pk .lab{margin-bottom:10px}
 .pk img{width:min(360px,48vw)}
-@media(max-width:760px){.cl{aspect-ratio:auto;display:flex;flex-direction:column;gap:28px}.cl figure{position:static;width:100%!important}.cl figure.t{width:78%!important}.cl figure.r{margin-left:22%}.pk{flex-direction:column;align-items:center;text-align:center;gap:24px}.pk img{width:72%}}
+@media(max-width:760px){.interiors{display:flex;flex-direction:column;align-items:stretch;gap:28px}.interiors .mirror{width:78%;align-self:flex-end}.pk{flex-direction:column;align-items:center;text-align:center;gap:24px}.pk img{width:72%}}
 </style>
 <section class="sp" id="space"><div class="wrap">
-<div class="duo flip">
-<figure class="rv"><img src="img/space-shelf.jpg" width="1600" height="2400" alt="Rêverie in front of a wooden shelf of ceramics" loading="lazy"></figure>
+<div class="interiors">
 <div class="tx rv"><span class="lab l">Living Within Space</span><p>Observed through interior environments.<br><span style="color:var(--soft)">Photographed at Design Within Reach and Arhaus, Pasadena, CA.</span></p></div>
-</div>
-<div class="cl">
-<figure class="w rv" style="left:0;top:0;width:57%"><img src="img/space-marble.jpg" width="1600" height="1067" alt="Rêverie on a marble table near a sofa" loading="lazy"></figure>
-<figure class="t r rv" style="left:62%;top:12.43%;width:38%"><img src="img/space-sofa.jpg" width="1600" height="2400" alt="Rêverie on a coffee table in a living room" loading="lazy"></figure>
-<figure class="w rv" style="left:0;top:31.64%;width:57%"><img src="img/space-bedroom.jpg" width="1600" height="1067" alt="Rêverie beside a bed" loading="lazy"></figure>
-<figure class="t r rv" style="left:62%;top:48.59%;width:38%"><img src="img/space-bed.jpg" width="1600" height="2400" alt="Rêverie on a bedside table" loading="lazy"></figure>
-<figure class="t rv" style="left:19%;top:67.8%;width:38%"><img src="img/scene-mirror.jpg" width="1400" height="2100" alt="Rêverie in a bedroom beside a round mirror" loading="lazy"></figure>
+<figure class="marble rv"><img src="img/space-marble.jpg" width="1600" height="1067" alt="Rêverie on a marble table near a sofa" loading="lazy"></figure>
+<figure class="bedroom rv"><img src="img/space-bedroom.jpg" width="1600" height="1067" alt="Rêverie beside a bed" loading="lazy"></figure>
+<figure class="mirror rv"><img src="img/scene-mirror.jpg" width="1400" height="2100" alt="Rêverie in a bedroom beside a round mirror" loading="lazy"></figure>
 </div>
 <div class="pk rv"><div><b class="it">Package Design</b><p>13″ × 13″ × 21″</p></div><img src="img/package.jpg" width="1024" height="1024" alt="Rêverie packaging box" loading="lazy"></div>
-</div>
 </div></section>
 
 <style>

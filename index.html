@@ -24,34 +24,41 @@ img{display:block;width:100%;height:auto}figure{margin:0}p{margin:0}a{color:inhe
 :root{--bg:#fafaf9;--edge:clamp(24px,4.5vw,100px);--top:clamp(105px,18svh,245px)}
 body{display:grid;grid-template-columns:18vw 1fr;grid-template-rows:var(--top) auto;padding:0 var(--edge)}
 button{font:inherit;border:none;padding:0;background:none;cursor:pointer;color:inherit}
-#brand{font:400 clamp(19px,1.85vw,29px)/1 var(--serif);grid-column:1/-1;justify-self:start;align-self:center}
+.identity{grid-column:1/-1;justify-self:start;align-self:center}
+#brand{display:block;font:400 clamp(19px,1.85vw,29px)/1 var(--serif)}
+.identity p{margin-top:8px;font-size:14px;line-height:18px;color:var(--mute)}
 nav{display:flex;flex-direction:column;align-items:start;gap:12px;font-size:16px}
-#about{color:var(--mute)}
-#about:hover{color:black}
+.resume{text-decoration:none}
+#about:hover,.resume:hover{text-decoration:underline;text-underline-offset:4px}
+.resume span{font-size:.85em}
 main{display:flex;height:clamp(310px,65svh,62vw);--ease:cubic-bezier(.28,.68,.24,1);gap:clamp(4px,.5vw,10px)}
 main a{position:relative;flex:25 1 0%;transition:flex-grow .78s var(--ease);text-decoration:none}
 figure{height:100%;position:relative;overflow:hidden;background:#111}
 figure img{position:absolute;top:50%;left:50%;height:100%;width:100%;object-fit:cover;object-position:var(--x) var(--y);transform:translate(-50%,-50%) scale(var(--zoom,1));transform-origin:50% 50%;filter:var(--grade,none)}
 main a:nth-child(1){--x:46%;--y:59%}
 main a:nth-child(2){--x:69%;--y:48%}
-/* Anchor the closed view to the printed label. Keep the entire box inside the open view. */
+/* Keep the printed label in frame, including when a neighbouring cover expands. */
 main a:nth-child(3) figure{container-type:size;background:#091421}
-/* Cocktail: fixed framing, no zoom. At rest the card's right edge sits on the red sleeve; widening reveals the rest of the box. */
-main a:nth-child(3){--Wc:calc(.25 * (82vw - 2 * var(--edge) - 3 * clamp(4px,.5vw,10px)))}
-main a:nth-child(3) img{width:78cqh;height:auto;top:-12cqh;left:calc(var(--Wc) - 52cqh);transform:none;
+main a:nth-child(3) img{
+ --photo:min(78cqh,245cqw);
+ width:var(--photo);height:auto;top:calc(50% - .79 * var(--photo));left:calc(100% - .67 * var(--photo));transform:none;
  mask-image:linear-gradient(to right,transparent,black 7% 93%,transparent),linear-gradient(transparent,black 8% 94%,transparent);mask-composite:intersect}
-@media(max-width:520px),(max-width:700px) and (hover:none){main a:nth-child(3) img{left:calc(100cqw - 52cqh)}}
-/* Desktop: image width tied to the resting card width (1.7x). left grows with the card (14.55% of its width), so at rest the
-   card edge sits on the red sleeve and fully opened (1.6x wider) the box is exactly centred. */
 @media(min-width:521px) and (hover:hover){
- main a:nth-child(3) img{width:calc(1.7 * var(--Wc));top:calc(50% - 1.3515 * var(--Wc));left:calc(14.55% - .2828 * var(--Wc))}
+ /* Hold image scale through the whole transition. The expanded card is 1.6 times its resting width. */
+ main{--rest:calc(.25 * (82vw - 2 * var(--edge) - 3 * clamp(4px,.5vw,10px)))}
+ main a:nth-child(3) img{
+  --photo:min(81cqh,clamp(1.7 * var(--rest),68cqh,1.93 * var(--rest)));
+  left:min(calc(100% - .67 * var(--photo)),calc(14.55% + .5672 * var(--rest) - .5 * var(--photo)))}
+ main a:nth-child(1) figure{container-type:size}
+ main a:nth-child(1) img{
+  --photo:max(2.08 * var(--rest),66.8cqh);
+  height:auto;width:var(--photo);left:calc(24.27% - .287 * var(--photo));
+  top:max(calc(-.405 * var(--photo)),calc(100% - 1.5 * var(--photo)));transform:none}
 }
 .index{display:grid;gap:3px;margin:3px 0 18px}
 .index a{display:flex;align-items:baseline;gap:clamp(6px,1vw,18px);font-size:clamp(12px,1.06vw,16px);line-height:1.55;text-decoration:none;color:#777;padding:4px 0;transition:color .3s,transform .45s}
 .index small{font-size:.8em;font-variant-numeric:tabular-nums}
 .index a.active,.index a:hover,.index a:focus-visible{color:#111;transform:translateX(4px)}
-#about{color:var(--ink)}
-#about:hover{text-decoration:underline;text-underline-offset:4px}
 main a:nth-child(4) figure{background:#051530}
 main a:nth-child(4) img{object-position:49% 50%;filter:brightness(0) invert(1);opacity:1}
 .caption{display:flex;align-items:baseline;gap:clamp(6px,.8vw,16px);padding-top:15px;font-size:clamp(13px,1.08vw,18px);line-height:1.3}
@@ -75,7 +82,7 @@ dialog::backdrop{background:var(--bg)}
 .ab-pic img{display:block;width:var(--bw,120px);height:var(--bw,120px);object-fit:cover}
 .ab-me h1{margin:0;font:300 clamp(28px,3vw,44px)/1.1 var(--sans)}
 .ab-lede{margin-top:10px;font-size:clamp(15px,1.15vw,18px);color:var(--mute)}
-.ab-mail{margin-top:18px;font-size:15px;line-height:22px}.ab-mail a{text-decoration:none}.ab-mail a:hover{text-decoration:underline;text-underline-offset:4px}
+.ab-mail{overflow-wrap:anywhere;margin-top:18px;font-size:15px;line-height:22px}.ab-mail a{text-decoration:none}.ab-mail a:hover{text-decoration:underline;text-underline-offset:4px}
 .ab-skills dt{color:#8a8a8a}.ab-skills dd{margin:0}
 .ab-cv section{display:grid;grid-template-columns:var(--lc) minmax(0,1fr);column-gap:var(--cg);row-gap:22px;padding-bottom:clamp(40px,4.5vw,64px)}
 .ab-cv section>*{grid-column:2}
@@ -94,26 +101,22 @@ dialog::backdrop{background:var(--bg)}
 main a{container-type:inline-size} @container (max-width:105px){.caption .name{white-space:normal;line-height:1.25}}
 @media(max-width:800px){:root{--top:16svh}main{height:55svh}.caption{font-size:12px}}
 @media(max-width:520px),(max-width:700px) and (hover:none){
-.index{display:none}body{display:block;padding:0 5vw}#brand{margin:32px 0}nav{flex-direction:row;gap:24px;margin-bottom:18px}
+.index{display:none}body{display:block;padding:0 5vw}.identity{margin:32px 0}nav{flex-direction:row;gap:24px;margin-bottom:18px}
 main{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:24px 7px}
 main a{height:auto}figure{height:32svh}.caption{display:flex;padding-top:8px}
 .info{grid-template-columns:1fr;gap:30px}.me{gap:18px;align-items:center}.me img{width:24vw}.me h1{font-size:21px}.me a{font-size:13px}}
-@media(min-width:521px) and (hover:hover){
- /* Speaker: fixed size, never zooms. At rest only the clean wall shows (x 15%–67%); opening moves it slightly left so the full dark band on the right comes into view. */
- main a:nth-child(1){--Wc:calc(.25 * (82vw - 2 * var(--edge) - 3 * clamp(4px,.5vw,10px)));--W:calc(2.08 * var(--Wc))}
- main a:nth-child(1) img{object-fit:fill;height:auto;width:var(--W);left:calc(24.27% - .5963 * var(--Wc));top:max(calc(-.405 * var(--W)),calc(100% - 1.5 * var(--W)));bottom:auto;transform:none}
-}
 @media(prefers-reduced-motion:reduce){main *{transition:none!important}}
 </style></head>
 <body>
-<button id="brand">SimonF. Design</button>
+<header class="identity"><button id="brand">SimonF. Design</button><p>Industrial design student</p></header>
 <nav><button id="projects" aria-current="page">Projects</button>
 <div class="index">
 <a href="reverie/"><small>01</small>Speaker</a>
 <a href="lighthouse/"><small>02</small>Lighting</a>
 <a href="cocktail/"><small>03</small>Packaging</a>
 <a href="robot/"><small>04</small>Robotics</a>
-</div><button id="about" aria-haspopup="dialog">About</button></nav>
+</div><button id="about" aria-haspopup="dialog">About</button>
+<a class="resume" href="Yiding_Fan_Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <span aria-hidden="true">↗</span></a></nav>
 <main aria-label="Selected projects">
 <a href="reverie/"><figure><img alt="" src="reverie/img/home-window.jpg"></figure><div class="caption"><div class="num">01</div><span class="name">Rêverie</span></div></a>
 <a href="lighthouse/"><figure><img alt="" src="lighthouse/img/hero.jpg"></figure><div class="caption"><div class="num">02</div><span class="name">The Lighthouse</span></div></a>
@@ -127,7 +130,7 @@ main a{height:auto}figure{height:32svh}.caption{display:flex;padding-top:8px}
   <aside class="ab-me">
    <div class="ab-pic"><img src="img/portrait.jpg" width="600" height="600" alt="Yiding (Simon) Fan with a Leica camera"></div>
    <div class="ab-id"><h1>Yiding (Simon) Fan</h1>
-   <p class="ab-lede">Industrial designer based in Seattle.</p>
+   <p class="ab-lede">Industrial design student based in Seattle.</p>
    <p class="ab-mail"><a href="mailto:simonfan0223@gmail.com">simonfan0223@gmail.com</a></p></div>
   </aside>
   <div class="ab-cv">
@@ -136,10 +139,10 @@ main a{height:auto}figure{height:32svh}.caption{display:flex;padding-top:8px}
     <div class="ab-row"><b>ArtCenter College of Design</b><span class="ab-yr">2025–2026</span><p>Product Design coursework · GPA 3.917 / 4.0 · Pasadena, CA</p></div>
    </section>
    <section><h2>Leadership &amp; Experience</h2>
-    <div class="ab-row"><b>ArtCenter Photo Studio</b><span class="ab-yr">2025–2026</span><p class="ab-role">Builder &amp; Lighting Lead</p><p>Led construction and lighting design for a shared studio where students photograph their design models.</p></div>
-    <div class="ab-row"><b>FIRST Tech Challenge Robotics Team</b><span class="ab-yr">2022–2025</span><p class="ab-role">Founder &amp; Captain</p><p>Founded and captained the team, leading mechanical design, prototyping and testing. Secured sponsorships from nearly ten companies, including Xiaomi and Huawei.</p></div>
-    <div class="ab-row"><b>High School Design &amp; Photography Club</b><span class="ab-yr">2024–2025</span><p class="ab-role">Founder &amp; Lead Designer</p><p>Organized design and photography events and designed school merchandise to fund arts education.</p></div>
     <div class="ab-row"><b>FIRST Global Challenge — World Champion</b><span class="ab-yr">2023</span><p class="ab-role">Team China · Lead Mechanical Designer &amp; Lead Driver</p><p>Led mechanical design and prototyping of a robot that sorts balls by size and lifts itself onto a central frame. The team also won gold for engineering design.</p></div>
+    <div class="ab-row"><b>FIRST Tech Challenge Robotics Team</b><span class="ab-yr">2022–2025</span><p class="ab-role">Founder &amp; Captain</p><p>Founded and captained the team, leading mechanical design, prototyping and testing. Secured sponsorships from nearly ten companies, including Xiaomi and Huawei.</p></div>
+    <div class="ab-row"><b>ArtCenter Photo Studio</b><span class="ab-yr">2025–2026</span><p class="ab-role">Builder &amp; Lighting Lead</p><p>Led construction and lighting design for a shared studio where students photograph their design models.</p></div>
+    <div class="ab-row"><b>High School Design &amp; Photography Club</b><span class="ab-yr">2024–2025</span><p class="ab-role">Founder &amp; Lead Designer</p><p>Organized design and photography events and designed school merchandise to fund arts education.</p></div>
    </section>
    <section><h2>Skills</h2>
     <dl class="ab-skills">
