@@ -321,22 +321,6 @@ if(location.search==='?preview=structure'&&!location.hash)addEventListener('load
 </div></section>
 
 <style>
-.insp{text-align:center}
-.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;max-width:1160px;margin:56px auto 0;text-align:center}
-.tri img{aspect-ratio:3/4;object-fit:cover;margin-bottom:28px}
-.tri p{font-size:16px;line-height:22px;max-width:320px;margin:0 auto}.tri b{display:block;font-weight:500}
-@media(max-width:760px){.tri{grid-template-columns:1fr;gap:64px}.tri figure{width:min(420px,86%);margin:0 auto}}
-</style>
-<section class="insp"><div class="wrap">
-<span class="lab rv">Inspirations</span>
-<div class="tri">
-<div class="rv"><figure><img src="img/insp-buddha.jpg" width="673" height="1200" alt="Buddha statue in mist" loading="lazy"></figure><p><b>Serenity of Buddha statues</b>A subtle forward tilt creates a gentle downward gaze, bringing the form closer to people and space.</p></div>
-<div class="rv"><figure><img src="img/insp-violin.jpg" width="736" height="1110" alt="Violin strings and body" loading="lazy"></figure><p><b>Tension in violin strings</b>Strings are anchored at both ends and lifted at center, forming a visible tension and controlled curvature.</p></div>
-<div class="rv"><figure><img src="img/insp-architecture.jpg" width="600" height="400" alt="Cable-stayed architectural structure" loading="lazy"></figure><p><b>Spatial order of architecture</b>Architecture uses lines to guide how forces, sight and movement pass through a space.</p></div>
-</div>
-</div></section>
-
-<style>
 .interiors{display:grid;grid-template-columns:51.17% 1fr;gap:2%;margin-top:var(--blk);align-items:start}
 .interiors .bedroom{margin-top:3.91%}
 .pk{display:flex;justify-content:center;align-items:center;gap:48px;margin:var(--blk) auto 0}
@@ -356,7 +340,6 @@ if(location.search==='?preview=structure'&&!location.hash)addEventListener('load
 </div>
 <figure class="mirror rv"><img src="img/scene-mirror.jpg" width="1400" height="2100" alt="Rêverie in a bedroom beside a round mirror" loading="lazy"></figure>
 </div>
-<div class="pk rv"><div><b class="it">Package Design</b><p>13″ × 13″ × 21″</p></div><img src="img/package.jpg" width="1024" height="1024" alt="Rêverie packaging box" loading="lazy"></div>
 </div></section>
 
 <style>
@@ -367,13 +350,31 @@ if(location.search==='?preview=structure'&&!location.hash)addEventListener('load
 .dg .c{transform:translateX(-50%);text-align:center}.dg .e{transform:translateX(-100%)}
 #dr{width:min(1000px,100%,calc((100svh - 40px) / 1.3562));margin:0 auto}@media(min-width:901px){#dr{transform:translateX(-24px)}}#dr span:not(.c){margin-left:34px}#dl{width:min(1100px,100%,calc((100svh - 150px) / .6943))}
 .ag .sc{margin-top:var(--blk)}
+.ag .prototype-title{text-align:left;margin-bottom:28px}
 @media(max-width:700px){#dl,#dr{width:100%;margin:0;transform:none}.dg span{display:none}}
 </style>
 <section class="ag" id="repair"><div class="wrap">
 <div class="rv"><h2 class="st">Designed for Repair</h2>
 <div class="b"><p>Rêverie is a passive speaker with an external amplifier. Screws hold the enclosure together, so you can open it and replace a driver or a crossover component without replacing the whole speaker.</p></div></div>
 <div class="sc ex rv"><figure class="dg" id="dr"><img src="img/exploded.jpg" width="1460" height="1980" alt="Exploded view of Rêverie" loading="lazy"></figure></div>
-<div class="sc rv"><figure class="dg" id="dl"><img src="img/parts-flat.jpg" width="1387" height="963" alt="All components of Rêverie laid out flat" loading="lazy"></figure></div>
+<div class="sc rv"><h2 class="st prototype-title">Working prototype</h2>
+<figure class="dg" id="dl"><img src="img/parts-flat.jpg" width="1387" height="963" alt="All components of Rêverie laid out flat" loading="lazy"></figure></div>
+</div></section>
+
+<style>
+.insp{text-align:center}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;max-width:1160px;margin:56px auto 0;text-align:center}
+.tri img{aspect-ratio:3/4;object-fit:cover;margin-bottom:28px}
+.tri p{font-size:16px;line-height:22px;max-width:320px;margin:0 auto}.tri b{display:block;font-weight:500}
+@media(max-width:760px){.tri{grid-template-columns:1fr;gap:64px}.tri figure{width:min(420px,86%);margin:0 auto}}
+</style>
+<section class="insp"><div class="wrap">
+<span class="lab rv">Inspirations</span>
+<div class="tri">
+<div class="rv"><figure><img src="img/insp-buddha.jpg" width="673" height="1200" alt="Buddha statue in mist" loading="lazy"></figure><p><b>Serenity of Buddha statues</b>A subtle forward tilt creates a gentle downward gaze, bringing the form closer to people and space.</p></div>
+<div class="rv"><figure><img src="img/insp-violin.jpg" width="736" height="1110" alt="Violin strings and body" loading="lazy"></figure><p><b>Tension in violin strings</b>Strings are anchored at both ends and lifted at center, forming a visible tension and controlled curvature.</p></div>
+<div class="rv"><figure><img src="img/insp-architecture.jpg" width="600" height="400" alt="Cable-stayed architectural structure" loading="lazy"></figure><p><b>Spatial order of architecture</b>Architecture uses lines to guide how forces, sight and movement pass through a space.</p></div>
+</div>
 </div></section>
 
 <style>
@@ -446,6 +447,7 @@ if(location.search==='?preview=structure'&&!location.hash)addEventListener('load
 <figure><img src="img/make-wood.jpg" width="1276" height="1702" alt="Finishing the cherrywood chamber" loading="lazy"></figure>
 </div>
 <div class="wrap"><div class="ctl"><button id="pv" aria-label="Previous photo">←</button><button id="nx" aria-label="Next photo">→</button></div></div>
+<div class="wrap"><div class="pk rv"><div><b class="it">Package Design</b><p>13″ × 13″ × 21″</p></div><img src="img/package.jpg" width="1024" height="1024" alt="Rêverie packaging box" loading="lazy"></div></div>
 <figure class="lu rv"><div class="sc2"><div class="in">
 <img src="img/lineup.jpg" width="2400" height="1322" alt="Packaging, appearance prototype, functional prototype, final model and scale model in a row" loading="lazy">
 <span style="left:12.9%">Packaging</span><span style="left:30.8%">Appearance Prototype</span><span style="left:49.6%">Functional Prototype</span><span style="left:70.8%">Final Model</span><span style="left:85.2%">Scale Model</span>
