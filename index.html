@@ -107,6 +107,14 @@ main{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:24px 7px}
 main a{height:auto}figure{height:32svh}.caption{display:flex;padding-top:8px}
 .info{grid-template-columns:1fr;gap:30px}.me{gap:18px;align-items:center}.me img{width:24vw}.me h1{font-size:21px}.me a{font-size:13px}}
 @media(prefers-reduced-motion:reduce){main *{transition:none!important}}
+@media(max-width:800px){
+ .resume span{display:none}
+ .resume::after{
+  content:"";display:inline-block;width:1em;height:1em;vertical-align:-.1em;font-size:.85em;background-color:currentColor;
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2%2012L12%202M3%202H12V11' fill='none' stroke='black' stroke-width='1.15'/%3E%3C/svg%3E");
+  -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;
+ }
+}
 </style>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
