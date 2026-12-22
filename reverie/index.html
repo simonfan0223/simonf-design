@@ -137,10 +137,22 @@ sup a{color:inherit;text-decoration:none}
 .test .b{margin:28px auto 0}
 .im{position:relative}.dot{display:none}
 .keys{display:none}
-@media(max-width:700px){.dot{display:flex;position:absolute;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:rgba(232,232,232,.9) padding-box;color:#111;font:500 11px/1 var(--sans);font-style:normal;transform:translate(-50%,-50%)}.im .dot{left:calc(100% - 11px)}
-.calls{counter-reset:c}.calls b::before{counter-increment:c;content:counter(c);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:rgba(232,232,232,.9) padding-box;color:#111;font-size:11px;font-weight:500;margin-right:10px;vertical-align:-5px}
-.keys{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:28px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px;text-align:left}.keys li{display:flex;gap:10px;align-items:flex-start}.keys li i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:rgba(232,232,232,.9) padding-box;color:#111;display:flex;align-items:center;justify-content:center;font:500 11px/1 var(--sans);font-style:normal}.keys .x{grid-column:1/-1;padding-left:32px;color:var(--mute)}
-#dr .dot.chosen,.ex+.keys .chosen i{color:#fff;background-clip:padding-box}}
+@media(max-width:700px){.dot{display:flex;position:absolute;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:#fff padding-box;box-shadow:inset 0 0 0 .75px #999;color:#111;font:500 11px/1 var(--sans);font-style:normal;transform:translate(-50%,-50%)}.im .dot{left:calc(100% - 11px)}
+.calls{counter-reset:c}.calls b::before{counter-increment:c;content:counter(c);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:#fff padding-box;box-shadow:inset 0 0 0 .75px #999;color:#111;font-size:11px;font-weight:500;margin-right:10px;vertical-align:-5px}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:28px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px;text-align:left}.keys li{display:flex;gap:10px;align-items:flex-start}.keys li i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:#fff padding-box;box-shadow:inset 0 0 0 .75px #999;color:#111;display:flex;align-items:center;justify-content:center;font:500 11px/1 var(--sans);font-style:normal}.keys .x{grid-column:1/-1;padding-left:32px;color:var(--mute)}
+#dr .dot.chosen,.ex+.keys .chosen i{color:#fff;background-clip:padding-box;box-shadow:none}
+/* Mobile badges follow the 1460 x 1980 exploded image's leader endpoints.
+   Keep a 4px gap beyond each line and 24px between paired centers. */
+#dr .dot{left:calc(1141 / 1460 * 100% + 13px)!important;top:calc(var(--leader-y) / 1980 * 100%)!important}
+#dr .dot:nth-of-type(1){left:calc(694 / 1460 * 100%)!important;top:calc(473 / 1980 * 100% - 13px)!important}
+#dr .dot:nth-of-type(2){--leader-y:799}
+#dr .dot:nth-of-type(3){--leader-y:1138}
+#dr .dot:nth-of-type(4){--leader-y:1270}
+#dr .dot:nth-of-type(5),#dr .dot:nth-of-type(6){--mid:1473.5;--half:37.5}
+#dr .dot:nth-of-type(7),#dr .dot:nth-of-type(8){left:calc(862 / 1460 * 100% + 13px)!important;--mid:1761.5;--half:26.5}
+#dr .dot:nth-of-type(5),#dr .dot:nth-of-type(7){top:calc(var(--mid) / 1980 * 100% - max(12px, var(--half) / 1980 * 100%))!important}
+#dr .dot:nth-of-type(6),#dr .dot:nth-of-type(8){top:calc(var(--mid) / 1980 * 100% + max(12px, var(--half) / 1980 * 100%))!important}
+}
 @media(max-width:620px){.fig{grid-template-columns:1fr;margin:0}.calls{display:grid;gap:24px;margin-top:32px}.calls div{position:static;transform:none}}
 </style>
 <section class="stc" id="structure"><div class="wrap">
