@@ -274,7 +274,7 @@
  }
 
  // A single pass pauses at each measured angle and returns to the side comparison.
- const end=13400;
+ const end=12080;
  let elapsed=0,until=end,state='playing',visible=false,frame=0,previous=0;
  const icons={
   playing:['Pause','M5 3V13M11 3V13'],
@@ -293,11 +293,11 @@
   results.style.opacity=v;
  }
  function renderTime(ms){
-  const vertical=ms>=5450 && ms<12900;
-  const distance=Math.min(Math.abs(ms-5450),Math.abs(ms-12900));
+  const vertical=ms>=4130 && ms<11580;
+  const distance=Math.min(Math.abs(ms-4130),Math.abs(ms-11580));
   transition(phase(distance,0,340));
   direction(vertical?1:0);
-  const a=vertical?30*(phase(ms,6350,7925)+phase(ms,9225,10800)):90*phase(ms,750,3120);
+  const a=vertical?30*(phase(ms,5030,6605)+phase(ms,7905,9480)):90*phase(ms,150,1800);
   paint(a);
   // Faint schematic pulses, unrelated to the level readings.
   [...waves.children].forEach((path,i)=>{
@@ -326,8 +326,8 @@
  }
  function restart(single){
   stop();
-  elapsed=single===1?5800:0;
-  until=single===1?12400:single===0?4980:end;
+  elapsed=single===1?4480:0;
+  until=single===1?11080:single===0?3660:end;
   setState('playing');fade(waves,1);renderTime(elapsed);schedule();
  }
  play.onclick=()=>{
