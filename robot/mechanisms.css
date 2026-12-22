@@ -70,3 +70,10 @@
  .motion-control{display:none}
  .channels button{color:var(--ink);cursor:default}
 }
+@media(max-width:820px){
+ .details a::after{
+  content:"";display:inline-block;width:1em;height:1em;vertical-align:-.1em;background-color:currentColor;
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2%202L12%2012M3%2012H12V3' fill='none' stroke='black' stroke-width='1.15'/%3E%3C/svg%3E");
+  -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;
+ }
+}
