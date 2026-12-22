@@ -113,10 +113,10 @@ section{padding:var(--sec) 0;position:relative}
 .keys{display:none}
 @media(max-width:700px){.form .board{grid-template-columns:1fr;gap:48px}.form .init{width:46%;margin:0 auto}
  .pin{counter-reset:k}.pin span{counter-increment:k;font-size:0;width:22px;height:22px;transform:translate(-4px,-4px)}
- .pin span::before{content:counter(k);display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#f4f4f4;color:#080505;font:400 13px/1 var(--sans)}
+ .pin span::before{content:counter(k);display:flex;align-items:center;justify-content:center;width:22px;height:22px;box-sizing:border-box;border:2px solid transparent;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 .75px #999;color:var(--ink);font:500 11px/1 var(--sans)}
  .keys{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:20px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px;counter-reset:k}
  .keys li{display:flex;gap:10px;align-items:center;counter-increment:k}
- .keys li::before{content:counter(k);flex:none;width:22px;height:22px;border-radius:50%;background:#f4f4f4;color:#080505;display:flex;align-items:center;justify-content:center;font:400 13px/1 var(--sans)}}
+ .keys li::before{content:counter(k);flex:none;width:22px;height:22px;box-sizing:border-box;border:2px solid transparent;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 .75px #999;color:var(--ink);display:flex;align-items:center;justify-content:center;font:500 11px/1 var(--sans)}}
 
 /* living with light */
 .live .grid{display:grid;grid-template-columns:minmax(0,1099fr) minmax(0,1000fr);gap:clamp(20px,2.6vw,40px);max-width:1200px;margin:var(--blk) auto 0;align-items:start}
