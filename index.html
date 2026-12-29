@@ -99,6 +99,7 @@ dialog::backdrop{background:var(--bg)}
 @media(max-width:1200px){.caption{display:grid;gap:5px}.name{max-width:100%}nav{font-size:14px}}
 main a{container-type:inline-size} @container (max-width:105px){.caption .name{white-space:normal;line-height:1.25}}
 @media(max-width:800px){:root{--top:16svh}main{height:55svh}.caption{font-size:12px}}
+.turn-controls{display:none}
 @media(max-width:520px),(max-width:700px) and (hover:none){
 body{--gutter:5vw;--space:clamp(14px,5vw,28px);grid-template-columns:auto 1fr auto auto;grid-template-rows:auto auto auto;column-gap:var(--space);align-items:center;padding:18px var(--gutter) 28px}
 .identity{grid-area:1/1/2/3}
@@ -110,22 +111,39 @@ nav button,nav .resume,.index .sketch{display:flex;align-items:center;min-height
 #projects{grid-area:2/1;font-weight:400}
 .index{grid-area:2/2/3/-1;display:flex;gap:var(--space);margin:0}
 .index a:not(.sketch),.index small{display:none}
-/* Match the desktop cover proportions, allowing room for the header and title. */
-main{--cover:clamp(60vw,calc((100svh - 184px) * 366 / 757),80vw);
+/* Native strip for reduced motion and browsers without pointer events. */
+main{--cover:clamp(60vw,calc((100svh - 184px) * 366 / 757),78vw);
  grid-area:3/1/4/-1;position:relative;height:auto;margin:0 calc(-1 * var(--gutter));
- padding:10px var(--gutter) 6px;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;
+ padding:10px var(--gutter) 6px;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
  scroll-padding-inline:var(--gutter);overscroll-behavior-x:contain;scrollbar-width:none;isolation:isolate}
 main::-webkit-scrollbar{display:none}
-main a{flex:0 0 var(--cover);height:auto;scroll-snap-align:center;transition:none;z-index:var(--layer,0)}
-main a:first-child{scroll-snap-align:start}
+main a{flex:0 0 var(--cover);height:auto;scroll-snap-align:start;transition:none}
 main a:last-child{scroll-snap-align:end}
 main a:focus-visible{outline-offset:-1px}
-main figure{height:calc(var(--cover) * 757 / 366);transform:translateX(var(--pull,0%)) scale(var(--scale,1));
- box-shadow:0 2px 12px rgb(0 0 0 / var(--shade,0))}
-body main .caption{display:flex;gap:12px;padding-top:12px;font-size:15px;line-height:22px;opacity:var(--label,1)}
-main a:focus-visible .caption{--label:1}
-@media(prefers-reduced-motion:reduce){main figure{transform:none;box-shadow:none}}
+main figure{height:calc(var(--cover) * 757 / 366)}
+body main .caption{display:flex;gap:12px;padding-top:12px;font-size:15px;line-height:22px}
 main a[href="cocktail/"] img{--photo:max(100cqw,71cqh);left:50%;top:50%;transform:translate(-50%,-50%);mask-image:none}
+
+/* All four prints share one grid cell. Only the photo lifts off the page. */
+main.deck{display:grid;grid-template-columns:1fr;gap:0;overflow:visible;touch-action:pan-y pinch-zoom;
+ -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.deck a{grid-area:1/1;z-index:var(--order);pointer-events:none;outline:none}
+.deck figure{width:var(--cover);transform-origin:left center;pointer-events:auto;
+ transform:var(--turn);will-change:transform;backface-visibility:hidden;
+ box-shadow:1px 0 0 #ddd,2px 1px 1px #0001,var(--shadow)}
+.deck figure::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--light);
+ background:linear-gradient(105deg,#0004,transparent 50%,#fff4 95%,#fff6)}
+.deck a:focus-visible figure{outline:1px solid currentColor;outline-offset:3px}
+.deck img{pointer-events:none;-webkit-user-drag:none}
+.deck .caption{margin-left:var(--inset);opacity:var(--label,0);width:max-content;max-width:calc(100% - 82px)}
+.deck a.current .caption{pointer-events:auto}
+.deck a.turned figure{visibility:hidden}
+main.deck + .turn-controls{display:flex;grid-area:3/1/4/-1;align-self:end;justify-self:end;
+ z-index:1;position:relative;margin-bottom:-5px;margin-right:-10px}
+.turn-controls button{width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
+.turn-controls button:disabled{opacity:.25;cursor:default}
+.turn-controls svg{width:22px;height:16px;fill:none;stroke:currentColor;stroke-width:1.15}
+.turn-controls button:first-child svg{transform:rotate(180deg)}
 .info{grid-template-columns:1fr;gap:30px}.me{gap:18px;align-items:center}.me img{width:24vw}.me h1{font-size:21px}.me a{font-size:13px}}
 @media(prefers-reduced-motion:reduce){main *{transition:none!important}}
 @media(max-width:800px){
@@ -162,6 +180,10 @@ main a[href="cocktail/"] img{--photo:max(100cqw,71cqh);left:50%;top:50%;transfor
 <a href="cocktail/"><figure><img alt="" src="cocktail/img/kit-closed.jpg"></figure><div class="caption"><div class="num">04</div><span class="name">Takeaway Cocktail</span></div></a>
 
 </main>
+<div class="turn-controls">
+ <button type="button" aria-label="Previous project"><svg aria-hidden="true" viewBox="0 0 22 16"><path d="M1 8h19m-6-6 6 6-6 6"/></svg></button>
+ <button type="button" aria-label="Next project"><svg aria-hidden="true" viewBox="0 0 22 16"><path d="M1 8h19m-6-6 6 6-6 6"/></svg></button>
+</div>
 <dialog aria-label="About Simon"><div class="ab">
  <div class="ab-top"><span class="ab-brand">SimonF. Design</span><button id="close">Close ×</button></div>
  <div class="ab-grid">
@@ -197,40 +219,123 @@ main a[href="cocktail/"] img{--photo:max(100cqw,71cqh);left:50%;top:50%;transfor
 <script>
 const gallery=document.querySelector('main'), cards=[...gallery.children], bio=document.querySelector('dialog');
 const desktop=matchMedia('(min-width:521px) and (hover:hover)');
-// Measure the native snap positions independently of the moving artwork.
 const phone=matchMedia('(max-width:520px),(max-width:700px) and (hover:none)');
-let stops=[];
-function measureCovers(){
- if(!phone.matches){stops=[];return}
- const end=gallery.scrollWidth-gallery.clientWidth;
- stops=cards.map((card,i)=>i===0?0:i===cards.length-1?end:
-   card.offsetLeft+(card.offsetWidth-gallery.clientWidth)/2);
- syncCover();
-}
-const ease=t=>t*t*(3-2*t);
-function syncCover(){
- if(!stops.length)return;
- const x=Math.max(0,Math.min(gallery.scrollLeft,stops[stops.length-1]));
- let i=0;
- while(i<stops.length-2 && x>stops[i+1])i++;
- const position=i+(x-stops[i])/Math.max(1,stops[i+1]-stops[i]);
- cards.forEach((card,n)=>{
-  const delta=n-position, distance=Math.min(1,Math.abs(delta));
-  const depth=ease(distance);
-  const focus=ease(Math.max(0,1-2*distance));
-  // Let both edges meet before the layer order changes midway through a swipe.
-  const overlap=7*ease(Math.max(0,2*distance-1));
-  card.style.setProperty('--pull',-Math.sign(delta)*(2*depth+overlap)+'%');
-  card.style.setProperty('--scale',1-.04*depth);
-  card.style.setProperty('--layer',Math.round(100*(1-distance)));
-  card.style.setProperty('--shade',.16*focus);
-  card.style.setProperty('--label',focus);
+const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)');
+const turns=document.querySelector('.turn-controls');
+const [prev,next]=turns.querySelectorAll('button');
+let page=0, position=0, velocity=0, frame=0, lastTime=0, drag=null, suppressClick=false;
+let width=0, space=0;
+const last=cards.length-1;
+const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
+const ease=x=>x*x*(3-2*x);
+
+function paintDeck(){
+ const p=clamp(position,0,last);
+ const step=Math.min(space/last,width*.12);
+ const inset=(space-step*(last-p))/2;
+ const edge=(p-position)*width*.22;
+ cards.forEach((card,i)=>{
+  const distance=i-p, turn=clamp(-distance,0,1);
+  const behind=Math.max(0,distance);
+  const lift=Math.sin(turn*Math.PI);
+  const x=inset+(step+width*.036)*behind-turn*(width+space*.5)+edge;
+  const scale=1-behind*.036-lift*.065;
+  const angle=-turn*76;
+  const style=card.style;
+  style.setProperty('--inset',inset+'px');
+  style.setProperty('--turn','translate3d('+x+'px,0,0) perspective('+(width*7)+'px) rotateZ('+(-2.2*lift)+'deg) rotateY('+angle+'deg) scale('+scale+')');
+  style.setProperty('--light',lift*.85);
+  style.setProperty('--shadow',(3+16*lift)+'px '+(2+5*lift)+'px '+(10+23*lift)+'px rgba(0,0,0,'+(.13+.18*lift)+')');
+  style.setProperty('--label',ease(Math.max(0,1-2*Math.abs(distance))));
+  card.classList.toggle('turned',turn===1);
+  card.classList.toggle('current',i===Math.round(p));
  });
 }
-gallery.addEventListener('scroll',syncCover,{passive:true});
-window.addEventListener('resize',measureCovers);
-window.addEventListener('pageshow',measureCovers);
-measureCovers();
+function settle(now){
+ const dt=Math.min(.032,(now-lastTime)/1000);
+ lastTime=now;
+ // A damped spring carries the release velocity into the turn.
+ for(let t=0;t<dt;t+=.008){
+  const h=Math.min(.008,dt-t);
+  velocity+=((page-position)*230-26*velocity)*h;
+  position+=velocity*h;
+ }
+ if(Math.abs(page-position)<.0005 && Math.abs(velocity)<.01){
+  position=page;velocity=0;frame=0;
+ }else frame=requestAnimationFrame(settle);
+ paintDeck();
+}
+function goTo(n,speed=0){
+ if(!gallery.classList.contains('deck'))return;
+ page=clamp(n,0,last);
+ prev.disabled=page===0;
+ next.disabled=page===last;
+ velocity=clamp(speed,-4,4);
+ if(!frame){lastTime=performance.now();frame=requestAnimationFrame(settle)}
+}
+function layoutDeck(){
+ const enabled=phone.matches&&!reduceMotion.matches&&'PointerEvent' in window;
+ gallery.classList.toggle('deck',enabled);
+ if(!enabled){
+  cancelAnimationFrame(frame);frame=0;drag=null;suppressClick=false;
+  return;
+ }
+ width=cards[0].querySelector('figure').offsetWidth;
+ space=Math.max(0,cards[0].offsetWidth-width);
+ if(!frame&&!drag)position=page;
+ prev.disabled=page===0;
+ next.disabled=page===last;
+ paintDeck();
+}
+cards.forEach((card,i)=>{
+ card.style.setProperty('--order',cards.length-i);
+ card.addEventListener('focus',()=>{if(card.matches(':focus-visible'))goTo(i)});
+});
+prev.onclick=()=>goTo(page-1);
+next.onclick=()=>goTo(page+1);
+gallery.addEventListener('dragstart',e=>{if(gallery.classList.contains('deck'))e.preventDefault()});
+gallery.addEventListener('pointerdown',e=>{
+ if(!gallery.classList.contains('deck')||!e.isPrimary||e.button!==0)return;
+ suppressClick=false;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,time:e.timeStamp,speed:0};
+});
+gallery.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const dx=drag.x-e.clientX;
+ if(!drag.moving){
+  if(Math.max(Math.abs(dx),Math.abs(e.clientY-drag.y))<6)return;
+  if(Math.abs(dx)<Math.abs(e.clientY-drag.y)){drag=null;return}
+  cancelAnimationFrame(frame);frame=0;
+  drag.moving=true;suppressClick=true;
+  drag.start=position;drag.base=Math.round(position);
+  gallery.setPointerCapture(e.pointerId);
+ }
+ const elapsed=Math.max(1,e.timeStamp-drag.time);
+ const speed=(drag.last-e.clientX)*1000/(elapsed*width);
+ drag.speed=.55*drag.speed+.45*speed;
+ drag.last=e.clientX;drag.time=e.timeStamp;
+ position=clamp(drag.start+dx/width,Math.max(-.24,drag.base-1),Math.min(last+.24,drag.base+1));
+ paintDeck();
+});
+function release(e){
+ if(!drag||drag.id!==e.pointerId)return;
+ const d=drag;drag=null;
+ if(!d.moving)return;
+ const speed=e.type==='pointerup'&&e.timeStamp-d.time<90?d.speed:0;
+ const projected=position+clamp(speed*.16,-.52,.52);
+ goTo(clamp(Math.round(projected),d.base-1,d.base+1),speed);
+}
+gallery.addEventListener('pointerup',release);
+gallery.addEventListener('pointercancel',release);
+gallery.addEventListener('lostpointercapture',release);
+gallery.addEventListener('click',e=>{
+ if(suppressClick&&e.detail){e.preventDefault();e.stopPropagation()}
+},true);
+window.addEventListener('resize',layoutDeck);
+window.addEventListener('pageshow',layoutDeck);
+phone.addEventListener('change',layoutDeck);
+reduceMotion.addEventListener('change',layoutDeck);
+layoutDeck();
 const index=document.querySelector('.index'), links=[...index.children];
 let timer,opening=false;
 function select(card){
@@ -275,7 +380,8 @@ gallery.onfocusout=reset;
 desktop.onchange=reset;
 document.querySelector('#brand').onclick=document.querySelector('#projects').onclick=()=>{
  reset();
- if(!desktop.matches)gallery.scrollTo({left:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+ if(gallery.classList.contains('deck'))goTo(0);
+ else if(!desktop.matches)gallery.scrollTo({left:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
 };
 const fitPic=()=>{const w=document.querySelector('.ab-brand').getBoundingClientRect().width;if(w)bio.style.setProperty('--bw',w+'px')};
 addEventListener('resize',()=>{if(bio.open)fitPic()});
