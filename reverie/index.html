@@ -401,7 +401,13 @@ if(location.search==='?preview=structure'&&!location.hash)addEventListener('load
 @media(max-width:620px){.lu .sc2{overflow-x:auto}.lu .in{width:760px;position:relative;container-type:inline-size}}
 .pr .sk{width:min(1000px,100%);margin:var(--blk) auto 0}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:var(--blk);text-align:left}
-.steps img{aspect-ratio:270/330;object-fit:contain;margin-bottom:28px}
+/* Center the drawings within the text columns, accounting for uneven image margins. */
+.steps>div{overflow:clip}
+.steps img{aspect-ratio:270/330;object-fit:contain;margin:0 auto 28px}
+.steps img[src$="proc-rhythm.jpg"]{transform:translateX(-15.1%)}
+.steps img[src$="proc-acoustic.jpg"]{transform:translateX(3%)}
+.steps img[src$="proc-arch.jpg"]{transform:translateX(-18.4%)}
+.steps img[src$="proc-digital.jpg"]{transform:translateX(10.1%)}
 .steps p{font-size:15px;line-height:21px}.steps b{display:block;font-weight:500}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 28px}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}.steps img{width:76%}}
