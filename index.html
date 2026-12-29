@@ -125,10 +125,10 @@ body main .caption{display:flex;gap:12px;padding-top:12px;font-size:15px;line-he
 main a[href="cocktail/"] img{--photo:max(100cqw,71cqh);left:50%;top:50%;transform:translate(-50%,-50%);mask-image:none}
 
 /* All four prints share one grid cell. Only the photo lifts off the page. */
-main.deck{display:grid;grid-template-columns:1fr;gap:0;overflow:visible;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;
+main.deck{scroll-snap-type:none;display:grid;grid-template-columns:1fr;gap:0;overflow:visible;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;
  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .deck a{grid-area:1/1;z-index:var(--order);pointer-events:none;outline:none}
-.deck figure{width:var(--cover);transform-origin:center;pointer-events:auto;
+.deck figure{touch-action:pan-y pinch-zoom;width:var(--cover);transform-origin:center;pointer-events:auto;
  will-change:transform;backface-visibility:hidden;
  box-shadow:0 3px 13px rgb(0 0 0 / 17%)}
 
@@ -320,7 +320,8 @@ gallery.addEventListener('pointermove',e=>{
   cancelAnimationFrame(frame);frame=0;
   drag.moving=true;suppressClick=true;
   drag.start=position;drag.base=Math.round(position);
-  gallery.setPointerCapture(e.pointerId);
+  // Keep implicit touch capture on the original element throughout the swipe.
+  if(e.pointerType!=='touch')gallery.setPointerCapture(e.pointerId);
  }
  const elapsed=Math.max(1,e.timeStamp-drag.time);
  const speed=(drag.last-e.clientX)*1000/(elapsed*width);
@@ -342,7 +343,10 @@ function release(e){
 }
 gallery.addEventListener('pointerup',release);
 gallery.addEventListener('pointercancel',release);
-gallery.addEventListener('lostpointercapture',release);
+gallery.addEventListener('lostpointercapture',e=>{
+ // Capture changes on child elements bubble here before the finger lifts.
+ if(e.target===gallery && e.pointerType!=='touch')release(e);
+});
 gallery.addEventListener('click',e=>{
  if(suppressClick&&e.detail){e.preventDefault();e.stopPropagation();suppressClick=false}
 },true);
