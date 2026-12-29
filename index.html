@@ -110,12 +110,16 @@ nav button,nav .resume,.index .sketch{display:flex;align-items:center;min-height
 #projects{grid-area:2/1;font-weight:400}
 .index{grid-area:2/2/3/-1;display:flex;gap:var(--space);margin:0}
 .index a:not(.sketch),.index small{display:none}
-main{grid-area:3/1/4/-1;height:auto;margin:10px calc(-1 * var(--gutter)) 0;padding:0 var(--gutter) 6px;gap:clamp(8px,2.5vw,14px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);overscroll-behavior-x:contain;scrollbar-width:none}
+main{grid-area:3/1/4/-1;height:auto;margin-right:calc(-1 * var(--gutter));padding:10px var(--gutter) 6px 0;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-right:var(--gutter);overscroll-behavior-x:contain;scrollbar-width:none;isolation:isolate}
 main::-webkit-scrollbar{display:none}
 main a{flex:0 0 78vw;height:auto;scroll-snap-align:start;transition:none}
+main a+a{margin-left:-6vw}
+main a:not(.peek){z-index:1}
 main a:last-child{scroll-snap-align:end}
 main a:focus-visible{outline-offset:-1px}
-figure{height:clamp(94vw,67svh,134vw)}
+/* Reserve the header, caption and bottom inset. Only the covers scale, not the snap points. */
+main figure{height:max(94vw,calc(100svh - 184px));box-shadow:4px 3px 14px rgb(0 0 0 / 17%);transition:transform .38s var(--ease),box-shadow .32s}
+main a.peek figure{transform:scale(.95);box-shadow:none}
 body main .caption{display:flex;gap:12px;padding-top:12px;font-size:15px;line-height:22px;transition:opacity .2s}
 main a.peek:not(:focus-visible) .caption{opacity:0}
 main a[href="cocktail/"] img{--photo:max(100cqw,71cqh);left:50%;top:50%;transform:translate(-50%,-50%);mask-image:none}
@@ -190,13 +194,25 @@ main a[href="cocktail/"] img{--photo:max(100cqw,71cqh);left:50%;top:50%;transfor
 <script>
 const gallery=document.querySelector('main'), cards=[...gallery.children], bio=document.querySelector('dialog');
 const desktop=matchMedia('(min-width:521px) and (hover:hover)');
-// Keep partially visible covers tappable, without clipping their captions.
-if('IntersectionObserver' in window){
- const captions=new IntersectionObserver(entries=>{
-  for(const entry of entries)entry.target.classList.toggle('peek',entry.intersectionRatio<.5);
- },{root:gallery,threshold:.5});
- cards.forEach(card=>captions.observe(card));
+// The first three covers snap left and the last snaps right.
+const phone=matchMedia('(max-width:520px),(max-width:700px) and (hover:none)');
+let front=null;
+function syncCover(){
+ const middle=gallery.getBoundingClientRect().left+gallery.clientWidth/2;
+ let nearest=null,distance=Infinity;
+ if(phone.matches)for(const card of cards){
+  const box=card.getBoundingClientRect();
+  const delta=Math.abs(box.left+box.width/2-middle);
+  if(delta<distance){nearest=card;distance=delta}
+ }
+ if(nearest===front)return;
+ front=nearest;
+ cards.forEach(card=>card.classList.toggle('peek',!!front&&card!==front));
 }
+gallery.addEventListener('scroll',syncCover,{passive:true});
+window.addEventListener('resize',syncCover);
+window.addEventListener('pageshow',syncCover);
+syncCover();
 const index=document.querySelector('.index'), links=[...index.children];
 let timer,opening=false;
 function select(card){
