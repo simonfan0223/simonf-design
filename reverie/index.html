@@ -395,8 +395,9 @@ if(location.search==='?preview=structure'&&!location.hash)addEventListener('load
 <style>
 .pr{text-align:center}
 .lu{position:relative;container-type:inline-size;overflow:hidden}
-.lu img{aspect-ratio:1440/793;object-fit:cover}
-.lu span{position:absolute;top:19%;transform:translateX(-50%);white-space:nowrap;color:#bdbdbd;font-size:clamp(11px,1.15cqi,16px)}
+/* Trim 60px from the 2400 × 1322 photo. The tallest model starts at y=373. */
+.lu img{aspect-ratio:2400/1262;object-fit:cover;object-position:center bottom}
+.lu span{position:absolute;top:12.4%;transform:translate(-50%,-50%);white-space:nowrap;color:#bdbdbd;font-size:clamp(11px,1.15cqi,16px)}
 @media(max-width:620px){.lu .sc2{overflow-x:auto}.lu .in{width:760px;position:relative;container-type:inline-size}}
 .pr .sk{width:min(1000px,100%);margin:var(--blk) auto 0}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:var(--blk);text-align:left}
