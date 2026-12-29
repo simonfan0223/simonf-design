@@ -1,0 +1,30 @@
+/* Shared reading sizes. Leave the wordmark, diagrams and controls at their own sizes. */
+@media (max-width:760px) {
+  body, body .hero p, body .calls p, body .tri p, body .steps p,
+  body .items p, body .seq .cap, body .copy p, body .ab-lede {
+    font-size:15px;
+    line-height:22px;
+    font-weight:300;
+  }
+
+  body .lab, body .st, body .intro .st, body .hero h1,
+  body .sheet h1, body .ab-me h1 {
+    font-size:22px;
+    line-height:28px;
+    font-weight:500;
+  }
+
+  body .it, body .goals b, body .calls b, body .tri b, body .steps b,
+  body .items b, body .seq .cap b, body .form h3, body .copy h2,
+  body .ab-cv h2 {
+    font-size:16px;
+    line-height:22px;
+    font-weight:500;
+  }
+
+  body .note, body .meta, body .specs, body .n, body .keys,
+  body .controls span, body .ab-yr, body .caption {
+    font-size:13px;
+    line-height:18px;
+  }
+}

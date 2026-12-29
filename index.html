@@ -26,7 +26,6 @@ body{display:grid;grid-template-columns:18vw 1fr;grid-template-rows:var(--top) a
 button{font:inherit;border:none;padding:0;background:none;cursor:pointer;color:inherit}
 .identity{grid-column:1/-1;justify-self:start;align-self:center}
 #brand{display:block;font:400 clamp(19px,1.85vw,29px)/1 var(--serif)}
-.identity p{margin-top:8px;font-size:14px;line-height:18px;color:var(--mute)}
 nav{display:flex;flex-direction:column;align-items:start;gap:12px;font-size:16px}
 .resume{text-decoration:none}
 #about:hover,.resume:hover{text-decoration:underline;text-underline-offset:4px}
@@ -120,9 +119,10 @@ main a{height:auto}figure{height:32svh}.caption{display:flex;padding-top:8px}
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="mobile-type.css">
 </head>
 <body>
-<header class="identity"><button id="brand">SimonF. Design</button><p>Industrial design student</p></header>
+<header class="identity"><button id="brand">SimonF. Design</button></header>
 <nav><button id="projects" aria-current="page">Projects</button>
 <div class="index">
 <a href="reverie/"><small>01</small>Speaker</a>
