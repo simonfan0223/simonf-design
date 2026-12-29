@@ -128,14 +128,13 @@ main a[href="cocktail/"] img{--photo:max(100cqw,71cqh);left:50%;top:50%;transfor
 main.deck{display:grid;grid-template-columns:1fr;gap:0;overflow:visible;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;
  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .deck a{grid-area:1/1;z-index:var(--order);pointer-events:none;outline:none}
-.deck figure{width:var(--cover);transform-origin:left center;pointer-events:auto;
- transform:var(--turn);will-change:transform;backface-visibility:hidden;
+.deck figure{width:var(--cover);transform-origin:center;pointer-events:auto;
+ will-change:transform;backface-visibility:hidden;
  box-shadow:0 3px 13px rgb(0 0 0 / 17%)}
-.deck figure::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--light);
- background:linear-gradient(105deg,#0004,transparent 50%,#fff4 95%,#fff6)}
+
 .deck a:focus-visible figure{outline:1px solid currentColor;outline-offset:3px}
 .deck img{pointer-events:none;-webkit-user-drag:none}
-.deck .caption{margin-left:var(--inset);opacity:var(--label,0);width:max-content;max-width:calc(100% - 82px)}
+.deck .caption{will-change:transform,opacity;width:max-content;max-width:calc(100% - 82px)}
 .deck a.current .caption{pointer-events:auto}
 .deck a:not(.current) figure{pointer-events:none}
 main.deck + .turn-controls{display:flex;grid-area:3/1/4/-1;align-self:end;justify-self:end;
@@ -229,10 +228,21 @@ const last=cards.length-1;
 const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
 const ease=x=>x*x*(3-2*x);
 
+const layers=cards.map(card=>({photo:card.querySelector('figure'),label:card.querySelector('.caption')}));
+let pendingPaint=0, front=-1;
 function paintDeck(){
+ pendingPaint=0;
  const p=clamp(position,0,last);
  const step=Math.min(space/last,width*.12);
  const inset=(space-step*last)/2;
+ const active=Math.round(p);
+ if(active!==front){
+  front=active;
+  cards.forEach((card,i)=>{
+   card.classList.toggle('current',i===active);
+   card.style.setProperty('--order',100-Math.abs(active-i));
+  });
+ }
  const edge=(p-position)*width*.22;
  cards.forEach((card,i)=>{
   const distance=i-p, turn=clamp(-distance,0,1);
@@ -241,16 +251,14 @@ function paintDeck(){
   const lift=Math.sin(turn*Math.PI);
   const travel=lift;
   const scale=1-.032*Math.min(3,depth)-.055*travel;
-  const angle=-10-49*travel;
+  const angle=-9*Math.min(1,depth)-23*travel;
   const x=inset+step*i+Math.max(0,distance)*width*.033-width*.005
-    -travel*(width*.69+step*i+inset)+edge;
-  const style=card.style;
-  style.setProperty('--inset',(inset+step*p)+'px');
-  style.setProperty('--order',Math.round(100-depth*20));
-  style.setProperty('--turn','translate3d('+x+'px,0,0) perspective('+(width*7)+'px) rotateZ('+(-2*travel)+'deg) rotateY('+angle+'deg) scale('+scale+')');
-  style.setProperty('--light',travel*.52);
-  style.setProperty('--label',ease(Math.max(0,1-2*depth)));
-  card.classList.toggle('current',i===Math.round(p));
+    -travel*(width*.88+step*i+inset)+edge;
+  const {photo,label}=layers[i];
+  const tilt=angle ? ' perspective('+(width*7)+'px) rotateY('+angle+'deg)' : '';
+  photo.style.transform='translate3d('+x+'px,0,0)'+tilt+' scale('+scale+')';
+  label.style.opacity=ease(Math.max(0,1-2*depth));
+  if(depth<.5)label.style.transform='translate3d('+(inset+step*p)+'px,0,0)';
  });
 }
 function settle(now){
@@ -259,7 +267,7 @@ function settle(now){
  // A damped spring carries the release velocity into the turn.
  for(let t=0;t<dt;t+=.008){
   const h=Math.min(.008,dt-t);
-  velocity+=((page-position)*315-31*velocity)*h;
+  velocity+=((page-position)*430-39*velocity)*h;
   position+=velocity*h;
  }
  if(Math.abs(page-position)<.0005 && Math.abs(velocity)<.01){
@@ -278,7 +286,9 @@ function goTo(n,speed=0){
 function layoutDeck(){
  const enabled=phone.matches&&!reduceMotion.matches&&'PointerEvent' in window;
  gallery.classList.toggle('deck',enabled);
+ cancelAnimationFrame(pendingPaint);pendingPaint=0;
  if(!enabled){
+  layers.forEach(({photo,label})=>{photo.style.transform=label.style.opacity=label.style.transform=''});
   cancelAnimationFrame(frame);frame=0;drag=null;suppressClick=false;
   return;
  }
@@ -317,12 +327,13 @@ gallery.addEventListener('pointermove',e=>{
  drag.speed=.45*drag.speed+.55*clamp(speed,-5,5);
  drag.last=e.clientX;drag.time=e.timeStamp;
  position=clamp(drag.start+dx/(width*.74),Math.max(-.24,drag.base-1),Math.min(last+.24,drag.base+1));
- paintDeck();
+ if(!pendingPaint)pendingPaint=requestAnimationFrame(paintDeck);
 });
 function release(e){
  if(!drag||drag.id!==e.pointerId)return;
  const d=drag;drag=null;
  if(!d.moving)return;
+ cancelAnimationFrame(pendingPaint);pendingPaint=0;
  const speed=e.type==='pointerup'&&e.timeStamp-d.time<90?d.speed:0;
  const projected=position+clamp(speed*.22,-.65,.65);
  const moved=position-d.base;
