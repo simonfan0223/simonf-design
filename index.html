@@ -101,9 +101,9 @@ main a{container-type:inline-size} @container (max-width:105px){.caption .name{w
 @media(max-width:800px){:root{--top:16svh}main{height:55svh}.caption{font-size:12px}}
 .turn-controls{display:none}
 @media(max-width:520px),(max-width:700px) and (hover:none){
-body{--gutter:5vw;--space:clamp(14px,5vw,28px);grid-template-columns:auto 1fr auto auto;grid-template-rows:auto auto auto;column-gap:var(--space);align-items:center;padding:18px var(--gutter) 28px}
+body{--gutter:5vw;--brand-size:clamp(19px,5.5vw,22px);--photo-inset:calc(22px - .42 * var(--brand-size));--space:clamp(14px,5vw,28px);grid-template-columns:auto 1fr auto auto;grid-template-rows:auto auto auto;column-gap:var(--space);align-items:center;padding:18px var(--gutter) 28px}
 .identity{grid-area:1/1/2/3}
-#brand{font-size:clamp(19px,5.5vw,22px)}
+#brand{font-size:var(--brand-size)}
 nav{display:contents}
 nav button,nav .resume,.index .sketch{display:flex;align-items:center;min-height:44px;font-size:14px;padding:0}
 #about{grid-area:1/3}
@@ -120,9 +120,10 @@ main{grid-area:3/1/4/-1;height:100%;margin:0 calc(-1 * var(--gutter));gap:2px;
  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 main::-webkit-scrollbar{display:none}
 main a{flex:0 0 77.9%;height:74.1%;align-self:start;scroll-snap-align:center;transition:none;-webkit-user-drag:none}
+main a:nth-child(odd){margin-top:var(--photo-inset)}
 main a:first-child{margin-inline-start:var(--gutter);scroll-snap-align:start}
 main a:last-child{margin-inline-end:var(--gutter);scroll-snap-align:end}
-main a:nth-child(even){align-self:end;margin-bottom:7vw}
+main a:nth-child(even){align-self:end;margin-bottom:calc(16px + var(--photo-inset))}
 main a:focus-visible{outline-offset:-1px}
 main img{pointer-events:none;-webkit-user-drag:none}
 main a[href="cocktail/"] img{width:100%;height:100%;left:50%;top:50%;transform:translate(-50%,-50%);mask-image:none}
