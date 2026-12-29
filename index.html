@@ -234,7 +234,6 @@ function paintDeck(){
  pendingPaint=0;
  const p=clamp(position,0,last);
  const step=Math.min(space/last,width*.12);
- const inset=(space-step*last)/2;
  const active=Math.round(p);
  if(active!==front){
   front=active;
@@ -252,13 +251,13 @@ function paintDeck(){
   const travel=lift;
   const scale=1-.032*Math.min(3,depth)-.055*travel;
   const angle=-9*Math.min(1,depth)-23*travel;
-  const x=inset+step*i+Math.max(0,distance)*width*.033-width*.005
-    -travel*(width*.88+step*i+inset)+edge;
+  const x=step*i+Math.max(0,distance)*width*.033
+    -travel*(width*.88+step*i)+edge;
   const {photo,label}=layers[i];
   const tilt=angle ? ' perspective('+(width*7)+'px) rotateY('+angle+'deg)' : '';
   photo.style.transform='translate3d('+x+'px,0,0)'+tilt+' scale('+scale+')';
   label.style.opacity=ease(Math.max(0,1-2*depth));
-  if(depth<.5)label.style.transform='translate3d('+(inset+step*p)+'px,0,0)';
+  if(depth<.5)label.style.transform='translate3d('+(step*p)+'px,0,0)';
  });
 }
 function settle(now){
