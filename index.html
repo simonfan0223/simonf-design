@@ -125,19 +125,19 @@ body main .caption{display:flex;gap:12px;padding-top:12px;font-size:15px;line-he
 main a[href="cocktail/"] img{--photo:max(100cqw,71cqh);left:50%;top:50%;transform:translate(-50%,-50%);mask-image:none}
 
 /* All four prints share one grid cell. Only the photo lifts off the page. */
-main.deck{display:grid;grid-template-columns:1fr;gap:0;overflow:visible;touch-action:pan-y pinch-zoom;
+main.deck{display:grid;grid-template-columns:1fr;gap:0;overflow:visible;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;
  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .deck a{grid-area:1/1;z-index:var(--order);pointer-events:none;outline:none}
 .deck figure{width:var(--cover);transform-origin:left center;pointer-events:auto;
  transform:var(--turn);will-change:transform;backface-visibility:hidden;
- box-shadow:1px 0 0 #ddd,2px 1px 1px #0001,var(--shadow)}
+ box-shadow:0 3px 13px rgb(0 0 0 / 17%)}
 .deck figure::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--light);
  background:linear-gradient(105deg,#0004,transparent 50%,#fff4 95%,#fff6)}
 .deck a:focus-visible figure{outline:1px solid currentColor;outline-offset:3px}
 .deck img{pointer-events:none;-webkit-user-drag:none}
 .deck .caption{margin-left:var(--inset);opacity:var(--label,0);width:max-content;max-width:calc(100% - 82px)}
 .deck a.current .caption{pointer-events:auto}
-.deck a.turned figure{visibility:hidden}
+.deck a:not(.current) figure{pointer-events:none}
 main.deck + .turn-controls{display:flex;grid-area:3/1/4/-1;align-self:end;justify-self:end;
  z-index:1;position:relative;margin-bottom:-5px;margin-right:-10px}
 .turn-controls button{width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
@@ -232,22 +232,24 @@ const ease=x=>x*x*(3-2*x);
 function paintDeck(){
  const p=clamp(position,0,last);
  const step=Math.min(space/last,width*.12);
- const inset=(space-step*(last-p))/2;
+ const inset=(space-step*last)/2;
  const edge=(p-position)*width*.22;
  cards.forEach((card,i)=>{
   const distance=i-p, turn=clamp(-distance,0,1);
-  const behind=Math.max(0,distance);
+  const depth=Math.abs(distance);
+  // Move the print clear of its neighbour before tucking it behind the stack.
   const lift=Math.sin(turn*Math.PI);
-  const x=inset+(step+width*.036)*behind-turn*(width+space*.5)+edge;
-  const scale=1-behind*.036-lift*.065;
-  const angle=-turn*76;
+  const travel=lift;
+  const scale=1-.032*Math.min(3,depth)-.055*travel;
+  const angle=-10-49*travel;
+  const x=inset+step*i+Math.max(0,distance)*width*.033-width*.005
+    -travel*(width*.69+step*i+inset)+edge;
   const style=card.style;
-  style.setProperty('--inset',inset+'px');
-  style.setProperty('--turn','translate3d('+x+'px,0,0) perspective('+(width*7)+'px) rotateZ('+(-2.2*lift)+'deg) rotateY('+angle+'deg) scale('+scale+')');
-  style.setProperty('--light',lift*.85);
-  style.setProperty('--shadow',(3+16*lift)+'px '+(2+5*lift)+'px '+(10+23*lift)+'px rgba(0,0,0,'+(.13+.18*lift)+')');
-  style.setProperty('--label',ease(Math.max(0,1-2*Math.abs(distance))));
-  card.classList.toggle('turned',turn===1);
+  style.setProperty('--inset',(inset+step*p)+'px');
+  style.setProperty('--order',Math.round(100-depth*20));
+  style.setProperty('--turn','translate3d('+x+'px,0,0) perspective('+(width*7)+'px) rotateZ('+(-2*travel)+'deg) rotateY('+angle+'deg) scale('+scale+')');
+  style.setProperty('--light',travel*.52);
+  style.setProperty('--label',ease(Math.max(0,1-2*depth)));
   card.classList.toggle('current',i===Math.round(p));
  });
 }
@@ -257,7 +259,7 @@ function settle(now){
  // A damped spring carries the release velocity into the turn.
  for(let t=0;t<dt;t+=.008){
   const h=Math.min(.008,dt-t);
-  velocity+=((page-position)*230-26*velocity)*h;
+  velocity+=((page-position)*315-31*velocity)*h;
   position+=velocity*h;
  }
  if(Math.abs(page-position)<.0005 && Math.abs(velocity)<.01){
@@ -303,7 +305,7 @@ gallery.addEventListener('pointermove',e=>{
  if(!drag||drag.id!==e.pointerId)return;
  const dx=drag.x-e.clientX;
  if(!drag.moving){
-  if(Math.max(Math.abs(dx),Math.abs(e.clientY-drag.y))<6)return;
+  if(Math.max(Math.abs(dx),Math.abs(e.clientY-drag.y))<5)return;
   if(Math.abs(dx)<Math.abs(e.clientY-drag.y)){drag=null;return}
   cancelAnimationFrame(frame);frame=0;
   drag.moving=true;suppressClick=true;
@@ -312,9 +314,9 @@ gallery.addEventListener('pointermove',e=>{
  }
  const elapsed=Math.max(1,e.timeStamp-drag.time);
  const speed=(drag.last-e.clientX)*1000/(elapsed*width);
- drag.speed=.55*drag.speed+.45*speed;
+ drag.speed=.45*drag.speed+.55*clamp(speed,-5,5);
  drag.last=e.clientX;drag.time=e.timeStamp;
- position=clamp(drag.start+dx/width,Math.max(-.24,drag.base-1),Math.min(last+.24,drag.base+1));
+ position=clamp(drag.start+dx/(width*.74),Math.max(-.24,drag.base-1),Math.min(last+.24,drag.base+1));
  paintDeck();
 });
 function release(e){
@@ -322,14 +324,16 @@ function release(e){
  const d=drag;drag=null;
  if(!d.moving)return;
  const speed=e.type==='pointerup'&&e.timeStamp-d.time<90?d.speed:0;
- const projected=position+clamp(speed*.16,-.52,.52);
- goTo(clamp(Math.round(projected),d.base-1,d.base+1),speed);
+ const projected=position+clamp(speed*.22,-.65,.65);
+ const moved=position-d.base;
+ const target=Math.abs(moved)>.32 && moved*speed>=0 ? d.base+Math.sign(moved) : Math.round(projected);
+ goTo(clamp(target,d.base-1,d.base+1),speed);
 }
 gallery.addEventListener('pointerup',release);
 gallery.addEventListener('pointercancel',release);
 gallery.addEventListener('lostpointercapture',release);
 gallery.addEventListener('click',e=>{
- if(suppressClick&&e.detail){e.preventDefault();e.stopPropagation()}
+ if(suppressClick&&e.detail){e.preventDefault();e.stopPropagation();suppressClick=false}
 },true);
 window.addEventListener('resize',layoutDeck);
 window.addEventListener('pageshow',layoutDeck);
