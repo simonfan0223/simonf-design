@@ -110,18 +110,21 @@ nav button,nav .resume,.index .sketch{display:flex;align-items:center;min-height
 #projects{grid-area:2/1;font-weight:400}
 .index{grid-area:2/2/3/-1;display:flex;gap:var(--space);margin:0}
 .index a:not(.sketch),.index small{display:none}
-main{grid-area:3/1/4/-1;height:auto;margin-right:calc(-1 * var(--gutter));padding:10px var(--gutter) 6px 0;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-right:var(--gutter);overscroll-behavior-x:contain;scrollbar-width:none;isolation:isolate}
+/* Match the desktop cover proportions, allowing room for the header and title. */
+main{--cover:clamp(60vw,calc((100svh - 184px) * 366 / 757),80vw);
+ grid-area:3/1/4/-1;position:relative;height:auto;margin:0 calc(-1 * var(--gutter));
+ padding:10px var(--gutter) 6px;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;
+ scroll-padding-inline:var(--gutter);overscroll-behavior-x:contain;scrollbar-width:none;isolation:isolate}
 main::-webkit-scrollbar{display:none}
-main a{flex:0 0 78vw;height:auto;scroll-snap-align:start;transition:none}
-main a+a{margin-left:-6vw}
-main a:not(.peek){z-index:1}
+main a{flex:0 0 var(--cover);height:auto;scroll-snap-align:center;transition:none;z-index:var(--layer,0)}
+main a:first-child{scroll-snap-align:start}
 main a:last-child{scroll-snap-align:end}
 main a:focus-visible{outline-offset:-1px}
-/* Reserve the header, caption and bottom inset. Only the covers scale, not the snap points. */
-main figure{height:max(94vw,calc(100svh - 184px));box-shadow:4px 3px 14px rgb(0 0 0 / 17%);transition:transform .38s var(--ease),box-shadow .32s}
-main a.peek figure{transform:scale(.95);box-shadow:none}
-body main .caption{display:flex;gap:12px;padding-top:12px;font-size:15px;line-height:22px;transition:opacity .2s}
-main a.peek:not(:focus-visible) .caption{opacity:0}
+main figure{height:calc(var(--cover) * 757 / 366);transform:translateX(var(--pull,0%)) scale(var(--scale,1));
+ box-shadow:0 2px 12px rgb(0 0 0 / var(--shade,0))}
+body main .caption{display:flex;gap:12px;padding-top:12px;font-size:15px;line-height:22px;opacity:var(--label,1)}
+main a:focus-visible .caption{--label:1}
+@media(prefers-reduced-motion:reduce){main figure{transform:none;box-shadow:none}}
 main a[href="cocktail/"] img{--photo:max(100cqw,71cqh);left:50%;top:50%;transform:translate(-50%,-50%);mask-image:none}
 .info{grid-template-columns:1fr;gap:30px}.me{gap:18px;align-items:center}.me img{width:24vw}.me h1{font-size:21px}.me a{font-size:13px}}
 @media(prefers-reduced-motion:reduce){main *{transition:none!important}}
@@ -194,25 +197,40 @@ main a[href="cocktail/"] img{--photo:max(100cqw,71cqh);left:50%;top:50%;transfor
 <script>
 const gallery=document.querySelector('main'), cards=[...gallery.children], bio=document.querySelector('dialog');
 const desktop=matchMedia('(min-width:521px) and (hover:hover)');
-// The first three covers snap left and the last snaps right.
+// Measure the native snap positions independently of the moving artwork.
 const phone=matchMedia('(max-width:520px),(max-width:700px) and (hover:none)');
-let front=null;
+let stops=[];
+function measureCovers(){
+ if(!phone.matches){stops=[];return}
+ const end=gallery.scrollWidth-gallery.clientWidth;
+ stops=cards.map((card,i)=>i===0?0:i===cards.length-1?end:
+   card.offsetLeft+(card.offsetWidth-gallery.clientWidth)/2);
+ syncCover();
+}
+const ease=t=>t*t*(3-2*t);
 function syncCover(){
- const middle=gallery.getBoundingClientRect().left+gallery.clientWidth/2;
- let nearest=null,distance=Infinity;
- if(phone.matches)for(const card of cards){
-  const box=card.getBoundingClientRect();
-  const delta=Math.abs(box.left+box.width/2-middle);
-  if(delta<distance){nearest=card;distance=delta}
- }
- if(nearest===front)return;
- front=nearest;
- cards.forEach(card=>card.classList.toggle('peek',!!front&&card!==front));
+ if(!stops.length)return;
+ const x=Math.max(0,Math.min(gallery.scrollLeft,stops[stops.length-1]));
+ let i=0;
+ while(i<stops.length-2 && x>stops[i+1])i++;
+ const position=i+(x-stops[i])/Math.max(1,stops[i+1]-stops[i]);
+ cards.forEach((card,n)=>{
+  const delta=n-position, distance=Math.min(1,Math.abs(delta));
+  const depth=ease(distance);
+  const focus=ease(Math.max(0,1-2*distance));
+  // Let both edges meet before the layer order changes midway through a swipe.
+  const overlap=7*ease(Math.max(0,2*distance-1));
+  card.style.setProperty('--pull',-Math.sign(delta)*(2*depth+overlap)+'%');
+  card.style.setProperty('--scale',1-.04*depth);
+  card.style.setProperty('--layer',Math.round(100*(1-distance)));
+  card.style.setProperty('--shade',.16*focus);
+  card.style.setProperty('--label',focus);
+ });
 }
 gallery.addEventListener('scroll',syncCover,{passive:true});
-window.addEventListener('resize',syncCover);
-window.addEventListener('pageshow',syncCover);
-syncCover();
+window.addEventListener('resize',measureCovers);
+window.addEventListener('pageshow',measureCovers);
+measureCovers();
 const index=document.querySelector('.index'), links=[...index.children];
 let timer,opening=false;
 function select(card){
