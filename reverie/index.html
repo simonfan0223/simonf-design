@@ -394,15 +394,24 @@ if(location.search==='?preview=structure'&&!location.hash)addEventListener('load
 
 <style>
 .pr{text-align:center}
-.pr .sk{width:min(1000px,100%);margin:24px auto 0}
+.lu{position:relative;container-type:inline-size;overflow:hidden}
+.lu img{aspect-ratio:1440/793;object-fit:cover}
+.lu span{position:absolute;top:19%;transform:translateX(-50%);white-space:nowrap;color:#bdbdbd;font-size:clamp(11px,1.15cqi,16px)}
+@media(max-width:620px){.lu .sc2{overflow-x:auto}.lu .in{width:760px;position:relative;container-type:inline-size}}
+.pr .sk{width:min(1000px,100%);margin:var(--blk) auto 0}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:var(--blk);text-align:left}
 .steps img{aspect-ratio:270/330;object-fit:contain;margin-bottom:28px}
 .steps p{font-size:15px;line-height:21px}.steps b{display:block;font-weight:500}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 28px}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}.steps img{width:76%}}
 </style>
-<section class="pr" id="process"><div class="wrap">
-<span class="lab rv">Design Process</span>
+<section class="pr" id="process">
+<div class="wrap"><span class="lab rv">Design Process</span></div>
+<figure class="lu rv"><div class="sc2"><div class="in">
+<img src="img/lineup.jpg" width="2400" height="1322" alt="Packaging, appearance prototype, functional prototype, final model and scale model in a row" loading="lazy">
+<span style="left:12.9%">Packaging</span><span style="left:30.8%">Appearance Prototype</span><span style="left:49.6%">Functional Prototype</span><span style="left:70.8%">Final Model</span><span style="left:85.2%">Scale Model</span>
+</div></div></figure>
+<div class="wrap">
 <figure class="sk rv"><img src="img/sketches.jpg" width="1617" height="1980" alt="Pages of speaker form sketches" loading="lazy"></figure>
 <div class="steps">
 <div class="rv"><img src="img/proc-rhythm.jpg" width="523" height="590" alt="Early sketch of the twisting form" loading="lazy"><p><b>From Rhythm to Form</b>The idea began with exploring how sound could diffuse into space. I sketched intuitively, capturing how music felt visually. Then I refined these abstract forms into a speaker design.</p></div>
@@ -444,10 +453,6 @@ if(location.search==='?preview=structure'&&!location.hash)addEventListener('load
 .ctl{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .ctl button{width:44px;height:44px;border:1px solid var(--rule);background:none;color:var(--ink);font:300 18px/1 var(--sans);cursor:pointer;border-radius:0;transition:border-color .3s}
 .ctl button:hover,.ctl button:focus-visible{border-color:var(--ink);outline:none}
-.lu{position:relative;margin-top:var(--blk);container-type:inline-size;overflow:hidden}
-.lu img{aspect-ratio:1440/793;object-fit:cover}
-.lu span{position:absolute;top:19%;transform:translateX(-50%);white-space:nowrap;color:#bdbdbd;font-size:clamp(11px,1.15cqi,16px)}
-@media(max-width:620px){.lu .sc2{overflow-x:auto}.lu .in{width:760px;position:relative;container-type:inline-size}}
 </style>
 <section class="mk" id="making">
 <div class="wrap rv"><span class="lab">Model Making</span><div class="b"><p>The parts were 3D printed or CNC machined, then sanded by hand and spray-painted before assembly into a full-scale working prototype.</p></div></div>
@@ -463,10 +468,6 @@ if(location.search==='?preview=structure'&&!location.hash)addEventListener('load
 </div>
 <div class="wrap"><div class="ctl"><button id="pv" aria-label="Previous photo">←</button><button id="nx" aria-label="Next photo">→</button></div></div>
 <div class="wrap"><div class="pk rv"><div><b class="it">Package Design</b><p>13″ × 13″ × 21″</p></div><img src="img/package.jpg" width="1024" height="1024" alt="Rêverie packaging box" loading="lazy"></div></div>
-<figure class="lu rv"><div class="sc2"><div class="in">
-<img src="img/lineup.jpg" width="2400" height="1322" alt="Packaging, appearance prototype, functional prototype, final model and scale model in a row" loading="lazy">
-<span style="left:12.9%">Packaging</span><span style="left:30.8%">Appearance Prototype</span><span style="left:49.6%">Functional Prototype</span><span style="left:70.8%">Final Model</span><span style="left:85.2%">Scale Model</span>
-</div></div></figure>
 </section>
 
 <style>
