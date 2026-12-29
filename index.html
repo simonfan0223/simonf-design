@@ -111,40 +111,34 @@ nav button,nav .resume,.index .sketch{display:flex;align-items:center;min-height
 #projects{grid-area:2/1;font-weight:400}
 .index{grid-area:2/2/3/-1;display:flex;gap:var(--space);margin:0}
 .index a:not(.sketch),.index small{display:none}
-/* Native strip for reduced motion and browsers without pointer events. */
-main{--cover:clamp(60vw,calc((100svh - 184px) * 366 / 757),78vw);
- grid-area:3/1/4/-1;position:relative;height:auto;margin:0 calc(-1 * var(--gutter));
- padding:10px var(--gutter) 6px;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
- scroll-padding-inline:var(--gutter);overscroll-behavior-x:contain;scrollbar-width:none;isolation:isolate}
+
+/* A native horizontal gallery with the first and last covers inset from the edges. */
+body{height:100svh;min-height:480px;padding-bottom:0;grid-template-rows:auto auto minmax(0,1fr) auto}
+main{grid-area:3/1/4/-1;height:100%;margin:0 calc(-1 * var(--gutter));gap:2px;
+ overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);
+ overscroll-behavior-x:contain;scrollbar-width:none;isolation:isolate;cursor:grab;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 main::-webkit-scrollbar{display:none}
-main a{flex:0 0 var(--cover);height:auto;scroll-snap-align:start;transition:none}
-main a:last-child{scroll-snap-align:end}
+main a{flex:0 0 77.9%;height:74.1%;align-self:start;scroll-snap-align:center;transition:none;-webkit-user-drag:none}
+main a:first-child{margin-inline-start:var(--gutter);scroll-snap-align:start}
+main a:last-child{margin-inline-end:var(--gutter);scroll-snap-align:end}
+main a:nth-child(even){align-self:end;margin-bottom:7vw}
 main a:focus-visible{outline-offset:-1px}
-main figure{height:calc(var(--cover) * 757 / 366)}
-body main .caption{display:flex;gap:12px;padding-top:12px;font-size:15px;line-height:22px}
-main a[href="cocktail/"] img{--photo:max(100cqw,71cqh);left:50%;top:50%;transform:translate(-50%,-50%);mask-image:none}
-
-/* All four prints share one grid cell. Only the photo lifts off the page. */
-main.deck{scroll-snap-type:none;display:grid;grid-template-columns:1fr;gap:0;overflow:visible;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;
- -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.deck a{grid-area:1/1;z-index:var(--order);pointer-events:none;outline:none}
-.deck figure{touch-action:pan-y pinch-zoom;width:var(--cover);transform-origin:center;pointer-events:auto;
- will-change:transform;backface-visibility:hidden;
- box-shadow:0 3px 13px rgb(0 0 0 / 17%)}
-
-.deck a:focus-visible figure{outline:1px solid currentColor;outline-offset:3px}
-.deck img{pointer-events:none;-webkit-user-drag:none}
-.deck .caption{will-change:transform,opacity;width:max-content;max-width:calc(100% - 82px)}
-.deck a.current .caption{pointer-events:auto}
-.deck a:not(.current) figure{pointer-events:none}
-main.deck + .turn-controls{display:flex;grid-area:3/1/4/-1;align-self:end;justify-self:end;
- z-index:1;position:relative;margin-bottom:-5px;margin-right:-10px}
-.turn-controls button{width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
-.turn-controls button:disabled{opacity:.25;cursor:default}
-.turn-controls svg{width:22px;height:16px;fill:none;stroke:currentColor;stroke-width:1.15}
-.turn-controls button:first-child svg{transform:rotate(180deg)}
+main img{pointer-events:none;-webkit-user-drag:none}
+main a[href="cocktail/"] img{width:100%;height:100%;left:50%;top:50%;transform:translate(-50%,-50%);mask-image:none}
+main .caption{display:none}
+main.drag{scroll-snap-type:none;cursor:grabbing}
+.turn-controls{display:flex;grid-area:4/1/5/-1;margin:0 calc(-1 * var(--gutter));height:clamp(56px,9svh,82px);
+ border-top:1px solid #1112;padding:2vw 0 max(2vw,env(safe-area-inset-bottom))}
+.turn-controls button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:2vw;
+ white-space:nowrap;overflow:hidden;color:var(--mute);font-size:clamp(13px,3.5vw,15px);line-height:1.2;transition:flex-grow .3s ease}
+.turn-controls button+button{border-left:1px solid #1112}
+.turn-controls button span{display:none}
+.turn-controls button[aria-current]{flex-grow:3.35;color:var(--ink)}
+.turn-controls button[aria-current] span{display:inline}
+.turn-controls button:focus-visible{outline:1px solid currentColor;outline-offset:-2px}
 .info{grid-template-columns:1fr;gap:30px}.me{gap:18px;align-items:center}.me img{width:24vw}.me h1{font-size:21px}.me a{font-size:13px}}
-@media(prefers-reduced-motion:reduce){main *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.turn-controls button,main *{transition:none!important}}
 @media(max-width:800px){
  .resume span{display:none}
  .resume::after{
@@ -179,10 +173,7 @@ main.deck + .turn-controls{display:flex;grid-area:3/1/4/-1;align-self:end;justif
 <a href="cocktail/"><figure><img alt="" src="cocktail/img/kit-closed.jpg"></figure><div class="caption"><div class="num">04</div><span class="name">Takeaway Cocktail</span></div></a>
 
 </main>
-<div class="turn-controls">
- <button type="button" aria-label="Previous project"><svg aria-hidden="true" viewBox="0 0 22 16"><path d="M1 8h19m-6-6 6 6-6 6"/></svg></button>
- <button type="button" aria-label="Next project"><svg aria-hidden="true" viewBox="0 0 22 16"><path d="M1 8h19m-6-6 6 6-6 6"/></svg></button>
-</div>
+<div class="turn-controls" role="group" aria-label="Choose a project"></div>
 <dialog aria-label="About Simon"><div class="ab">
  <div class="ab-top"><span class="ab-brand">SimonF. Design</span><button id="close">Close ×</button></div>
  <div class="ab-grid">
@@ -221,139 +212,74 @@ const desktop=matchMedia('(min-width:521px) and (hover:hover)');
 const phone=matchMedia('(max-width:520px),(max-width:700px) and (hover:none)');
 const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)');
 const turns=document.querySelector('.turn-controls');
-const [prev,next]=turns.querySelectorAll('button');
-let page=0, position=0, velocity=0, frame=0, lastTime=0, drag=null, suppressClick=false;
-let width=0, space=0;
-const last=cards.length-1;
-const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
-const ease=x=>x*x*(3-2*x);
-
-const layers=cards.map(card=>({photo:card.querySelector('figure'),label:card.querySelector('.caption')}));
-let pendingPaint=0, front=-1;
-function paintDeck(){
- pendingPaint=0;
- const p=clamp(position,0,last);
- const step=Math.min(space/last,width*.12);
- const active=Math.round(p);
- if(active!==front){
-  front=active;
-  cards.forEach((card,i)=>{
-   card.classList.toggle('current',i===active);
-   card.style.setProperty('--order',100-Math.abs(active-i));
-  });
- }
- const edge=(p-position)*width*.22;
- cards.forEach((card,i)=>{
-  const distance=i-p, turn=clamp(-distance,0,1);
-  const depth=Math.abs(distance);
-  // Move the print clear of its neighbour before tucking it behind the stack.
-  const lift=Math.sin(turn*Math.PI);
-  const travel=lift;
-  const scale=1-.032*Math.min(3,depth)-.055*travel;
-  const angle=-9*Math.min(1,depth)-23*travel;
-  const x=step*i+Math.max(0,distance)*width*.033
-    -travel*(width*.88+step*i)+edge;
-  const {photo,label}=layers[i];
-  const tilt=angle ? ' perspective('+(width*7)+'px) rotateY('+angle+'deg)' : '';
-  photo.style.transform='translate3d('+x+'px,0,0)'+tilt+' scale('+scale+')';
-  label.style.opacity=ease(Math.max(0,1-2*depth));
-  if(depth<.5)label.style.transform='translate3d('+(step*p)+'px,0,0)';
- });
-}
-function settle(now){
- const dt=Math.min(.032,(now-lastTime)/1000);
- lastTime=now;
- // A damped spring carries the release velocity into the turn.
- for(let t=0;t<dt;t+=.008){
-  const h=Math.min(.008,dt-t);
-  velocity+=((page-position)*430-39*velocity)*h;
-  position+=velocity*h;
- }
- if(Math.abs(page-position)<.0005 && Math.abs(velocity)<.01){
-  position=page;velocity=0;frame=0;
- }else frame=requestAnimationFrame(settle);
- paintDeck();
-}
-function goTo(n,speed=0){
- if(!gallery.classList.contains('deck'))return;
- page=clamp(n,0,last);
- prev.disabled=page===0;
- next.disabled=page===last;
- velocity=clamp(speed,-4,4);
- if(!frame){lastTime=performance.now();frame=requestAnimationFrame(settle)}
-}
-function layoutDeck(){
- const enabled=phone.matches&&!reduceMotion.matches&&'PointerEvent' in window;
- gallery.classList.toggle('deck',enabled);
- cancelAnimationFrame(pendingPaint);pendingPaint=0;
- if(!enabled){
-  layers.forEach(({photo,label})=>{photo.style.transform=label.style.opacity=label.style.transform=''});
-  cancelAnimationFrame(frame);frame=0;drag=null;suppressClick=false;
-  return;
- }
- width=cards[0].querySelector('figure').offsetWidth;
- space=Math.max(0,cards[0].offsetWidth-width);
- if(!frame&&!drag)position=page;
- prev.disabled=page===0;
- next.disabled=page===last;
- paintDeck();
-}
-cards.forEach((card,i)=>{
- card.style.setProperty('--order',cards.length-i);
- card.addEventListener('focus',()=>{if(card.matches(':focus-visible'))goTo(i)});
+const buttons=cards.map((card,i)=>{
+ const button=document.createElement('button');
+ const title=card.querySelector('.name').textContent;
+ const number=card.querySelector('.num').textContent;
+ button.type='button';
+ button.textContent=number;
+ button.setAttribute('aria-label',number+' '+title);
+ button.appendChild(document.createElement('span')).textContent=title;
+ button.onclick=()=>goTo(i);
+ turns.appendChild(button);
+ card.setAttribute('aria-label',title);
+ return button;
 });
-prev.onclick=()=>goTo(page-1);
-next.onclick=()=>goTo(page+1);
-gallery.addEventListener('dragstart',e=>{if(gallery.classList.contains('deck'))e.preventDefault()});
+let active=-1,drag=null,suppressClick=false;
+function syncGallery(){
+ if(!phone.matches){active=-1;return}
+ const center=gallery.scrollLeft+gallery.clientWidth/2;
+ const step=cards[1].offsetLeft-cards[0].offsetLeft;
+ if(!step)return;
+ const i=Math.max(0,Math.min(cards.length-1,Math.round((center-cards[0].offsetLeft-cards[0].offsetWidth/2)/step)));
+ if(i===active)return;
+ active=i;
+ buttons.forEach((button,j)=>button.toggleAttribute('aria-current',i===j));
+}
+function goTo(i){
+ if(!phone.matches)return;
+ const card=cards[Math.max(0,Math.min(cards.length-1,i))];
+ gallery.scrollTo({left:card.offsetLeft+(card.offsetWidth-gallery.clientWidth)/2,
+  behavior:reduceMotion.matches?'instant':'smooth'});
+}
+gallery.addEventListener('scroll',syncGallery,{passive:true});
+phone.addEventListener('change',syncGallery);
+window.addEventListener('pageshow',syncGallery);
+window.addEventListener('resize',syncGallery);
+syncGallery();
+
+// Touch uses the browser's scrolling and snapping. Mouse users can drag the strip too.
+gallery.addEventListener('dragstart',e=>{if(phone.matches)e.preventDefault()});
 gallery.addEventListener('pointerdown',e=>{
- if(!gallery.classList.contains('deck')||!e.isPrimary||e.button!==0)return;
  suppressClick=false;
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,time:e.timeStamp,speed:0};
+ if(phone.matches&&e.pointerType==='mouse'&&e.button===0)
+  drag={x:e.clientX,start:gallery.scrollLeft,index:active};
 });
 gallery.addEventListener('pointermove',e=>{
- if(!drag||drag.id!==e.pointerId)return;
+ if(!drag||e.pointerType!=='mouse'||!e.buttons)return;
  const dx=drag.x-e.clientX;
- if(!drag.moving){
-  if(Math.max(Math.abs(dx),Math.abs(e.clientY-drag.y))<5)return;
-  if(Math.abs(dx)<Math.abs(e.clientY-drag.y)){drag=null;return}
-  cancelAnimationFrame(frame);frame=0;
-  drag.moving=true;suppressClick=true;
-  drag.start=position;drag.base=Math.round(position);
-  // Keep implicit touch capture on the original element throughout the swipe.
-  if(e.pointerType!=='touch')gallery.setPointerCapture(e.pointerId);
+ if(!suppressClick){
+  if(Math.abs(dx)<4)return;
+  suppressClick=true;
+  gallery.setPointerCapture(e.pointerId);
+  gallery.classList.add('drag');
  }
- const elapsed=Math.max(1,e.timeStamp-drag.time);
- const speed=(drag.last-e.clientX)*1000/(elapsed*width);
- drag.speed=.45*drag.speed+.55*clamp(speed,-5,5);
- drag.last=e.clientX;drag.time=e.timeStamp;
- position=clamp(drag.start+dx/(width*.74),Math.max(-.24,drag.base-1),Math.min(last+.24,drag.base+1));
- if(!pendingPaint)pendingPaint=requestAnimationFrame(paintDeck);
+ gallery.scrollLeft=drag.start+dx;
 });
-function release(e){
- if(!drag||drag.id!==e.pointerId)return;
- const d=drag;drag=null;
- if(!d.moving)return;
- cancelAnimationFrame(pendingPaint);pendingPaint=0;
- const speed=e.type==='pointerup'&&e.timeStamp-d.time<90?d.speed:0;
- const projected=position+clamp(speed*.22,-.65,.65);
- const moved=position-d.base;
- const target=Math.abs(moved)>.32 && moved*speed>=0 ? d.base+Math.sign(moved) : Math.round(projected);
- goTo(clamp(target,d.base-1,d.base+1),speed);
+function endDrag(e){
+ if(!drag||e.pointerType!=='mouse')return;
+ const d=drag;
+ drag=null;
+ if(!suppressClick)return;
+ gallery.classList.remove('drag');
+ const dx=d.x-e.clientX;
+ goTo(d.index+(Math.abs(dx)>gallery.clientWidth*.15?Math.sign(dx):0));
 }
-gallery.addEventListener('pointerup',release);
-gallery.addEventListener('pointercancel',release);
-gallery.addEventListener('lostpointercapture',e=>{
- // Capture changes on child elements bubble here before the finger lifts.
- if(e.target===gallery && e.pointerType!=='touch')release(e);
-});
+gallery.addEventListener('pointerup',endDrag);
+gallery.addEventListener('pointercancel',endDrag);
 gallery.addEventListener('click',e=>{
  if(suppressClick&&e.detail){e.preventDefault();e.stopPropagation();suppressClick=false}
 },true);
-window.addEventListener('resize',layoutDeck);
-window.addEventListener('pageshow',layoutDeck);
-phone.addEventListener('change',layoutDeck);
-reduceMotion.addEventListener('change',layoutDeck);
-layoutDeck();
 const index=document.querySelector('.index'), links=[...index.children];
 let timer,opening=false;
 function select(card){
@@ -398,7 +324,7 @@ gallery.onfocusout=reset;
 desktop.onchange=reset;
 document.querySelector('#brand').onclick=document.querySelector('#projects').onclick=()=>{
  reset();
- if(gallery.classList.contains('deck'))goTo(0);
+ if(phone.matches)goTo(0);
  else if(!desktop.matches)gallery.scrollTo({left:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
 };
 const fitPic=()=>{const w=document.querySelector('.ab-brand').getBoundingClientRect().width;if(w)bio.style.setProperty('--bw',w+'px')};
