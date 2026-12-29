@@ -1,0 +1,12 @@
+/* Reserve the Medium label width so changing sections doesn't move links. */
+.nav a[data-label]::after {
+  content: attr(data-label);
+  display: block;
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+  font-weight: 500;
+}
+.nav a[aria-current="location"] {
+  font-weight: 500;
+}
