@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const fs=require('fs');
 (async()=>{
  fs.mkdirSync('captures',{recursive:true});
- const browser=await chromium.launch();
+ const browser=await chromium.launch({channel:'chrome'});
  let errors=0;
  for(const [width,height] of [[320,668],[390,844],[768,1024],[1440,900],[1920,1080]]){
  const mobile=width<=768,viewport={width,height};
