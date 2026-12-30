@@ -1,0 +1,21 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(cover), ::view-transition-group(wordmark) {
+    animation-duration: 700ms;
+    animation-timing-function: cubic-bezier(.42,0,.14,1);
+  }
+  ::view-transition-group(cover) {z-index: 1; overflow: clip}
+  ::view-transition-group(wordmark) {z-index: 2}
+  ::view-transition-old(cover), ::view-transition-new(cover) {
+    width:100%; height:100%; object-fit:cover;
+    animation-duration:700ms;
+  }
+  ::view-transition-old(cover) {animation-name:cover-out}
+  ::view-transition-new(cover) {animation-name:cover-in}
+  ::view-transition-old(root) {animation:page-out 210ms ease-out both}
+  ::view-transition-new(root) {animation:page-in 430ms 215ms ease-out both}
+}
+@keyframes page-out {to{opacity:0}}
+@keyframes page-in {from{opacity:0}}
+@keyframes cover-out {0%,28%{opacity:1} 78%,100%{opacity:0}}
+@keyframes cover-in {0%,28%{opacity:0} 78%,100%{opacity:1}}
