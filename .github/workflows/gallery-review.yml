@@ -12,19 +12,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 5
+          fetch-depth: 10
       - name: Prepare original and revised pages
         run: |
           mkdir -p /tmp/old /tmp/review
           git archive 28afe7bf707acb7f14464ad44f967a0e2ee19f59 | tar -x -C /tmp/old
           npm install --prefix /tmp/review playwright@1.56.1
-          google-chrome --version
+          /tmp/review/node_modules/.bin/playwright install ffmpeg
       - name: Exercise gallery
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
           python3 -m http.server 8001 --directory /tmp/old --bind 127.0.0.1 >/dev/null 2>&1 &
           cp review.cjs /tmp/review/
           node /tmp/review/review.cjs
+      - name: Inspect original and revised frames
+        if: always()
+        run: |
+          for w in 320 390 768 1440 1920; do
+            montage captures/$w-{old,new,second,transition,return}.png -tile 5x1 -geometry '220x270+1+0' -quality 70 jpg:- | base64 -w 1800 | sed "s/^/FRAME$w /"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
